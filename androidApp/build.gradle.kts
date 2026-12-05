@@ -56,8 +56,6 @@ android {
             create("foxio") {
                 dimension = "distribution"
                 applicationId = "com.foxio.focus"
-                versionCode = 368
-                versionName = "1.0.1"
             }
         }
     }
