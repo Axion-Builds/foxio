@@ -18,6 +18,8 @@
 package com.apps.adrcotfas.goodtime
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -30,23 +32,28 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import com.apps.adrcotfas.goodtime.bl.TimerForegroundMonitor
-import com.apps.adrcotfas.goodtime.data.settings.ThemePreference
 import com.apps.adrcotfas.goodtime.main.MainDest
 import com.apps.adrcotfas.goodtime.main.MainViewModel
 import com.apps.adrcotfas.goodtime.main.OnboardingDest
 import com.apps.adrcotfas.goodtime.main.route
 import com.apps.adrcotfas.goodtime.platform.PlatformContext
 import com.apps.adrcotfas.goodtime.platform.configureSystemBars
+import com.apps.adrcotfas.goodtime.platform.isFoxio
 import com.apps.adrcotfas.goodtime.platform.setFullscreen
 import com.apps.adrcotfas.goodtime.platform.setKeepScreenOn
 import com.apps.adrcotfas.goodtime.platform.setShowWhenLocked
-import com.apps.adrcotfas.goodtime.ui.ApplicationTheme
+import com.apps.adrcotfas.goodtime.ui.FoxioBackgroundCanvas
+import com.apps.adrcotfas.goodtime.ui.FoxioLaunchOverlay
+import com.apps.adrcotfas.goodtime.ui.FoxioTheme
+import com.apps.adrcotfas.goodtime.ui.FoxioThemeResolver
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -73,12 +80,15 @@ fun GoodtimeApp(
 
     val uiState by mainViewModel.uiState.collectAsStateWithLifecycle()
 
-    val isDarkTheme =
-        if (uiState.darkThemePreference == ThemePreference.SYSTEM) {
-            isSystemInDarkTheme()
-        } else {
-            uiState.darkThemePreference == ThemePreference.DARK
-        }
+    val resolvedPalette =
+        FoxioThemeResolver.resolvePalette(
+            preset = uiState.foxioAppearance.background,
+            isSystemDark = isSystemInDarkTheme(),
+        )
+    val isDarkTheme = resolvedPalette.isDark
+    var showLaunchSplash by rememberSaveable {
+        mutableStateOf(isFoxio() && uiState.foxioAppearance.launchAnimationEnabled)
+    }
     LaunchedEffect(isDarkTheme) {
         platformContext.configureSystemBars(
             isDarkTheme = isDarkTheme,
@@ -143,7 +153,7 @@ fun GoodtimeApp(
             }
         }
 
-    ApplicationTheme(darkTheme = isDarkTheme, dynamicColor = uiState.isDynamicColor) {
+    FoxioTheme(appearance = uiState.foxioAppearance) {
         val navController = rememberNavController()
         val snackbarHostState = remember { SnackbarHostState() }
 
@@ -174,23 +184,32 @@ fun GoodtimeApp(
 
         ObserveSnackbarEvents(snackbarHostState, coroutineScope)
 
-        Scaffold(
-            snackbarHost = {
-                SnackbarHost(
-                    hostState = snackbarHostState,
-                )
-            },
-        ) {
-            NavHost(
-                navController = navController,
-                startDestination = startDestination,
+        FoxioBackgroundCanvas {
+            Scaffold(
+                containerColor = Color.Transparent,
+                snackbarHost = {
+                    SnackbarHost(
+                        hostState = snackbarHostState,
+                    )
+                },
             ) {
-                goodtimeNavGraph(
+                NavHost(
                     navController = navController,
-                    mainViewModel = mainViewModel,
-                    onSurfaceClick = onSurfaceClick,
-                    hideBottomBar = { hideBottomBar.value },
-                    onUpdateClicked = onUpdateClicked,
+                    startDestination = startDestination,
+                ) {
+                    goodtimeNavGraph(
+                        navController = navController,
+                        mainViewModel = mainViewModel,
+                        onSurfaceClick = onSurfaceClick,
+                        hideBottomBar = { hideBottomBar.value },
+                        onUpdateClicked = onUpdateClicked,
+                    )
+                }
+            }
+            if (showLaunchSplash) {
+                FoxioLaunchOverlay(
+                    feel = uiState.foxioAppearance.motionFeel,
+                    onFinished = { showLaunchSplash = false },
                 )
             }
         }

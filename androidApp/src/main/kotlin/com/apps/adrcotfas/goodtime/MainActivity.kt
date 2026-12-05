@@ -52,8 +52,15 @@ class MainActivity : GoodtimeMainActivity() {
 
         restoreGoodtimeLauncherIfNeeded(this)
 
-        // Keep splash screen visible while loading
+        // Keep splash screen visible while loading; exit immediately for Foxio launch overlay handoff
         splashScreen.setKeepOnScreenCondition { viewModel.uiState.value.loading }
+        splashScreen.setOnExitAnimationListener { splashProvider ->
+            splashProvider.view.animate()
+                .alpha(0f)
+                .setDuration(120L)
+                .withEndAction { splashProvider.remove() }
+                .start()
+        }
 
         setupPictureInPicture(timerViewModel) { isPipMode = it }
 

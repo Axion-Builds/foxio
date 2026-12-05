@@ -22,6 +22,7 @@ import androidx.lifecycle.viewModelScope
 import com.apps.adrcotfas.goodtime.bl.TimerManager
 import com.apps.adrcotfas.goodtime.bl.isActive
 import com.apps.adrcotfas.goodtime.bl.isFinished
+import com.apps.adrcotfas.goodtime.data.foxio.FoxioAppearanceSettings
 import com.apps.adrcotfas.goodtime.data.settings.NotificationPermissionState
 import com.apps.adrcotfas.goodtime.data.settings.SettingsRepository
 import com.apps.adrcotfas.goodtime.data.settings.ThemePreference
@@ -48,6 +49,7 @@ data class MainUiState(
     val isUpdateAvailable: Boolean = false,
     val wasNotificationPermissionDenied: Boolean = false,
     val lastDismissedUpdateVersionCode: Long = 0,
+    val foxioAppearance: FoxioAppearanceSettings = FoxioAppearanceSettings(),
 )
 
 class MainViewModel(
@@ -71,7 +73,8 @@ class MainViewModel(
                         old.uiSettings.showWhenLocked == new.uiSettings.showWhenLocked &&
                         old.shouldAskForReview == new.shouldAskForReview &&
                         old.notificationPermissionState == new.notificationPermissionState &&
-                        old.lastDismissedUpdateVersionCode == new.lastDismissedUpdateVersionCode
+                        old.lastDismissedUpdateVersionCode == new.lastDismissedUpdateVersionCode &&
+                        old.foxioAppearance == new.foxioAppearance
                 }.collect { settings ->
                     _uiState.update {
                         it.copy(
@@ -89,6 +92,7 @@ class MainViewModel(
                             settings.notificationPermissionState ==
                                 NotificationPermissionState.DENIED,
                             lastDismissedUpdateVersionCode = settings.lastDismissedUpdateVersionCode,
+                            foxioAppearance = settings.foxioAppearance,
                         )
                     }
                 }
