@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="unlock_premium">Lås Premium Op</string>
+    <string name="unlock_premium_to_access_features">Lås Premium op for at få adgang til funktioner</string>
+    <string name="unlock_timer_style">Oplås Premium for at gemme timertilpasning</string>
+    <string name="unlock_premium_tagline">Én gang køb. Ingen abonnementer. Bare bedre produktivitet.</string>
+    <string name="unlock_premium_desc1">%1$s er et indie open source tidsstyringsværktøj, der er designet til enkelhed og en fantastisk brugeroplevelse - uden annoncer, sporing eller dataindsamling.</string>
+    <string name="unlock_premium_desc2">Hvis du finder det nyttigt, overveje at opgradere til premium-versionen for at låse op for flere funktioner.</string>
+    <string name="unlock_premium_desc3">Din støtte hjælper fremtidige forbedringer!</string>
+    <string name="support_development">Støt udvikling</string>
+    <string name="unlock_colors">Lås farver op</string>
+    <string name="support_donate_desc">Hvis du finder det nyttigt, overveje at gøre en donation.</string>
+    <string name="feature_labels_title">Etiketter</string>
+    <string name="feature_labels_desc1">Tildel farvede etiketter med brugerdefinerede tidsprofiler</string>
+    <string name="feature_labels_desc2">Arkivér etiketter for bedre organisation</string>
+    <string name="feature_timer_customization_title">Tilpasning Af Timer</string>
+    <string name="feature_timer_customization_desc1">Justér størrelse, vægt og fordybende tilstand</string>
+    <string name="feature_timer_customization_desc2">Skjul sekunder og andre indikatorer</string>
+    <string name="feature_notifications_title">Avancerede Notifikationer</string>
+    <string name="feature_notifications_desc1">Aktiver fakkel og vedvarende advarsler</string>
+    <string name="feature_stats_title">Forbedret statistik</string>
+    <string name="feature_stats_desc1">Visualisér data baseret på etiketter</string>
+    <string name="feature_stats_desc2">Tilføj eller rediger afsluttede sessioner manuelt</string>
+    <string name="feature_stats_desc3">Tilføj noter til afsluttede sessioner</string>
+    <string name="feature_backup_title"><![CDATA[Sikkerhedskopi Og Eksport]]></string>
+    <string name="feature_backup_desc1">Eksporter og importer sikkerhedskopier til etiketter og statistik</string>
+    <string name="feature_backup_desc2">Eksporter statistik som CSV eller JSON</string>
+    <string name="feature_support_title">Støt udvikling</string>
+    <string name="feature_support_desc1">Lås alle fremtidige funktioner gratis op</string>
+</resources>

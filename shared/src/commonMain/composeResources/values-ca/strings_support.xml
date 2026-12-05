@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="unlock_premium">Desbloqueja Premium</string>
+    <string name="unlock_premium_to_access_features">Desbloqueja Premium per accedir a les funcions</string>
+    <string name="unlock_timer_style">Desbloqueja Premium per estalviar la personalització del temporitzador</string>
+    <string name="unlock_premium_tagline">Compra única. Sense subscripcions. Només una millor productivitat.</string>
+    <string name="unlock_premium_desc1">%1$s és una eina independent de gestió del temps de codi obert, dissenyada per a la simplicitat i una gran experiència d'usuari, sense anuncis, seguiment ni recollida de dades.</string>
+    <string name="unlock_premium_desc2">Si ho trobeu útil, penseu a actualitzar a la versió premium per desbloquejar més funcions.</string>
+    <string name="unlock_premium_desc3">El vostre suport ajuda a millores futures!</string>
+    <string name="support_development">Dóna suport al desenvolupament</string>
+    <string name="unlock_colors">Desbloqueja colors</string>
+    <string name="support_donate_desc">Si ho trobeu útil, penseu a fer una donació.</string>
+    <string name="feature_labels_title">Etiquetes</string>
+    <string name="feature_labels_desc1">Assigna etiquetes de colors amb perfils de temps personalitzats</string>
+    <string name="feature_labels_desc2">Arxiu etiquetes per a una millor organització</string>
+    <string name="feature_timer_customization_title">Personalització del temporitzador</string>
+    <string name="feature_timer_customization_desc1">Ajusteu la mida, el pes i el mode immersiu</string>
+    <string name="feature_timer_customization_desc2">Amaga els segons i altres indicadors</string>
+    <string name="feature_notifications_title">Notificacions de recordatoris</string>
+    <string name="feature_notifications_desc1">Activa les alertes de torxa i persistents</string>
+    <string name="feature_stats_title">Estadístiques millorades</string>
+    <string name="feature_stats_desc1">Visualitza les dades a partir d'etiquetes</string>
+    <string name="feature_stats_desc2">Afegiu o editeu manualment sessions completades</string>
+    <string name="feature_stats_desc3">Afegeix notes a les sessions finalitzades</string>
+    <string name="feature_backup_title"><![CDATA[Còpia de seguretat i exportació]]></string>
+    <string name="feature_backup_desc1">Exporta i importa còpies de seguretat d'etiquetes i estadístiques</string>
+    <string name="feature_backup_desc2">Exporta les estadístiques com a CSV o JSON</string>
+    <string name="feature_support_title">Dóna suport al desenvolupament</string>
+    <string name="feature_support_desc1">Tot futur ofereix de franc</string>
+</resources>

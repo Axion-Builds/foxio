@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="intro1_title">Forbliv Fokuseret</string>
+    <string name="intro1_desc1">Øg produktiviteten med tidsbestemte arbejdssessioner.</string>
+    <string name="intro1_desc2">Vælg mellem en struktureret nedtælling eller en fleksibel optællingstime.</string>
+    <string name="intro2_title">Opdater Dit Sind</string>
+    <string name="intro2_desc1">Tag veltjente pauser til at genoplade og holde skarp.</string>
+    <string name="intro2_desc2">For optælling timere, akkumulere pause tid, mens du arbejder.</string>
+    <string name="intro3_title">Kom i gang</string>
+    <string name="intro3_desc1">Spor dine fremskridt med detaljerede statistikker.</string>
+    <string name="intro3_desc2">Beat udsættelse og forbedre dit fokus.</string>
+    <string name="tutorial_title">Guide</string>
+    <string name="tutorial_use_gestures">Brug bevægelser til at styre timeren</string>
+    <string name="tutorial_tap">👆 Tryk på timeren for at starte og pause.</string>
+    <string name="tutorial_swipe_right">👉 Stryg til venstre eller højre for at springe den aktuelle session over.</string>
+    <string name="tutorial_swipe_up">☝️ Stryg op til at tilføje et minut.</string>
+    <string name="tutorial_swipe_down">👇 Stryg nedad for at stoppe.</string>
+    <string name="tutorial_time_profiles">For at ændre tidsprofilen, rediger den tilknyttede etiket</string>
+</resources>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="stats_title">Estadí­stiques</string>
+    <string name="stats_overview">Visió general</string>
+    <string name="stats_timeline">Cronologia</string>
+    <string name="stats_today">Avui</string>
+    <string name="stats_week">Setmana %1$s</string>
+    <string name="stats_total">Total</string>
+    <string-array name="stats_overview_type_options">
+        <item>Sessions</item>
+        <item>Temps</item>
+    </string-array>
+    <string name="stats_history_title">Història</string>
+    <string-array name="stats_history_interval_type_options">
+        <item>Dies</item>
+        <item>Setmanes</item>
+        <item>Mesos</item>
+        <item>Quatrimestres</item>
+        <item>Anys</item>
+    </string-array>
+    <string name="stats_productive_hours">Hores productives</string>
+    <string name="stats_heatmap">Mapa de calor</string>
+    <string name="stats_focus_distribution">Distribució de la feina</string>
+    <string name="stats_focus_break_ratio">Relació enfocament/descans</string>
+    <string name="stats_add_session">Afegeixi sessió</string>
+    <string name="stats_focus">Concentració</string>
+    <string name="stats_break">Descans</string>
+    <string name="stats_duration">Duració</string>
+    <string name="stats_time">Temps</string>
+    <string name="stats_label">Etiqueta</string>
+    <string name="stats_delete_selected_sessions">Eliminar les sessions seleccionades?</string>
+    <string name="stats_change_label_of_selected_sessions">Vols canviar l'etiqueta de les sessions seleccionades?</string>
+    <string name="stats_add_notes">Afegir notes</string>
+    <string name="stats_select_all">Seleccionar tot</string>
+    <string name="stats_no_items">Sense articles</string>
+    <string name="stats_show_label_breakdown_title">Show label breakdown</string>
+    <string name="stats_show_label_breakdown_desc">Visualize data as stacked bars separated by label</string>
+    <string name="stats_more_options">More options</string>
+    <string name="stats_show_breaks">Show breaks</string>
+    <string name="stats_show_archived">Show archived</string>
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="labels_title">Etiquetes</string>
+    <string name="labels_default_label_name">per defecte</string>
+    <string name="labels_others">altres</string>
+    <string name="labels_countdown">Compte enrere</string>
+    <string name="labels_count_up">Compte amunt</string>
+    <string name="labels_focus_time">Temps de productivitat</string>
+    <string name="labels_break_time">Temps de descans</string>
+    <string name="labels_long_break">Pausa Llarga</string>
+    <string name="labels_sessions_before_long_break">Nombre de sessions abans del descans llarg</string>
+    <string name="labels_enable_break_budget">Activa el pressupost de descans</string>
+    <string name="labels_focus_break_ratio">Relació enfocament/descans</string>
+    <string name="labels_select_active_label">Seleccioneu l'etiqueta activa</string>
+    <string name="labels_edit_labels">Edita l'etiqueta</string>
+    <string name="labels_edit_active_label">Seleccioneu l'etiqueta activa</string>
+    <string name="labels_break_budget_info">Guanyeu temps de descans mentre us concentreu</string>
+    <string name="labels_break_budget_desc1">El vostre pressupost de descans augmenta segons la vostra relació enfocament/descans seleccionat i disminueix quan se us interromp.</string>
+    <string name="labels_break_budget_desc2">Fes pauses quan vulguis.</string>
+    <string name="labels_break_budget">Pressupost de descans</string>
+    <string name="labels_follow_default_time_profile">Seguiu el perfil horari predeterminat</string>
+    <string name="labels_add_label">Afegir etiqueta</string>
+    <string name="labels_add_label_name">Afegeix el nom de l'etiqueta</string>
+    <string name="labels_label_name_already_exists">L'etiqueta ja existeix</string>
+    <string name="labels_archived_labels_title">Etiquetes arxivades</string>
+    <string name="labels_delete">Voleu eliminar %1$s?</string>
+    <string name="labels_delete_desc">Si suprimiu aquesta etiqueta, s'eliminarà de les sessions completades associades.</string>
+    <string name="labels_more_about">More about %1$s</string>
+    <string name="labels_archive">Arxiva</string>
+    <string name="labels_archived">Archived</string>
+    <string name="labels_unarchive">Desarxiva</string>
+    <string name="labels_select_label">Selecciona una Etiqueta</string>
+    <string name="labels_select_labels">Selecciona etiquetes</string>
+    <string name="labels_edit_label">Editar etiqueta</string>
+    <string name="labels_delete_label_confirmation">Si suprimiu aquesta etiqueta, s'eliminarà de les sessions completades associades.</string>
+    <string name="labels_navigate_to_archived">Navegueu a les etiquetes arxivades</string>
+    <string name="labels_clear_label">Clear label</string>
+    <string name="labels_delete_label_name">Voleu eliminar %1$s</string>
+    <string name="labels_archive_label_name">Archive %1$s</string>
+    <string name="labels_duplicate_label_name">Duplicate %1$s</string>
+    <string name="labels_edit_label_name">Edit %1$s</string>
+    <string name="labels_custom">Custom</string>
+</resources>

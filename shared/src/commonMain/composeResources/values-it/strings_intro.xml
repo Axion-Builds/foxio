@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="intro1_title">Rimani concentrato</string>
+    <string name="intro1_desc1">Aumenta la produttività con sessioni di lavoro temporizzate.</string>
+    <string name="intro1_desc2">Scegli tra un timer strutturato o un cronometro flessibile.</string>
+    <string name="intro2_title">Aggiorna la tua mente</string>
+    <string name="intro2_desc1">Prendi delle meritate pause per ricaricarti e mantenere la concentrazione.</string>
+    <string name="intro2_desc2">Per il cronometro si accumula il tempo di pausa man mano che si lavora.</string>
+    <string name="intro3_title">Inizia adesso</string>
+    <string name="intro3_desc1">Traccia i tuoi progressi con statistiche dettagliate.</string>
+    <string name="intro3_desc2">Sconfiggi la procrastinazione e migliora la tua concentrazione.</string>
+    <string name="tutorial_title">Tutorial</string>
+    <string name="tutorial_use_gestures">Usa i gesti per controllare il timer</string>
+    <string name="tutorial_tap">👆 Premi il timer per iniziare o per fermarti.</string>
+    <string name="tutorial_swipe_right">👉 Scorri verso sinistra o destra per saltare la sessione corrente.</string>
+    <string name="tutorial_swipe_up">☝️ Scorri verso l'alto per aggiungere un altro minuto.</string>
+    <string name="tutorial_swipe_down">👇 Scorri verso il basso per fermare la sessione corrente.</string>
+    <string name="tutorial_time_profiles">Per modificare il profilo temporale, modifica l'etichetta associata</string>
+</resources>

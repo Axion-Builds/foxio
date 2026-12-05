@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="unlock_premium">Разблокировать Премиум</string>
+    <string name="unlock_premium_to_access_features">Разблокировать Премиум для доступа к функциям</string>
+    <string name="unlock_timer_style">Разблокировать Премиум для сохранения настройки таймера</string>
+    <string name="unlock_premium_tagline">Единоразовая покупка. Без подписки. Просто лучшая производительность.</string>
+    <string name="unlock_premium_desc1">%1$s является инди утилитой управления временем с открытым исходным кодом, предназначенной для простоты и отличного пользовательского опыта — без рекламы и слежения или сбора данных.</string>
+    <string name="unlock_premium_desc2">Если вы считаете это полезным, попробуйте перейти на премиум-версию, чтобы разблокировать больше функций.</string>
+    <string name="unlock_premium_desc3">Ваша поддержка помогает в дальнейшем улучшениях!</string>
+    <string name="support_development">Поддержать разработку</string>
+    <string name="unlock_colors">Разблокировать цвета</string>
+    <string name="support_donate_desc">Если вы считаете это полезным, подумайте о пожертвовании.</string>
+    <string name="feature_labels_title">Метки</string>
+    <string name="feature_labels_desc1">Назначить цветные метки с пользовательскими профилями времени</string>
+    <string name="feature_labels_desc2">Архивировать метки для лучшей организации</string>
+    <string name="feature_timer_customization_title">Настройка таймера</string>
+    <string name="feature_timer_customization_desc1">Настроить режимы размера, веса и погружения</string>
+    <string name="feature_timer_customization_desc2">Скрыть секунды и другие индикаторы</string>
+    <string name="feature_notifications_title">Расширенные уведомления</string>
+    <string name="feature_notifications_desc1">Включить фонарик и постоянные оповещения</string>
+    <string name="feature_stats_title">Расширенная статистика</string>
+    <string name="feature_stats_desc1">Визуализация данных на основе меток</string>
+    <string name="feature_stats_desc2">Добавление или редактирование завершенных сессий вручную</string>
+    <string name="feature_stats_desc3">Добавить заметки к завершенным сессиям</string>
+    <string name="feature_backup_title"><![CDATA[Резервное копирование и экспорт]]></string>
+    <string name="feature_backup_desc1">Экспорт и импорт резервных копий для меток и статистики</string>
+    <string name="feature_backup_desc2">Экспортировать статистику в CSV или JSON</string>
+    <string name="feature_support_title">Поддержать разработку</string>
+    <string name="feature_support_desc1">Разблокировать все будущие функции бесплатно</string>
+</resources>

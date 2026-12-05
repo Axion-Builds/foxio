@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="intro1_title">Μείνετε Εστιασμένη</string>
+    <string name="intro1_desc1">Ενισχύστε την παραγωγικότητα με τις χρονικές συνεδρίες εργασίας.</string>
+    <string name="intro1_desc2">Επιλέξτε ανάμεσα σε μια δομημένη αντίστροφη μέτρηση ή ένα ευέλικτο χρονόμετρο αντίστροφης μέτρησης.</string>
+    <string name="intro2_title">Ανανέωση Του Μυαλού Σας</string>
+    <string name="intro2_desc1">Πάρτε καλά κερδισμένα διαλείμματα για να επαναφορτιστεί και να παραμείνει απότομη.</string>
+    <string name="intro2_desc2">Για μετρητές μέτρησης, συσσωρεύονται χρόνο διακοπής καθώς εργάζεστε.</string>
+    <string name="intro3_title">Κάνε μία αρχή</string>
+    <string name="intro3_desc1">Παρακολουθήστε την πρόοδό σας με λεπτομερή στατιστικά στοιχεία.</string>
+    <string name="intro3_desc2">Χτυπήστε την αναβλητικότητα και ενισχύστε την εστίασή σας.</string>
+    <string name="tutorial_title">Οδηγός λειτουργίας</string>
+    <string name="tutorial_use_gestures">Χρησιμοποιήστε χειρονομίες για να ελέγξετε το χρονόμετρο</string>
+    <string name="tutorial_tap">👆 Πατήστε το χρονόμετρο να ξεκινήσετε και να διακόψετε.</string>
+    <string name="tutorial_swipe_right">👉 Σαρώστε προς τα αριστερά ή δεξιά για να παρακάμψετε την τρέχουσα περίοδο λειτουργίας.</string>
+    <string name="tutorial_swipe_up">☝️ Σαρώστε προς τα επάνω για να προσθέσετε ένα λεπτό ακόμη.</string>
+    <string name="tutorial_swipe_down">👇 Σύρετε προς τα κάτω για να σταματήσετε.</string>
+    <string name="tutorial_time_profiles">Για να τροποποιήσετε το προφίλ ώρας, επεξεργαστείτε την συσχετισμένη ετικέτα</string>
+</resources>

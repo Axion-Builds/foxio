@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="intro1_title">ফোকাস হারাবেন না</string>
+    <string name="intro1_desc1">সময়মত কাজের সেশনের সাথে উত্পাদনশীলতা বাড়ান।.</string>
+    <string name="intro1_desc2">একটি স্ট্রাকচার্ড কাউন্টডাউন বা একটি নমনীয় কাউন্ট-আপ টাইমারের মধ্যে বেছে নিন।</string>
+    <string name="intro2_title">আপনার মন রিফ্রেশ করুন</string>
+    <string name="intro2_desc1">রিচার্জ এবং তীক্ষ্ণ থাকার জন্য ভাল-অর্জিত বিরতি নিন।</string>
+    <string name="intro2_desc2">কাউন্ট-আপ টাইমারের জন্য, আপনি কাজ করার সময় বিরতির সময় সংগ্রহ করুন</string>
+    <string name="intro3_title">শুরু করুন</string>
+    <string name="intro3_desc1">বিস্তারিত পরিসংখ্যান সহ আপনার অগ্রগতি ট্র্যাক করুন</string>
+    <string name="intro3_desc2">বিলম্বকে হারান এবং আপনার ফোকাস বাড়ান</string>
+    <string name="tutorial_title">Tutorial</string>
+    <string name="tutorial_use_gestures">টাইমার নিয়ন্ত্রণ করতে অঙ্গভঙ্গি ব্যবহার করুন</string>
+    <string name="tutorial_tap">👆 টাইমার বিরতি শুরু করতে ট্যাপ করুন.</string>
+    <string name="tutorial_swipe_right">👉 বামে বা ডানে সেশনের এড়িয়ে যেতে সোয়াইপ করুন.</string>
+    <string name="tutorial_swipe_up">☝️ উপরে আরও এক মিনিট যোগ করতে সোয়াইপ করুন.</string>
+    <string name="tutorial_swipe_down">👇 Swipe down to stop.</string>
+    <string name="tutorial_time_profiles">To modify the time profile, edit the associated label</string>
+</resources>

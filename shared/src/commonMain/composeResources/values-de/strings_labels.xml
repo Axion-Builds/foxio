@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="labels_title">Etiketten</string>
+    <string name="labels_default_label_name">standard</string>
+    <string name="labels_others">andere</string>
+    <string name="labels_countdown">Countdown</string>
+    <string name="labels_count_up">Count-Up</string>
+    <string name="labels_focus_time">Fokuszeit</string>
+    <string name="labels_break_time">Pausenzeit</string>
+    <string name="labels_long_break">Lange Pause</string>
+    <string name="labels_sessions_before_long_break">Sitzungen vor langer Pause</string>
+    <string name="labels_enable_break_budget">Pausenbudget aktivieren</string>
+    <string name="labels_focus_break_ratio">Fokus/Pausenverhältnis</string>
+    <string name="labels_select_active_label">Aktive Bezeichnung auswählen</string>
+    <string name="labels_edit_labels">Labels bearbeiten</string>
+    <string name="labels_edit_active_label">Aktive Bezeichnung bearbeiten</string>
+    <string name="labels_break_budget_info">Verdienen Sie Pausenzeit während Sie fokussieren</string>
+    <string name="labels_break_budget_desc1">Dein Pausenbudget erhöht sich entsprechend dem gewählten Fokus/Pausenverhältnis und verringert sich bei Unterbrechungen.</string>
+    <string name="labels_break_budget_desc2">Nimm Pausen, wann immer du möchtest.</string>
+    <string name="labels_break_budget">Pausenbudget</string>
+    <string name="labels_follow_default_time_profile">Standard-Zeitprofil folgen</string>
+    <string name="labels_add_label">Beschriftung hinzufügen</string>
+    <string name="labels_add_label_name">Name hinzufügen</string>
+    <string name="labels_label_name_already_exists">Labelname existiert bereits</string>
+    <string name="labels_archived_labels_title">Archivierte Bezeichnungen</string>
+    <string name="labels_delete">%1$s löschen?</string>
+    <string name="labels_delete_desc">Das Löschen dieses Labels entfernt es von zugehörigen abgeschlossenen Sitzungen.</string>
+    <string name="labels_more_about">Mehr über %1$s</string>
+    <string name="labels_archive">Archivieren</string>
+    <string name="labels_archived">Archiviert</string>
+    <string name="labels_unarchive">Archivieren</string>
+    <string name="labels_select_label">Label auswählen</string>
+    <string name="labels_select_labels">Label auswählen</string>
+    <string name="labels_edit_label">Label bearbeiten</string>
+    <string name="labels_delete_label_confirmation">Das Löschen dieses Labels entfernt es von zugehörigen abgeschlossenen Sitzungen.</string>
+    <string name="labels_navigate_to_archived">Navigiere zu archivierten Labels</string>
+    <string name="labels_clear_label">Label löschen</string>
+    <string name="labels_delete_label_name">Löschen %1$s</string>
+    <string name="labels_archive_label_name">Archiv %1$s</string>
+    <string name="labels_duplicate_label_name">Duplicate %1$s</string>
+    <string name="labels_edit_label_name">Bearbeite %1$s</string>
+    <string name="labels_custom">Eigene</string>
+</resources>

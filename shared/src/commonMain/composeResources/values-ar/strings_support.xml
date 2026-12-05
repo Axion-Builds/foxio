@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="unlock_premium">فتح النسخة المميزة</string>
+    <string name="unlock_premium_to_access_features">فتح الميزات المتميزة للوصول إلى الميزات</string>
+    <string name="unlock_timer_style">فتح النسخة المميزة لحفظ تخصيص المؤقت</string>
+    <string name="unlock_premium_tagline">شراء لمرة واحدة. لا اشتراكات. فقط إنتاجية أفضل.</string>
+    <string name="unlock_premium_desc1">%1$s هو أداة لإدارة الوقت مفتوح المصدر، مصممة للبساطة والخبرة العظيمة للمستخدم - بدون إعلانات أو تتبع أو جمع بيانات.</string>
+    <string name="unlock_premium_desc2">إذا وجدتها مفيدة، فكر في الترقية إلى الإصدار المتميز لفتح المزيد من الميزات.</string>
+    <string name="unlock_premium_desc3">دعمك يساعد في التحسين في المستقبل!</string>
+    <string name="support_development">دعم التطوير</string>
+    <string name="unlock_colors">فتح الألوان</string>
+    <string name="support_donate_desc">إذا وجدت أنه مفيد، فكر في تقديم تبرع.</string>
+    <string name="feature_labels_title">التسميات</string>
+    <string name="feature_labels_desc1">تعيين تسميات ملونة مع ملفات تعريف زمنية مخصصة</string>
+    <string name="feature_labels_desc2">تسميات الأرشيف من أجل تنظيم أفضل</string>
+    <string name="feature_timer_customization_title">تخصيص المؤقت</string>
+    <string name="feature_timer_customization_desc1">ضبط الحجم، الوزن، ووضع الغمر</string>
+    <string name="feature_timer_customization_desc2">إخفاء الثواني والمؤشرات الأخرى</string>
+    <string name="feature_notifications_title">الإشعارات المتقدمة</string>
+    <string name="feature_notifications_desc1">تمكين الشعلة والتنبيهات المستمرة</string>
+    <string name="feature_stats_title">إحصاءات محسنة</string>
+    <string name="feature_stats_desc1">تصور البيانات استناداً إلى التسميات</string>
+    <string name="feature_stats_desc2">إضافة أو تحرير الجلسات المكتملة يدويا</string>
+    <string name="feature_stats_desc3">إضافة ملاحظات إلى الجلسات المنتهية</string>
+    <string name="feature_backup_title"><![CDATA[النسخ الاحتياطي والتصدير]]></string>
+    <string name="feature_backup_desc1">تصدير واستيراد النسخ الاحتياطي للتسميات والإحصاءات</string>
+    <string name="feature_backup_desc2">تصدير إحصائيات كـ CSV أو JSON</string>
+    <string name="feature_support_title">دعم التطوير</string>
+    <string name="feature_support_desc1">فتح جميع الميزات المستقبلية مجاناً</string>
+</resources>

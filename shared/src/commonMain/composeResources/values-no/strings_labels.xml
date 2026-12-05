@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="labels_title">Etiketter</string>
+    <string name="labels_default_label_name">standard</string>
+    <string name="labels_others">andre</string>
+    <string name="labels_countdown">Nedtelling</string>
+    <string name="labels_count_up">Oppsummering</string>
+    <string name="labels_focus_time">Fokus tid</string>
+    <string name="labels_break_time">Bryt tid</string>
+    <string name="labels_long_break">Lang pause</string>
+    <string name="labels_sessions_before_long_break">Økter før lange brudd</string>
+    <string name="labels_enable_break_budget">Aktiver pausebudsjett</string>
+    <string name="labels_focus_break_ratio">Fokus/brudd-forhold</string>
+    <string name="labels_select_active_label">Velg aktiv etikett</string>
+    <string name="labels_edit_labels">Redigere etiketter</string>
+    <string name="labels_edit_active_label">Rediger aktiv etikett</string>
+    <string name="labels_break_budget_info">Tjen pausetid når du fokuserer på</string>
+    <string name="labels_break_budget_desc1">Pausebudsjettet ditt øker i henhold til det valgte fokus/pause-forholdet og reduseres når du blir avbrutt.</string>
+    <string name="labels_break_budget_desc2">Ta pauser når du vil.</string>
+    <string name="labels_break_budget">Pausebudsjett</string>
+    <string name="labels_follow_default_time_profile">Følg standard tidsprofil</string>
+    <string name="labels_add_label">Legge til en etikett</string>
+    <string name="labels_add_label_name">Legg til etikett</string>
+    <string name="labels_label_name_already_exists">Etikettnavnet finnes allerede</string>
+    <string name="labels_archived_labels_title">Arkiverte etiketter</string>
+    <string name="labels_delete">Slette %1$s?</string>
+    <string name="labels_delete_desc">Sletting av denne etiketten vil fjerne den fra tilknyttede fullførte økter.</string>
+    <string name="labels_more_about">Mer om %1$s</string>
+    <string name="labels_archive">Arkiver</string>
+    <string name="labels_archived">Arkivert</string>
+    <string name="labels_unarchive">Avarkiver</string>
+    <string name="labels_select_label">Velg etikett</string>
+    <string name="labels_select_labels">Velg etiketter</string>
+    <string name="labels_edit_label">Rediger etikett</string>
+    <string name="labels_delete_label_confirmation">Sletting av denne etiketten vil fjerne den fra tilknyttede fullførte økter.</string>
+    <string name="labels_navigate_to_archived">Naviger til arkiverte etiketter</string>
+    <string name="labels_clear_label">Tøm etikett</string>
+    <string name="labels_delete_label_name">Slett %1$s</string>
+    <string name="labels_archive_label_name">Arkiver %1$s</string>
+    <string name="labels_duplicate_label_name">Duplicate %1$s</string>
+    <string name="labels_edit_label_name">Rediger %1$s</string>
+    <string name="labels_custom">Egendefinert</string>
+</resources>

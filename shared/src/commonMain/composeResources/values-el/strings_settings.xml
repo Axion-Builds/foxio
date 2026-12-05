@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="settings_title">Ρυθμίσεις</string>
+    <string name="settings_action_required">Απαιτείται ενέργεια</string>
+    <string name="settings_allow_background">Επιτρέψτε σε αυτήν την εφαρμογή να εκτελεστεί στο παρασκήνιο</string>
+    <string name="settings_allow_notifications">Επιτρέπονται ειδοποιήσεις</string>
+    <string name="settings_allow_alarms">Επιτρέψτε την άδεια συναγερμού για χρήση του χρονοδιακόπτη</string>
+    <string name="settings_allow">Αποδοχή</string>
+    <string name="settings_productivity_reminder_title">Υπενθύμιση παραγωγικότητας</string>
+    <string name="settings_days_of_the_week">Ημέρες της εβδομάδας</string>
+    <string name="settings_reminder_time">Ώρα υπενθύμισης</string>
+    <string name="settings_timer_style_title">Προσαρμογή Χρονομέτρου</string>
+    <string name="settings_user_interface">Περιβάλλον χρήστη</string>
+    <string name="settings_notifications_title">Ειδοποιήσεις</string>
+    <string name="settings_custom_start_of_day_title">Προσαρμοσμένη έναρξη της ημέρας</string>
+    <string name="settings_custom_start_of_day_desc">Καθορίζει πότε αρχίζει η ημέρα για τα στατιστικά</string>
+    <string name="settings_start_of_the_week">Έναρξη της εβδομάδας</string>
+    <string name="settings_theme">Θέμα</string>
+    <string-array name="settings_theme_options">
+        <item>Σύστημα</item>
+        <item>Φωτεινό</item>
+        <item>Σκοτεινό</item>
+    </string-array>
+    <string name="settings_use_dynamic_color">Χρήση Δυναμικού Χρώματος</string>
+    <string name="settings_during_work_sessions">Κατά τη διάρκεια των συνεδριών</string>
+    <string name="settings_fullscreen_mode">Λειτουργία πλήρους οθόνης</string>
+    <string name="settings_true_black_mode_title">Αληθινή μαύρη λειτουργία</string>
+    <string name="settings_true_black_mode_desc">Χρήση πραγματικού μαύρου για το φόντο</string>
+    <string name="settings_keep_the_screen_on">Κράτησε την οθόνη ανοικτή</string>
+    <string name="settings_screensaver_mode">Λειτουργία οθόνης</string>
+    <string name="settings_pip_mode_title">Εικόνα σε εικόνα</string>
+    <string name="settings_pip_mode_desc">Εμφάνιση του χρονομέτρου σε μικρό παράθυρο όταν φεύγετε από την εφαρμογή</string>
+    <string name="settings_do_not_disturb_mode">Λειτουργία "Μην ενοχλείτε"</string>
+    <string name="settings_click_to_grant_permission">Κάνε κλικ για παραχώρηση άδειας</string>
+    <string name="settings_demo">επίδειξη</string>
+    <string name="settings_refresh_demo_label">Ανανέωση ετικέτας επίδειξης</string>
+    <string name="settings_show_status_title">Εμφάνιση κατάστασης</string>
+    <string name="settings_show_status_desc">Εικονίδιο που δείχνει εργασία ή διάλειμμα</string>
+    <string name="settings_show_sessions_long_break_title">Εμφάνιση συνεδριών μέχρι το μεγάλο διάλειμμα</string>
+    <string name="settings_show_sessions_long_break_desc">Για χρονοδιακόπτες αντίστροφης μέτρησης με μεγάλα διαλείμματα ενεργοποιημένα</string>
+    <string name="settings_show_label">Εμφάνιση ετικέτας</string>
+    <string name="settings_hide_seconds">Απόκρυψη δευτερολέπτων</string>
+    <string name="settings_focus_complete_sound">Εστίαση στον πλήρη ήχο</string>
+    <string name="settings_break_complete_sound">Διάλειμμα πλήρους ήχου</string>
+    <string name="settings_silent">Αθόρυβο</string>
+    <string name="settings_default">Προεπιλογή</string>
+    <string name="settings_your_sounds">Οι ήχοι σας</string>
+    <string name="settings_system_sounds">Ήχοι συστήματος</string>
+    <string name="settings_delete_sound">Διαγραφή ήχου</string>
+    <string name="settings_remove">Αφαίρεση</string>
+    <string name="settings_add_custom_sound">Προσθήκη προσαρμοσμένου ήχου</string>
+    <string name="settings_override_sound_profile_title">Παρέκαμψε το προφίλ ήχου</string>
+    <string name="settings_override_sound_profile_desc">Ο ήχος ειδοποιήσεων συμπεριφέρεται σαν ξυπνητήρι</string>
+    <string name="settings_sound_volume">Ένταση ήχου</string>
+    <string name="settings_vibration_strength">Ένταση δόνησης</string>
+    <string name="settings_torch_title">Φακός</string>
+    <string name="settings_screen_flash_title">Φλας οθόνης</string>
+    <string name="settings_torch_desc">Μια οπτική ειδοποίηση για αθόρυβα περιβάλλοντα</string>
+    <string name="settings_insistent_notification_title">Επίμονη ειδοποίηση</string>
+    <string name="settings_insistent_notification_desc">Επαναλάβετε την ειδοποίηση μέχρι να ακυρωθεί</string>
+    <string name="settings_auto_start_focus_title">Αυτόματη έναρξη εστίασης</string>
+    <string name="settings_auto_start_focus_desc">Ξεκινήστε τη συνεδρία εργασίας μετά από ένα διάλειμμα χωρίς αλληλεπίδραση χρήστη</string>
+    <string name="settings_auto_start_break_title">Αυτόματη διακοπή εκκίνησης</string>
+    <string name="settings_auto_start_break_desc">Εκκίνηση συνεδρίας διακοπής μετά από μια συνεδρία εργασίας χωρίς αλληλεπίδραση χρήστη</string>
+    <string name="settings_display_over_lock_screen">Εμφάνιση πάνω από την οθόνη κλειδώματος</string>
+    <string name="settings_display_over_lock_screen_desc">Κρατήστε την εφαρμογή ορατή πάνω από την οθόνη κλειδώματος</string>
+    <string name="settings_timer_durations_title">Προφίλ χρονομέτρου</string>
+    <string name="settings_timer_durations_desc">Όρισε την διάρκεια για εργασία και διαλείμματα</string>
+    <string name="settings_create_profile">Δημιουργία προφίλ</string>
+    <string name="settings_delete_profile">Διαγραφή προφίλ</string>
+    <string name="settings_delete_profile_confirmation">Είστε βέβαιοι ότι θέλετε να διαγράψετε το %1$s?</string>
+    <string name="settings_language">Γλώσσες</string>
+    <string name="settings_update">Ενημέρωση</string>
+    <string name="settings_update_available">Μια νέα ενημέρωση είναι διαθέσιμη</string>
+    <string name="settings_general_title">Γενικά</string>
+    <string name="settings_display_and_appearance">Εμφάνιση και εμφάνιση</string>
+    <string name="settings_timer_and_sessions">Χρονοδιακόπτης και συνεδρίες</string>
+</resources>

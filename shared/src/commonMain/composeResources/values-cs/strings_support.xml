@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="unlock_premium">Odemknout prémium verzi</string>
+    <string name="unlock_premium_to_access_features">Odemkněte Premium pro přístup k funkcím</string>
+    <string name="unlock_timer_style">Odemkněte Premium pro uložení změn časovače</string>
+    <string name="unlock_premium_tagline">Jednorázový nákup. Žádné předplatné. Jen lepší produktivita.</string>
+    <string name="unlock_premium_desc1">%1$s je nezávislý open-source nástroj pro time management, navržený pro jednoduchost a skvělý uživatelský zážitek – bez reklam, sledování nebo sběru dat.</string>
+    <string name="unlock_premium_desc2">Pokud to považujete za užitečné, zvažte upgrade na prémiovou verzi, abyste odemkli více funkcí.</string>
+    <string name="unlock_premium_desc3">Vaše pomoc umožňuje další zlepšování!</string>
+    <string name="support_development">Podpořte vývoj</string>
+    <string name="unlock_colors">Odemknout barvy</string>
+    <string name="support_donate_desc">Pokud to považujete za užitečné, zvažte poskytnutí příspěvku.</string>
+    <string name="feature_labels_title">Štítky</string>
+    <string name="feature_labels_desc1">Přiřadit barevné štítky s vlastním časovým profilem</string>
+    <string name="feature_labels_desc2">Archivovat popisky pro lepší organizaci</string>
+    <string name="feature_timer_customization_title">Přizpůsobení časovače</string>
+    <string name="feature_timer_customization_desc1">Upravit velikost, hmotnost a pohlcující režim</string>
+    <string name="feature_timer_customization_desc2">Skrýt sekundy a další indikátory</string>
+    <string name="feature_notifications_title">Rozšířená oznámení</string>
+    <string name="feature_notifications_desc1">Povolit světelná upozornění a trvalá upozornění</string>
+    <string name="feature_stats_title">Vylepšené statistiky</string>
+    <string name="feature_stats_desc1">Vizualizace dat na základě štítků</string>
+    <string name="feature_stats_desc2">Ručně přidat nebo upravit dokončené pracovní bloky</string>
+    <string name="feature_stats_desc3">Přidat poznámky k dokončeným blokům</string>
+    <string name="feature_backup_title"><![CDATA[Záloha a export]]></string>
+    <string name="feature_backup_desc1">Exportovat a importovat zálohy pro popisky a statistiky</string>
+    <string name="feature_backup_desc2">Exportovat statistiky jako CSV nebo JSON</string>
+    <string name="feature_support_title">Podpořte vývoj</string>
+    <string name="feature_support_desc1">Odemknout všechny budoucí funkce zdarma</string>
+</resources>

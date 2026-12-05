@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="settings_title">הגדרות</string>
+    <string name="settings_action_required">פעולה דרושה</string>
+    <string name="settings_allow_background">התרה לאפליקציה לפעול ברקע</string>
+    <string name="settings_allow_notifications">הרשה הודעות</string>
+    <string name="settings_allow_alarms">Allow alarm permission to use the timer</string>
+    <string name="settings_allow">אפשרו</string>
+    <string name="settings_productivity_reminder_title">תזכורת לפרודוקטיביות</string>
+    <string name="settings_days_of_the_week">ימי השבוע</string>
+    <string name="settings_reminder_time">זמן תזכורת</string>
+    <string name="settings_timer_style_title">התאמה אישית של טיימר</string>
+    <string name="settings_user_interface">User interface</string>
+    <string name="settings_notifications_title">התראות</string>
+    <string name="settings_custom_start_of_day_title">תחילת יום מותאמת אישית</string>
+    <string name="settings_custom_start_of_day_desc">מגדיר מתי מתחיל היום לסטטיסטיקה</string>
+    <string name="settings_start_of_the_week">תחילת השבוע</string>
+    <string name="settings_theme">ערכת עיצוב</string>
+    <string-array name="settings_theme_options">
+        <item>מערכת</item>
+        <item>בהיר</item>
+        <item>כהה</item>
+    </string-array>
+    <string name="settings_use_dynamic_color">השתמש בצבע דינמי</string>
+    <string name="settings_during_work_sessions">במהלך סשני עבודה</string>
+    <string name="settings_fullscreen_mode">מצב מסך מלא</string>
+    <string name="settings_true_black_mode_title">השתמש במצב דינמי אמיתי שחור</string>
+    <string name="settings_true_black_mode_desc">השתמש בשחור אמיתי עבור הרקע</string>
+    <string name="settings_keep_the_screen_on">השאר את המסך דלוק</string>
+    <string name="settings_screensaver_mode">מצב שומר מסך</string>
+    <string name="settings_pip_mode_title">תמונה בתוך תמונה</string>
+    <string name="settings_pip_mode_desc">הצגת הטיימר בחלון קטן ביציאה מהאפליקציה</string>
+    <string name="settings_do_not_disturb_mode">הפעל מצב "נא לא להפריע"</string>
+    <string name="settings_click_to_grant_permission">לחץ כדי להעניק הרשאה</string>
+    <string name="settings_demo">הדגמה</string>
+    <string name="settings_refresh_demo_label">רענן את תווית ההדגמה</string>
+    <string name="settings_show_status_title">מצב הסדרה</string>
+    <string name="settings_show_status_desc">סמל המציין עבודה או הפסקה</string>
+    <string name="settings_show_sessions_long_break_title">הצג הפעלות עד הפסקה ארוכה</string>
+    <string name="settings_show_sessions_long_break_desc">עבור טיימרים לספירה לאחור עם הפסקות ארוכות מופעלות</string>
+    <string name="settings_show_label">הצג תוית</string>
+    <string name="settings_hide_seconds">הסתר שניות</string>
+    <string name="settings_focus_complete_sound">מיקוד צליל שלם</string>
+    <string name="settings_break_complete_sound">הפסקה הושלמה</string>
+    <string name="settings_silent">שקט</string>
+    <string name="settings_default">ברירת מחדל</string>
+    <string name="settings_your_sounds">הצלילים שלך</string>
+    <string name="settings_system_sounds">צלילי מערכת</string>
+    <string name="settings_delete_sound">האם למחוק את הצליל?</string>
+    <string name="settings_remove">האם למחוק את הצלי?</string>
+    <string name="settings_add_custom_sound">להוסיף צליל מותאם אישית</string>
+    <string name="settings_override_sound_profile_title">עקוף פרופיל שמע</string>
+    <string name="settings_override_sound_profile_desc">צליל ההתראה יתנהג כמו התרעה</string>
+    <string name="settings_sound_volume">עוצמת קול</string>
+    <string name="settings_vibration_strength">עוצמת רטט</string>
+    <string name="settings_torch_title">Torch</string>
+    <string name="settings_screen_flash_title">Screen flash</string>
+    <string name="settings_torch_desc">התראה חזותית עבור סביבות שקטות</string>
+    <string name="settings_insistent_notification_title">התראה עקשנית</string>
+    <string name="settings_insistent_notification_desc">חוזר על ההתראה עד לביטולה</string>
+    <string name="settings_auto_start_focus_title">הפעלה אוטומטית של עבודה</string>
+    <string name="settings_auto_start_focus_desc">מתחיל סשן עבודה לאחר סיום הפסקה, ללא אינטראקציה מצד המשתמש</string>
+    <string name="settings_auto_start_break_title">הפעלה אוטומטית של הפסקה</string>
+    <string name="settings_auto_start_break_desc">מתחיל הפסקה לאחר סיום סשן עבודה, ללא אינטראקציה מצד המשתמש</string>
+    <string name="settings_display_over_lock_screen">תצוגה מעל מסך נעילה</string>
+    <string name="settings_display_over_lock_screen_desc">השאר את האפליקציה גלויה על מסך הנעילה</string>
+    <string name="settings_timer_durations_title">Timer profile</string>
+    <string name="settings_timer_durations_desc">הגדר את משך סשני העבודה וההפסקה</string>
+    <string name="settings_create_profile">Create profile</string>
+    <string name="settings_delete_profile">Delete profile</string>
+    <string name="settings_delete_profile_confirmation">Are you sure you want to delete %1$s?</string>
+    <string name="settings_language">שפה</string>
+    <string name="settings_update">עדכון</string>
+    <string name="settings_update_available">עדכון חדש זמין</string>
+    <string name="settings_general_title">כללי</string>
+    <string name="settings_display_and_appearance">תצוגה ומראה</string>
+    <string name="settings_timer_and_sessions">טיימר והפעלות</string>
+</resources>

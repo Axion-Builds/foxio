@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="stats_title">পরিসংখ্যান</string>
+    <string name="stats_overview">সংক্ষিপ্ত বিবরণ</string>
+    <string name="stats_timeline">টাইমলাইন</string>
+    <string name="stats_today">আজ</string>
+    <string name="stats_week">সপ্তাহ %1$s</string>
+    <string name="stats_total">মোট</string>
+    <string-array name="stats_overview_type_options">
+        <item>সেশন</item>
+        <item>সময়</item>
+    </string-array>
+    <string name="stats_history_title">ইতিহাস</string>
+    <string-array name="stats_history_interval_type_options">
+        <item>দিন</item>
+        <item>কয়েক সপ্তাহ</item>
+        <item>মাস</item>
+        <item>কোয়ার্টার</item>
+        <item>বছর</item>
+    </string-array>
+    <string name="stats_productive_hours">Productive hours</string>
+    <string name="stats_heatmap">হিটম্যাপ</string>
+    <string name="stats_focus_distribution">ফোকাস বিতরণ</string>
+    <string name="stats_focus_break_ratio">ফোকাস/ব্রেক অনুপাত</string>
+    <string name="stats_add_session">সেশন যোগ করুন</string>
+    <string name="stats_focus">ফোকাস</string>
+    <string name="stats_break">বিরতি</string>
+    <string name="stats_duration">সময়কাল</string>
+    <string name="stats_time">সময়</string>
+    <string name="stats_label">লেবেল</string>
+    <string name="stats_delete_selected_sessions">নির্বাচিত এন্ট্রি মুছবেন?</string>
+    <string name="stats_change_label_of_selected_sessions">নির্বাচিত সেশনের লেবেল পরিবর্তন করবেন?</string>
+    <string name="stats_add_notes">নোট যোগ করুন</string>
+    <string name="stats_select_all">সব নির্বাচন করুন</string>
+    <string name="stats_no_items">কোনো আইটেম নেই</string>
+    <string name="stats_show_label_breakdown_title">Show label breakdown</string>
+    <string name="stats_show_label_breakdown_desc">Visualize data as stacked bars separated by label</string>
+    <string name="stats_more_options">More options</string>
+    <string name="stats_show_breaks">Show breaks</string>
+    <string name="stats_show_archived">Show archived</string>
+</resources>

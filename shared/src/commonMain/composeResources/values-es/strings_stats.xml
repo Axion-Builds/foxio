@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="stats_title">Estadísticas</string>
+    <string name="stats_overview">Visión general</string>
+    <string name="stats_timeline">Línea de tiempo</string>
+    <string name="stats_today">Hoy</string>
+    <string name="stats_week">Semana %1$s</string>
+    <string name="stats_total">Total</string>
+    <string-array name="stats_overview_type_options">
+        <item>Sesiones</item>
+        <item>Tiempo</item>
+    </string-array>
+    <string name="stats_history_title">Historial</string>
+    <string-array name="stats_history_interval_type_options">
+        <item>Días</item>
+        <item>Semanas</item>
+        <item>Meses</item>
+        <item>Ciclo</item>
+        <item>Años</item>
+    </string-array>
+    <string name="stats_productive_hours">Horas productivas</string>
+    <string name="stats_heatmap">Mapa de calor</string>
+    <string name="stats_focus_distribution">Distribución centrada</string>
+    <string name="stats_focus_break_ratio">Relación de enfoque/descanso</string>
+    <string name="stats_add_session">Agregar sesion</string>
+    <string name="stats_focus">Concentración</string>
+    <string name="stats_break">Descanso</string>
+    <string name="stats_duration">Duración</string>
+    <string name="stats_time">Tiempo</string>
+    <string name="stats_label">Etiqueta</string>
+    <string name="stats_delete_selected_sessions">¿Eliminar sesiones seleccionadas?</string>
+    <string name="stats_change_label_of_selected_sessions">¿Cambiar etiqueta de las sesiones seleccionadas?</string>
+    <string name="stats_add_notes">Añadir notas</string>
+    <string name="stats_select_all">Seleccionar todo</string>
+    <string name="stats_no_items">No hay elementos</string>
+    <string name="stats_show_label_breakdown_title">Mostrar desglose de etiqueta</string>
+    <string name="stats_show_label_breakdown_desc">Visualizar datos como barras apiladas separadas por etiqueta</string>
+    <string name="stats_more_options">Más opciones</string>
+    <string name="stats_show_breaks">Mostrar saltos</string>
+    <string name="stats_show_archived">Mostrar archivados</string>
+</resources>

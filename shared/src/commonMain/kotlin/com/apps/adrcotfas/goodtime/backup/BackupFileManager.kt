@@ -1,0 +1,278 @@
+/**
+ *     Goodtime Productivity
+ *     Copyright (C) Adrian Cotfas
+ *
+ *     This program is free software: you can redistribute it and/or modify
+ *     it under the terms of the GNU General Public License as published by
+ *     the Free Software Foundation, either version 3 of the License, or
+ *     (at your option) any later version.
+ *
+ *     This program is distributed in the hope that it will be useful,
+ *     but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *     GNU General Public License for more details.
+ *
+ *     You should have received a copy of the GNU General Public License
+ *     along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+package com.apps.adrcotfas.goodtime.backup
+
+import co.touchlab.kermit.Logger
+import com.apps.adrcotfas.goodtime.bl.TimeProvider
+import com.apps.adrcotfas.goodtime.bl.TimeUtils.formatForBackupFileName
+import com.apps.adrcotfas.goodtime.bl.TimeUtils.formatToIso8601
+import com.apps.adrcotfas.goodtime.data.local.DatabaseHolder
+import com.apps.adrcotfas.goodtime.data.local.LocalDataRepository
+import com.apps.adrcotfas.goodtime.data.model.Label
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import okio.ByteString.Companion.encodeUtf8
+import okio.FileSystem
+import okio.Path
+import okio.Path.Companion.toPath
+import okio.buffer
+import okio.use
+
+class BackupFileManager(
+    private val fileSystem: FileSystem,
+    private val dbPath: String,
+    private val filesDirPath: String,
+    private val databaseHolder: DatabaseHolder,
+    private val timeProvider: TimeProvider,
+    private val backupPrompter: BackupPrompter,
+    private val localDataRepository: LocalDataRepository,
+    private val logger: Logger,
+    private val defaultDispatcher: CoroutineDispatcher = Dispatchers.IO,
+) {
+    private val importedTemporaryFileName = "$filesDirPath/last-import"
+
+    init {
+        val dir = filesDirPath.toPath()
+        if (!fileSystem.exists(dir)) {
+            fileSystem.createDirectory(dir)
+        }
+    }
+
+    suspend fun backup(onComplete: (BackupPromptResult) -> Unit) {
+        try {
+            val tmpFilePath = "$filesDirPath/${generateDbBackupFileName()}"
+            createBackup(tmpFilePath)
+            backupPrompter.promptUserForBackup(BackupType.DB, tmpFilePath.toPath()) {
+                onComplete(it)
+            }
+        } catch (e: Exception) {
+            logger.e(e) { "Backup failed" }
+            onComplete(BackupPromptResult.FAILED)
+        }
+    }
+
+    suspend fun exportCsv(onComplete: (BackupPromptResult) -> Unit) {
+        try {
+            val tmpFilePath = "$filesDirPath/${generateBackupFileName()}.csv"
+            createCsvExport(tmpFilePath)
+            backupPrompter.promptUserForBackup(BackupType.CSV, tmpFilePath.toPath()) {
+                onComplete(it)
+            }
+        } catch (e: Exception) {
+            logger.e(e) { "Backup failed" }
+            onComplete(BackupPromptResult.FAILED)
+        }
+    }
+
+    suspend fun exportJson(onComplete: (BackupPromptResult) -> Unit) {
+        try {
+            val tmpFilePath = "$filesDirPath/${generateBackupFileName()}.json"
+            createJsonExport(tmpFilePath)
+            backupPrompter.promptUserForBackup(BackupType.JSON, tmpFilePath.toPath()) {
+                onComplete(it)
+            }
+        } catch (e: Exception) {
+            logger.e(e) { "Backup failed" }
+            onComplete(BackupPromptResult.FAILED)
+        }
+    }
+
+    suspend fun restore(onComplete: (BackupPromptResult) -> Unit) {
+        try {
+            backupPrompter.promptUserForRestore(importedTemporaryFileName) { importResult ->
+                try {
+                    if (importResult != BackupPromptResult.SUCCESS) {
+                        if (importResult == BackupPromptResult.CANCELLED) {
+                            logger.i { "Restore cancelled by user" }
+                        } else {
+                            logger.w { "Restore import failed" }
+                        }
+                        onComplete(importResult)
+                        return@promptUserForRestore
+                    }
+
+                    onComplete(restoreFromImportedTemp(sourceLabel = "user_import"))
+                } catch (e: Exception) {
+                    logger.e(e) { "Restore backup failed (post-import)" }
+                    onComplete(BackupPromptResult.FAILED)
+                }
+            }
+        } catch (e: Exception) {
+            logger.e(e) { "Restore backup failed" }
+            onComplete(BackupPromptResult.FAILED)
+        }
+    }
+
+    /**
+     * Restore from a file that's already been copied to a specific location.
+     * Used for cloud backup restore where file selection happens outside the normal UI flow.
+     */
+    suspend fun restoreFromFile(filePath: String): BackupPromptResult = try {
+        withContext(defaultDispatcher) {
+            val sourcePath = filePath.toPath()
+            val destPath = importedTemporaryFileName.toPath()
+
+            // Delete existing temp file if present
+            if (fileSystem.exists(destPath)) {
+                fileSystem.delete(destPath)
+            }
+
+            fileSystem.copy(sourcePath, destPath)
+        }
+
+        restoreFromImportedTemp(sourceLabel = "file:$filePath")
+    } catch (e: Exception) {
+        logger.e(e) { "Failed to restore from file: $filePath" }
+        BackupPromptResult.FAILED
+    }
+
+    private suspend fun restoreFromImportedTemp(sourceLabel: String): BackupPromptResult = withContext(defaultDispatcher) {
+        val imported = importedTemporaryFileName.toPath()
+        if (!isSQLite3File(imported)) {
+            logger.e { "Invalid backup file (source=$sourceLabel)" }
+            return@withContext BackupPromptResult.FAILED
+        }
+        BackupPromptResult.SUCCESS
+    }.also { result ->
+        if (result == BackupPromptResult.SUCCESS) {
+            restoreBackup()
+            logger.i { "Restore completed successfully (source=$sourceLabel)" }
+        }
+    }
+
+    suspend fun checkpointDatabase() {
+        databaseHolder.current.sessionsDao().checkpoint()
+    }
+
+    fun generateBackupFileName(prefix: String = BackupConstants.DB_BACKUP_PREFIX): String = "${prefix}${timeProvider.now().formatForBackupFileName()}"
+
+    fun generateDbBackupFileName(prefix: String = BackupConstants.DB_BACKUP_PREFIX): String = generateBackupFileName(prefix) + BackupConstants.DB_BACKUP_EXTENSION
+
+    private suspend fun createBackup(tmpFilePath: String) {
+        withContext(defaultDispatcher) {
+            checkpointDatabase()
+            fileSystem.copy(dbPath.toPath(), tmpFilePath.toPath())
+        }
+    }
+
+    private suspend fun createCsvExport(tmpFilePath: String) {
+        withContext(defaultDispatcher) {
+            fileSystem.sink(tmpFilePath.toPath()).buffer().use { sink ->
+                sink.writeUtf8("end,duration,interruptions,label,notes,is_break,is_archived\n")
+                localDataRepository.selectAllSessions().first().forEach { session ->
+                    val labelName =
+                        if (session.label == Label.DEFAULT_LABEL_NAME) "" else session.label
+                    sink.writeUtf8(
+                        "${session.timestamp.formatToIso8601()}," +
+                            "${session.duration}," +
+                            "${session.interruptions}," +
+                            "$labelName," +
+                            "${session.notes}," +
+                            "${!session.isWork}," +
+                            "${session.isArchived}\n",
+                    )
+                }
+            }
+        }
+    }
+
+    @Serializable
+    private data class SessionExportDto(
+        val end: String,
+        val duration: Long,
+        val interruptions: Long,
+        val label: String,
+        val notes: String,
+        val is_break: Boolean,
+        val archived: Boolean,
+    )
+
+    private suspend fun createJsonExport(tmpFilePath: String) {
+        withContext(defaultDispatcher) {
+            val sessions =
+                localDataRepository.selectAllSessions().first().map { session ->
+                    val labelName =
+                        if (session.label == Label.DEFAULT_LABEL_NAME) "" else session.label
+                    SessionExportDto(
+                        end = session.timestamp.formatToIso8601(),
+                        duration = session.duration,
+                        interruptions = session.interruptions,
+                        label = labelName,
+                        notes = session.notes,
+                        is_break = !session.isWork,
+                        archived = session.isArchived,
+                    )
+                }
+            fileSystem.sink(tmpFilePath.toPath()).buffer().use { sink ->
+                sink.writeUtf8(Json.encodeToString(sessions))
+            }
+        }
+    }
+
+    private suspend fun restoreBackup() {
+        withContext(defaultDispatcher) {
+            try {
+                // Ensure we don't leave stale WAL/SHM around. If we replace only the main DB file
+                // while SQLite is in WAL mode, the old -wal file can get replayed on next app start,
+                // effectively "bringing back" the old state.
+                checkpointDatabase()
+
+                // Close the current DB connection before replacing the file on disk.
+                databaseHolder.current.close()
+
+                val dbMain = dbPath.toPath()
+                val dbWal = ("$dbPath-wal").toPath()
+                val dbShm = ("$dbPath-shm").toPath()
+                val dbJournal = ("$dbPath-journal").toPath()
+
+                fun deleteIfExists(path: Path) {
+                    if (fileSystem.exists(path)) {
+                        fileSystem.delete(path)
+                    }
+                }
+
+                deleteIfExists(dbWal)
+                deleteIfExists(dbShm)
+                deleteIfExists(dbJournal)
+                deleteIfExists(dbMain)
+
+                fileSystem.copy(importedTemporaryFileName.toPath(), dbMain)
+            } finally {
+                afterOperation()
+            }
+        }
+    }
+
+    private fun afterOperation() {
+        localDataRepository.reopen(databaseHolder.reopen())
+    }
+
+    private fun isSQLite3File(filePath: Path): Boolean {
+        val header = ("SQLite format 3").encodeUtf8().toByteArray()
+        val buffer = ByteArray(header.size)
+        fileSystem.source(filePath).buffer().use { source ->
+            val count = source.read(buffer)
+            return if (count < header.size) false else buffer.contentEquals(header)
+        }
+    }
+}

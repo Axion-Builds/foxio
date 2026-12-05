@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="unlock_premium">Otključaj Premium</string>
+    <string name="unlock_premium_to_access_features">Otključajte Premium za pristup značajkama</string>
+    <string name="unlock_timer_style">Otključajte Premium kako biste spremili prilagodbu timera</string>
+    <string name="unlock_premium_tagline">Jednokratna kupnja. Bez pretplata. Samo bolja produktivnost.</string>
+    <string name="unlock_premium_desc1">%1$s je indie open-source alat za upravljanje vremenom, dizajniran za jednostavnost i izvrsno korisničko iskustvo — bez oglasa, praćenja ili prikupljanja podataka.</string>
+    <string name="unlock_premium_desc2">Ako vam je korisno, razmislite o nadogradnji na premium verziju kako biste otključali više značajki.</string>
+    <string name="unlock_premium_desc3">Vaša podrška pomaže budućim poboljšanjima!</string>
+    <string name="support_development">Podržite razvoj</string>
+    <string name="unlock_colors">Otključajte boje</string>
+    <string name="support_donate_desc">Ako vam je korisno, razmislite o donaciji.</string>
+    <string name="feature_labels_title">Oznake</string>
+    <string name="feature_labels_desc1">Dodijelite obojene oznake s prilagođenim vremenskim profilima</string>
+    <string name="feature_labels_desc2">Arhivirajte oznake za bolju organizaciju</string>
+    <string name="feature_timer_customization_title">Prilagodba timera</string>
+    <string name="feature_timer_customization_desc1">Podesite veličinu, debljinu i imerzivni način</string>
+    <string name="feature_timer_customization_desc2">Sakrijte sekunde i druge indikatore</string>
+    <string name="feature_notifications_title">Obavijesti o podsjetnicima</string>
+    <string name="feature_notifications_desc1">Omogući svjetiljku i trajna upozorenja</string>
+    <string name="feature_stats_title">Poboljšana statistika</string>
+    <string name="feature_stats_desc1">Vizualizirajte podatke na temelju oznaka</string>
+    <string name="feature_stats_desc2">Ručno dodajte ili uredite dovršene sesije</string>
+    <string name="feature_stats_desc3">Ručno dodajte ili uredite dovršene sesije</string>
+    <string name="feature_backup_title"><![CDATA[Sigurnosna kopija i Izvoz]]></string>
+    <string name="feature_backup_desc1">Izvozite i uvozite sigurnosne kopije za oznake i statistiku</string>
+    <string name="feature_backup_desc2">Izvezite statistiku kao CSV ili JSON</string>
+    <string name="feature_support_title">Podržite razvoj</string>
+    <string name="feature_support_desc1">Sve buduće značajke će biti besplatne</string>
+</resources>

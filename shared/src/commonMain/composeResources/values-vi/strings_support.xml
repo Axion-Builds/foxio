@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="unlock_premium">Mở khoá Trả phí</string>
+    <string name="unlock_premium_to_access_features">Mở khóa Premium để truy cập các tính năng</string>
+    <string name="unlock_timer_style">Mở khóa Premium để lưu tùy chỉnh bộ đếm thời gian</string>
+    <string name="unlock_premium_tagline">One-time purchase. No subscriptions. Just better productivity.</string>
+    <string name="unlock_premium_desc1">%1$s is an indie open-source time management tool, designed for simplicity and a great user experience — without ads, tracking, or data collection.</string>
+    <string name="unlock_premium_desc2">Nếu bạn thấy hữu ích, hãy cân nhắc nâng cấp lên phiên bản cao cấp để mở khóa thêm nhiều tính năng hơn.</string>
+    <string name="unlock_premium_desc3">Sự ủng hộ của bạn sẽ giúp cải thiện trong tương lai!</string>
+    <string name="support_development">Hỗ trợ phát triển</string>
+    <string name="unlock_colors">Mở khóa màu sắc</string>
+    <string name="support_donate_desc">Nếu bạn thấy hữu ích, hãy cân nhắc quyên góp.</string>
+    <string name="feature_labels_title">Nhãn</string>
+    <string name="feature_labels_desc1">Gán nhãn màu với các cấu hình thời gian tùy chỉnh</string>
+    <string name="feature_labels_desc2">Lưu trữ nhãn để tổ chức tốt hơn</string>
+    <string name="feature_timer_customization_title">Tùy chỉnh hẹn giờ</string>
+    <string name="feature_timer_customization_desc1">Điều chỉnh kích thước, trọng lượng và chế độ nhập vai</string>
+    <string name="feature_timer_customization_desc2">Ẩn giây và các chỉ số khác</string>
+    <string name="feature_notifications_title">Thông báo nhắc nhở</string>
+    <string name="feature_notifications_desc1">Bật đèn pin và cảnh báo liên tục</string>
+    <string name="feature_stats_title">Thống kê nâng cao</string>
+    <string name="feature_stats_desc1">Hình dung dữ liệu dựa trên nhãn</string>
+    <string name="feature_stats_desc2">Thêm hoặc chỉnh sửa thủ công các phiên đã hoàn thành</string>
+    <string name="feature_stats_desc3">Thêm ghi chú vào các phiên đã hoàn thành</string>
+    <string name="feature_backup_title"><![CDATA[Sao lưu & Xuất]]></string>
+    <string name="feature_backup_desc1">Xuất và nhập bản sao lưu cho nhãn và số liệu thống kê</string>
+    <string name="feature_backup_desc2">Xuất số liệu thống kê dưới dạng CSV hoặc JSON</string>
+    <string name="feature_support_title">Hỗ trợ phát triển</string>
+    <string name="feature_support_desc1">• Tất cả các tính năng trong tương lai miễn phí</string>
+</resources>

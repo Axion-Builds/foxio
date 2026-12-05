@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="stats_title">Statistik</string>
+    <string name="stats_overview">Översikt</string>
+    <string name="stats_timeline">Tidslinje</string>
+    <string name="stats_today">Idag</string>
+    <string name="stats_week">Vecka %1$s</string>
+    <string name="stats_total">Totalt</string>
+    <string-array name="stats_overview_type_options">
+        <item>Sessioner</item>
+        <item>Tid</item>
+    </string-array>
+    <string name="stats_history_title">Historik</string>
+    <string-array name="stats_history_interval_type_options">
+        <item>Dagar</item>
+        <item>Veckor</item>
+        <item>Månader</item>
+        <item>Kvartal</item>
+        <item>År</item>
+    </string-array>
+    <string name="stats_productive_hours">Produktiva timmar</string>
+    <string name="stats_heatmap">Värmekarta</string>
+    <string name="stats_focus_distribution">Fokus fördelning</string>
+    <string name="stats_focus_break_ratio">Fokus/brytningsförhållande</string>
+    <string name="stats_add_session">Lägg till session</string>
+    <string name="stats_focus">Fokus</string>
+    <string name="stats_break">Paus</string>
+    <string name="stats_duration">Varaktighet</string>
+    <string name="stats_time">Tid</string>
+    <string name="stats_label">Etikett</string>
+    <string name="stats_delete_selected_sessions">Ta bort markerade sessioner?</string>
+    <string name="stats_change_label_of_selected_sessions">Ändra etikett på valda sessioner?</string>
+    <string name="stats_add_notes">Lägg till anteckningar</string>
+    <string name="stats_select_all">Markera allt</string>
+    <string name="stats_no_items">Inga föremål</string>
+    <string name="stats_show_label_breakdown_title">Visa etikettdelning</string>
+    <string name="stats_show_label_breakdown_desc">Visualisera data som staplade barer separerade med etikett</string>
+    <string name="stats_more_options">Fler alternativ</string>
+    <string name="stats_show_breaks">Visa raster</string>
+    <string name="stats_show_archived">Visa arkiverade</string>
+</resources>

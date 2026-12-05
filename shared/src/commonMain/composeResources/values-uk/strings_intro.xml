@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="intro1_title">Залишатися в фокусі</string>
+    <string name="intro1_desc1">Підвищити продуктивність з часовими поясами.</string>
+    <string name="intro1_desc2">Вибирайте структурований відлік або гнучкий таймер, що піднімається.</string>
+    <string name="intro2_title">Оновити свій розум</string>
+    <string name="intro2_desc1">Зробимо добре зароблені розриви, щоб зарядити та залишатися голими.</string>
+    <string name="intro2_desc2">Для роботи з графіком таймерів накопичуйте час і розбиратися.</string>
+    <string name="intro3_title">Розпочніть</string>
+    <string name="intro3_desc1">Відстежуйте свій прогрес з детальною статистикою.</string>
+    <string name="intro3_desc2">Бити зволікання та підвищити вашу увагу.</string>
+    <string name="tutorial_title">Посібник</string>
+    <string name="tutorial_use_gestures">Керуйте таймером за допомогою жестів</string>
+    <string name="tutorial_tap">👆 Торкніться таймеру для початку і призупинення.</string>
+    <string name="tutorial_swipe_right">👉 Проведіть ліворуч або праворуч, щоб пропустити поточну сесію.</string>
+    <string name="tutorial_swipe_up">☝️ Проведіть догори, щоб додати ще одну хвилину.</string>
+    <string name="tutorial_swipe_down">👇 Проведіть вниз, щоб зупинити.</string>
+    <string name="tutorial_time_profiles">Щоб змінити профіль часу, відредагуйте пов'язану з міткою</string>
+</resources>

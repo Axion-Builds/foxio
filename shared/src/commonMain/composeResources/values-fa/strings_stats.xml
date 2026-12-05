@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="stats_title">آماره‌ها</string>
+    <string name="stats_overview">چکیده</string>
+    <string name="stats_timeline">جدول زمانی</string>
+    <string name="stats_today">امروز</string>
+    <string name="stats_week">هفته %1$s</string>
+    <string name="stats_total">کل</string>
+    <string-array name="stats_overview_type_options">
+        <item>نوبت‌ها</item>
+        <item>زمان</item>
+    </string-array>
+    <string name="stats_history_title">تاریخچه</string>
+    <string-array name="stats_history_interval_type_options">
+        <item>روزها</item>
+        <item>هفته ها</item>
+        <item>ماه‌ها</item>
+        <item>فصلی</item>
+        <item>سالانه</item>
+    </string-array>
+    <string name="stats_productive_hours">ساعات بهره‌وری</string>
+    <string name="stats_heatmap">نقشه حرارتی</string>
+    <string name="stats_focus_distribution">توزیع تمرکز</string>
+    <string name="stats_focus_break_ratio">نسبت تمرکز/استراحت</string>
+    <string name="stats_add_session">اضافه کردن نوبت</string>
+    <string name="stats_focus">تمرکز</string>
+    <string name="stats_break">استراحت</string>
+    <string name="stats_duration">مدت زمان</string>
+    <string name="stats_time">زمان</string>
+    <string name="stats_label">برچسب</string>
+    <string name="stats_delete_selected_sessions">حذف نشست‌های انتخاب شده؟</string>
+    <string name="stats_change_label_of_selected_sessions">برچسب دوره‌های انتخاب شده تغییر کند؟</string>
+    <string name="stats_add_notes">اضافه یاداشت</string>
+    <string name="stats_select_all">انتخاب همه</string>
+    <string name="stats_no_items">موردی نیست</string>
+    <string name="stats_show_label_breakdown_title">نمایش با تفکیک برچسب</string>
+    <string name="stats_show_label_breakdown_desc">داده را به صورت میله‌های انباشته شده با برچسب به تصویر بکشید</string>
+    <string name="stats_more_options">گزینه‌های بیشتر</string>
+    <string name="stats_show_breaks">نمایش استراحت‌ها</string>
+    <string name="stats_show_archived">Show archived</string>
+</resources>

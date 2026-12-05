@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="stats_title">통계</string>
+    <string name="stats_overview">개요</string>
+    <string name="stats_timeline">타임라인</string>
+    <string name="stats_today">오늘</string>
+    <string name="stats_week">%1$s 주</string>
+    <string name="stats_total">전체</string>
+    <string-array name="stats_overview_type_options">
+        <item>구간</item>
+        <item>시간</item>
+    </string-array>
+    <string name="stats_history_title">이력</string>
+    <string-array name="stats_history_interval_type_options">
+        <item>일</item>
+        <item>주</item>
+        <item>개월</item>
+        <item>분기</item>
+        <item>년</item>
+    </string-array>
+    <string name="stats_productive_hours">생산적인 시간</string>
+    <string name="stats_heatmap">히트맵</string>
+    <string name="stats_focus_distribution">집중 분포</string>
+    <string name="stats_focus_break_ratio">집중/휴식 비율</string>
+    <string name="stats_add_session">구간 넣기</string>
+    <string name="stats_focus">집중</string>
+    <string name="stats_break">휴식</string>
+    <string name="stats_duration">지속 시간</string>
+    <string name="stats_time">시간</string>
+    <string name="stats_label">라벨</string>
+    <string name="stats_delete_selected_sessions">선택한 항목을 삭제하시겠습니까?</string>
+    <string name="stats_change_label_of_selected_sessions">선택한 항목의 라벨을 변경하시겠습니까?</string>
+    <string name="stats_add_notes">메모 추가</string>
+    <string name="stats_select_all">전체 선택</string>
+    <string name="stats_no_items">항목이 없습니다</string>
+    <string name="stats_show_label_breakdown_title">라벨 분류 표시</string>
+    <string name="stats_show_label_breakdown_desc">라벨별로 구분된 누적 막대로 데이터 시각화</string>
+    <string name="stats_more_options">추가 옵션</string>
+    <string name="stats_show_breaks">휴식 표시</string>
+    <string name="stats_show_archived">Show archived</string>
+</resources>

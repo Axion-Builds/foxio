@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="settings_title">Налаштування</string>
+    <string name="settings_action_required">Необхідна дія</string>
+    <string name="settings_allow_background">Дозволити запуск цього додатка у фоновому режимі</string>
+    <string name="settings_allow_notifications">Дозволити сповіщення</string>
+    <string name="settings_allow_alarms">Дозволити дозвіл на будильник використовувати таймер</string>
+    <string name="settings_allow">Дозволити</string>
+    <string name="settings_productivity_reminder_title">Нагадування про продуктивність</string>
+    <string name="settings_days_of_the_week">Дні тижня</string>
+    <string name="settings_reminder_time">Час нагадування</string>
+    <string name="settings_timer_style_title">Налаштування таймера</string>
+    <string name="settings_user_interface">Інтерфейс користувача</string>
+    <string name="settings_notifications_title">Сповіщення</string>
+    <string name="settings_custom_start_of_day_title">Власний початок дня</string>
+    <string name="settings_custom_start_of_day_desc">Визначає, коли день починається для статистики</string>
+    <string name="settings_start_of_the_week">Початок тижня</string>
+    <string name="settings_theme">Тема</string>
+    <string-array name="settings_theme_options">
+        <item>Система</item>
+        <item>Світла</item>
+        <item>Темна</item>
+    </string-array>
+    <string name="settings_use_dynamic_color">Використовувати динамічний колір</string>
+    <string name="settings_during_work_sessions">Під час робочих сесій</string>
+    <string name="settings_fullscreen_mode">Повноекранний режим</string>
+    <string name="settings_true_black_mode_title">Справжній чорний режим</string>
+    <string name="settings_true_black_mode_desc">Використовувати істинний чорний для фону</string>
+    <string name="settings_keep_the_screen_on">Тримати екран увімкненим</string>
+    <string name="settings_screensaver_mode">Режим заставки</string>
+    <string name="settings_pip_mode_title">Картинка в картинці</string>
+    <string name="settings_pip_mode_desc">Показувати таймер у маленькому вікні під час виходу з додатка</string>
+    <string name="settings_do_not_disturb_mode">Режим "Не турбувати"</string>
+    <string name="settings_click_to_grant_permission">Натисніть, щоб надати дозвіл</string>
+    <string name="settings_demo">демо</string>
+    <string name="settings_refresh_demo_label">Оновити демо мітку</string>
+    <string name="settings_show_status_title">Показати стан</string>
+    <string name="settings_show_status_desc">Значок, який вказує на роботу або перерву</string>
+    <string name="settings_show_sessions_long_break_title">Показувати сесії до тривалої перерви</string>
+    <string name="settings_show_sessions_long_break_desc">Для таймера зворотного відліку з увімкненими довгими перервами</string>
+    <string name="settings_show_label">Показати мітку</string>
+    <string name="settings_hide_seconds">Приховати секунди</string>
+    <string name="settings_focus_complete_sound">Доступ до фокусу завершено</string>
+    <string name="settings_break_complete_sound">Перервати звук</string>
+    <string name="settings_silent">Беззвучний</string>
+    <string name="settings_default">За замовчуванням</string>
+    <string name="settings_your_sounds">Ваші звуки</string>
+    <string name="settings_system_sounds">Системні звуки</string>
+    <string name="settings_delete_sound">Видалити звук</string>
+    <string name="settings_remove">Видалити</string>
+    <string name="settings_add_custom_sound">Додати користувацький звук</string>
+    <string name="settings_override_sound_profile_title">Перевизначити звуковий профіль</string>
+    <string name="settings_override_sound_profile_desc">Звук сповіщення ігнорує звуковий профіль пристрою</string>
+    <string name="settings_sound_volume">Гучність</string>
+    <string name="settings_vibration_strength">Інтенсивність вібрації</string>
+    <string name="settings_torch_title">Смолоскип</string>
+    <string name="settings_screen_flash_title">Блимання екрану</string>
+    <string name="settings_torch_desc">Візуальне сповіщення для тихих місць</string>
+    <string name="settings_insistent_notification_title">Наполегливі сповіщення</string>
+    <string name="settings_insistent_notification_desc">Повторювати сповіщення, поки не буде скасовано</string>
+    <string name="settings_auto_start_focus_title">Авто запуск фокусу</string>
+    <string name="settings_auto_start_focus_desc">Початок робочого сеансу після перерви без взаємодії з користувачем</string>
+    <string name="settings_auto_start_break_title">Автозапуск перерви</string>
+    <string name="settings_auto_start_break_desc">Початок сеансу перерви після робочого сеансу без взаємодії з користувачем</string>
+    <string name="settings_display_over_lock_screen">Показувати над екраном блокування</string>
+    <string name="settings_display_over_lock_screen_desc">Залишати програму видимою для екрану блокування</string>
+    <string name="settings_timer_durations_title">Профіль таймера</string>
+    <string name="settings_timer_durations_desc">Встановіть тривалість для робочих сесій та перерв</string>
+    <string name="settings_create_profile">Створити профіль</string>
+    <string name="settings_delete_profile">Видалити профіль</string>
+    <string name="settings_delete_profile_confirmation">Ви дійсно хочете видалити %1$s?</string>
+    <string name="settings_language">Мова</string>
+    <string name="settings_update">Оновити</string>
+    <string name="settings_update_available">Доступне нове оновлення</string>
+    <string name="settings_general_title">Загальні</string>
+    <string name="settings_display_and_appearance">Відображення та зовнішній вигляд</string>
+    <string name="settings_timer_and_sessions">Таймер і сесії</string>
+</resources>

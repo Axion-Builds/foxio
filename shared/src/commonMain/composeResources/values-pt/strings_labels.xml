@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="labels_title">Etiquetas</string>
+    <string name="labels_default_label_name">padrão</string>
+    <string name="labels_others">outros</string>
+    <string name="labels_countdown">Contagem regressiva</string>
+    <string name="labels_count_up">Contagem</string>
+    <string name="labels_focus_time">Hora de foco</string>
+    <string name="labels_break_time">Tempo de pausa</string>
+    <string name="labels_long_break">Pausa longa</string>
+    <string name="labels_sessions_before_long_break">Sessões antes de um longo intervalo</string>
+    <string name="labels_enable_break_budget">Ativar orçamento de pausa</string>
+    <string name="labels_focus_break_ratio">Taxa de foco/intervalo</string>
+    <string name="labels_select_active_label">Selecionar etiqueta ativa</string>
+    <string name="labels_edit_labels">Editar etiquetas</string>
+    <string name="labels_edit_active_label">Editar etiqueta ativa</string>
+    <string name="labels_break_budget_info">Ganhe tempo de pausa enquanto você se foca</string>
+    <string name="labels_break_budget_desc1">O seu orçamento de pausa aumenta de acordo com a proporção foco/pausa selecionada e diminui quando é interrompido.</string>
+    <string name="labels_break_budget_desc2">Tire pausas sempre que quiser.</string>
+    <string name="labels_break_budget">Orçamento de pausa</string>
+    <string name="labels_follow_default_time_profile">Seguir o perfil padrão de horas</string>
+    <string name="labels_add_label">Adicionar etiqueta</string>
+    <string name="labels_add_label_name">Adicionar nome do marcador</string>
+    <string name="labels_label_name_already_exists">O nome da etiqueta já existe</string>
+    <string name="labels_archived_labels_title">Etiquetas arquivadas</string>
+    <string name="labels_delete">Excluir %1$s?</string>
+    <string name="labels_delete_desc">Excluir esta etiqueta irá removê-la das sessões concluídas associadas.</string>
+    <string name="labels_more_about">Mais sobre %1$s</string>
+    <string name="labels_archive">Arquivar</string>
+    <string name="labels_archived">Arquivado</string>
+    <string name="labels_unarchive">Desarquivar</string>
+    <string name="labels_select_label">Selecionar etiqueta</string>
+    <string name="labels_select_labels">Selecionar etiquetas</string>
+    <string name="labels_edit_label">Editar etiqueta</string>
+    <string name="labels_delete_label_confirmation">Excluir esta etiqueta irá removê-la das sessões concluídas associadas.</string>
+    <string name="labels_navigate_to_archived">Navegar para etiquetas arquivadas</string>
+    <string name="labels_clear_label">Limpar marcador</string>
+    <string name="labels_delete_label_name">Excluir %1$s</string>
+    <string name="labels_archive_label_name">Arquivar %1$s</string>
+    <string name="labels_duplicate_label_name">Duplicate %1$s</string>
+    <string name="labels_edit_label_name">Editar %1$s</string>
+    <string name="labels_custom">Personalizado</string>
+</resources>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="settings_title">設定</string>
+    <string name="settings_action_required">所需的操作</string>
+    <string name="settings_allow_background">允許應用程式在背景執行</string>
+    <string name="settings_allow_notifications">允許通知</string>
+    <string name="settings_allow_alarms">Allow alarm permission to use the timer</string>
+    <string name="settings_allow">允許</string>
+    <string name="settings_productivity_reminder_title">生產力提醒</string>
+    <string name="settings_days_of_the_week">每週的天數</string>
+    <string name="settings_reminder_time">提醒時間</string>
+    <string name="settings_timer_style_title">定時器定制</string>
+    <string name="settings_user_interface">User interface</string>
+    <string name="settings_notifications_title">通知</string>
+    <string name="settings_custom_start_of_day_title">自訂一天的開始</string>
+    <string name="settings_custom_start_of_day_desc">定義統計一天的開始時間</string>
+    <string name="settings_start_of_the_week">一週的開始日</string>
+    <string name="settings_theme">佈景主題</string>
+    <string-array name="settings_theme_options">
+        <item>系統</item>
+        <item>淺色</item>
+        <item>暗色</item>
+    </string-array>
+    <string name="settings_use_dynamic_color">使用动态取色</string>
+    <string name="settings_during_work_sessions">在工作期間</string>
+    <string name="settings_fullscreen_mode">全螢幕模式</string>
+    <string name="settings_true_black_mode_title">純黑模式</string>
+    <string name="settings_true_black_mode_desc">定義統計一天的開始時間</string>
+    <string name="settings_keep_the_screen_on">計時保持螢幕常亮</string>
+    <string name="settings_screensaver_mode">螢幕保護裝置模式</string>
+    <string name="settings_pip_mode_title">子母畫面</string>
+    <string name="settings_pip_mode_desc">離開應用程式時在小視窗中顯示計時器</string>
+    <string name="settings_do_not_disturb_mode">「零打擾」模式</string>
+    <string name="settings_click_to_grant_permission">點擊此處授予權限</string>
+    <string name="settings_demo">示範</string>
+    <string name="settings_refresh_demo_label">刷新演示標籤</string>
+    <string name="settings_show_status_title">顯示狀態</string>
+    <string name="settings_show_status_desc">指示工作或休息的圖標</string>
+    <string name="settings_show_sessions_long_break_title">顯示會話直到長時間休息</string>
+    <string name="settings_show_sessions_long_break_desc">對於啟用長休息的倒數計時器</string>
+    <string name="settings_show_label">顯示標籤</string>
+    <string name="settings_hide_seconds">隱藏秒</string>
+    <string name="settings_focus_complete_sound">聚焦完整聲音</string>
+    <string name="settings_break_complete_sound">聚焦完整聲音</string>
+    <string name="settings_silent">靜音</string>
+    <string name="settings_default">預設</string>
+    <string name="settings_your_sounds">你的音效</string>
+    <string name="settings_system_sounds">系統音效</string>
+    <string name="settings_delete_sound">刪除聲音</string>
+    <string name="settings_remove">刪除</string>
+    <string name="settings_add_custom_sound">要新增自訂音效嗎</string>
+    <string name="settings_override_sound_profile_title">覆蓋個人通知</string>
+    <string name="settings_override_sound_profile_desc">提醒鈴聲優先單獨播放</string>
+    <string name="settings_sound_volume">音量</string>
+    <string name="settings_vibration_strength">振動強度</string>
+    <string name="settings_torch_title">手電筒</string>
+    <string name="settings_screen_flash_title">Screen flash</string>
+    <string name="settings_torch_desc">在靜音環境的視覺通知</string>
+    <string name="settings_insistent_notification_title">持續通知</string>
+    <string name="settings_insistent_notification_desc">重複通知直到被取消</string>
+    <string name="settings_auto_start_focus_title">自動開始工作計時</string>
+    <string name="settings_auto_start_focus_desc">休息後自動開始工作計時</string>
+    <string name="settings_auto_start_break_title">自動開始休息計時</string>
+    <string name="settings_auto_start_break_desc">工作後自動開始休息計時</string>
+    <string name="settings_display_over_lock_screen">顯示鎖定畫面</string>
+    <string name="settings_display_over_lock_screen_desc">保持應用程式在鎖定螢幕上可見</string>
+    <string name="settings_timer_durations_title">Timer profile</string>
+    <string name="settings_timer_durations_desc">設定工作和休息時間</string>
+    <string name="settings_create_profile">Create profile</string>
+    <string name="settings_delete_profile">Delete profile</string>
+    <string name="settings_delete_profile_confirmation">Are you sure you want to delete %1$s?</string>
+    <string name="settings_language">語言</string>
+    <string name="settings_update">更新</string>
+    <string name="settings_update_available">有新的更新</string>
+    <string name="settings_general_title">一般</string>
+    <string name="settings_display_and_appearance">顯示與外觀</string>
+    <string name="settings_timer_and_sessions">計時器與工作階段</string>
+</resources>

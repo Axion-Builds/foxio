@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="unlock_premium">Desblokeatu Premium</string>
+    <string name="unlock_premium_to_access_features">Desblokeatu Premium eginbideak atzitzeko</string>
+    <string name="unlock_timer_style">Desblokeatu Premium tenporizadorearen pertsonalizazioa aurrezteko</string>
+    <string name="unlock_premium_tagline">Behin-behineko erosketa. Ez dago harpidetzarik. Produktibitate hobea besterik ez.</string>
+    <string name="unlock_premium_desc1">%1$s kode irekiko indie denbora kudeatzeko tresna bat da, sinpletasunerako eta erabiltzailearen esperientzia bikaina izateko diseinatua, iragarkirik, jarraipenik edo datu-bilketarik gabe.</string>
+    <string name="unlock_premium_desc2">Baliagarria iruditzen bazaizu, kontuan hartu premium bertsiora berritzea funtzio gehiago desblokeatzeko.</string>
+    <string name="unlock_premium_desc3">Zure laguntzak etorkizuneko hobekuntzak laguntzen ditu!</string>
+    <string name="support_development">Babestu garapena</string>
+    <string name="unlock_colors">Desblokeatu koloreak</string>
+    <string name="support_donate_desc">Baliagarria iruditzen bazaizu, kontuan hartu dohaintza bat egitea.</string>
+    <string name="feature_labels_title">Etiketak</string>
+    <string name="feature_labels_desc1">Esleitu koloretako etiketak denbora-profil pertsonalizatuekin</string>
+    <string name="feature_labels_desc2">Artxiboaren etiketak hobeto antolatzeko</string>
+    <string name="feature_timer_customization_title">Kontagailuaren pertsonalizazioa</string>
+    <string name="feature_timer_customization_desc1">Doitu tamaina, pisua eta murgiltze modua</string>
+    <string name="feature_timer_customization_desc2">Ezkutatu segundoak eta beste adierazleak</string>
+    <string name="feature_notifications_title">Kontagailuaren abisu-jakinarazpenak</string>
+    <string name="feature_notifications_desc1">Gaitu linterna eta alerta iraunkorrak</string>
+    <string name="feature_stats_title">Estatistika zehatzak</string>
+    <string name="feature_stats_desc1">Ikusi datuak etiketetan oinarrituta</string>
+    <string name="feature_stats_desc2">Gehitu edo editatu eskuz amaitutako saioak</string>
+    <string name="feature_stats_desc3">Gehitu oharrak amaitutako saioetan</string>
+    <string name="feature_backup_title"><![CDATA[Babeskopia eta esportazioa]]></string>
+    <string name="feature_backup_desc1">Esportatu eta inportatu etiketen eta estatistiken babeskopiak</string>
+    <string name="feature_backup_desc2">Esportatu estatistikak CSV edo JSON gisa</string>
+    <string name="feature_support_title">Babestu garapena</string>
+    <string name="feature_support_desc1">• Etorkizuneko eginbideak dohainik</string>
+</resources>

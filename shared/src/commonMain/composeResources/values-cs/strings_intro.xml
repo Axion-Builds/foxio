@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="intro1_title">Zůstaňte soustředěni</string>
+    <string name="intro1_desc1">Zvyšte svou produktivitu s načasovanými pracovními sesemi.</string>
+    <string name="intro1_desc2">Vyberte si mezi odpočítáváním a stopkami.</string>
+    <string name="intro2_title">Vzpružte svou mysl</string>
+    <string name="intro2_desc1">Vezměte si zasloužené přestávky, naberte síly a zůstaňte bystří.</string>
+    <string name="intro2_desc2">Při použití stopek získáváte čas na přestávky podle doby soustředění.</string>
+    <string name="intro3_title">Pojďme na to</string>
+    <string name="intro3_desc1">Sledujte svůj pokrok pomocí podrobných statistik.</string>
+    <string name="intro3_desc2">Poražte prokrastinaci a zvyšte své soustředění.</string>
+    <string name="tutorial_title">Návod</string>
+    <string name="tutorial_use_gestures">Ovládejte časovač gesty</string>
+    <string name="tutorial_tap">👆 Klikněte pro start a pozastavení.</string>
+    <string name="tutorial_swipe_right">👉 Přejeďte prstem doleva nebo doprava pro přeskočení aktuálního bloku.</string>
+    <string name="tutorial_swipe_up">☝️ Přejeďte prstem nahoru pro přidání minuty.</string>
+    <string name="tutorial_swipe_down">👇 Přejetím dolů časovač zastavíte.</string>
+    <string name="tutorial_time_profiles">Chcete-li změnit časový profil, upravte související štítek</string>
+</resources>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="settings_title">Ustawienia</string>
+    <string name="settings_action_required">Wymagane działanie</string>
+    <string name="settings_allow_background">Zezwól tej aplikacji na działanie w tle</string>
+    <string name="settings_allow_notifications">Zezwalaj na powiadomienia</string>
+    <string name="settings_allow_alarms">Zezwalaj na uprawnienia alarmu do używania timera</string>
+    <string name="settings_allow">Zezwól</string>
+    <string name="settings_productivity_reminder_title">Przypomnienie o produktywności</string>
+    <string name="settings_days_of_the_week">Dni tygodnia</string>
+    <string name="settings_reminder_time">Czas przypomnienia</string>
+    <string name="settings_timer_style_title">Dostosowanie timera</string>
+    <string name="settings_user_interface">Interfejs użytkownika</string>
+    <string name="settings_notifications_title">Powiadomienia</string>
+    <string name="settings_custom_start_of_day_title">Niestandardowy początek dnia</string>
+    <string name="settings_custom_start_of_day_desc">Określa, kiedy dzień zaczyna się dla statystyk</string>
+    <string name="settings_start_of_the_week">Początek tygodnia</string>
+    <string name="settings_theme">Motyw</string>
+    <string-array name="settings_theme_options">
+        <item>System</item>
+        <item>Światło</item>
+        <item>Ciemny</item>
+    </string-array>
+    <string name="settings_use_dynamic_color">Użyj koloru dynamicznego</string>
+    <string name="settings_during_work_sessions">Podczas sesji roboczych</string>
+    <string name="settings_fullscreen_mode">Tryb pełnoekranowy</string>
+    <string name="settings_true_black_mode_title">Tryb prawdziwie czarny</string>
+    <string name="settings_true_black_mode_desc">Użyj prawdziwie czarnego dla tła</string>
+    <string name="settings_keep_the_screen_on">Pozostaw włączony ekran</string>
+    <string name="settings_screensaver_mode">Tryb wygaszacza ekranu</string>
+    <string name="settings_pip_mode_title">Obraz w obrazie</string>
+    <string name="settings_pip_mode_desc">Pokazuj minutnik w małym oknie po opuszczeniu aplikacji</string>
+    <string name="settings_do_not_disturb_mode">Tryb Nie przeszkadzać</string>
+    <string name="settings_click_to_grant_permission">Kliknij, aby udzielić pozwolenia</string>
+    <string name="settings_demo">demo</string>
+    <string name="settings_refresh_demo_label">Odśwież etykietę demo</string>
+    <string name="settings_show_status_title">Pokaż status</string>
+    <string name="settings_show_status_desc">Ikona wskazująca pracę lub przerwę</string>
+    <string name="settings_show_sessions_long_break_title">Pokaż sesje aż do długiej przerwy</string>
+    <string name="settings_show_sessions_long_break_desc">Dla odliczania z włączonymi długimi przerwami</string>
+    <string name="settings_show_label">Pokaż etykietę</string>
+    <string name="settings_hide_seconds">Ukryj sekundy</string>
+    <string name="settings_focus_complete_sound">Skoncentrowanie kompletnego dźwięku</string>
+    <string name="settings_break_complete_sound">Przerwij dźwięk</string>
+    <string name="settings_silent">Cichy</string>
+    <string name="settings_default">Domyślny</string>
+    <string name="settings_your_sounds">Twoje dźwięki</string>
+    <string name="settings_system_sounds">Dźwięki systemowe</string>
+    <string name="settings_delete_sound">Usuń dźwięk</string>
+    <string name="settings_remove">Usuń</string>
+    <string name="settings_add_custom_sound">Dodaj niestandardowy dźwięk</string>
+    <string name="settings_override_sound_profile_title">Nadpisz tryb dźwięku</string>
+    <string name="settings_override_sound_profile_desc">Użyj głośności alarmu zamiast głośności dźwięku</string>
+    <string name="settings_sound_volume">Głośność</string>
+    <string name="settings_vibration_strength">Siła wibracji</string>
+    <string name="settings_torch_title">Latarka</string>
+    <string name="settings_screen_flash_title">Miganie ekranu</string>
+    <string name="settings_torch_desc">Powiadomienie wzrokowe dla cichego otoczenia</string>
+    <string name="settings_insistent_notification_title">Natarczywe powiadomienie</string>
+    <string name="settings_insistent_notification_desc">Powtarzaj powiadomienie, dopóki nie zostanie anulowane</string>
+    <string name="settings_auto_start_focus_title">Automatyczny start ostrości</string>
+    <string name="settings_auto_start_focus_desc">Rozpocznij sesję roboczą po przerwie bez interakcji użytkownika</string>
+    <string name="settings_auto_start_break_title">Automatyczne uruchamianie przerwy</string>
+    <string name="settings_auto_start_break_desc">Rozpocznij sesję przerwy po sesji roboczej bez interakcji użytkownika</string>
+    <string name="settings_display_over_lock_screen">Wyświetlaj na ekranie blokady</string>
+    <string name="settings_display_over_lock_screen_desc">Pozostaw aplikację widoczną na ekranie blokady</string>
+    <string name="settings_timer_durations_title">Profil timera</string>
+    <string name="settings_timer_durations_desc">Ustaw długość sesji pracy i przerw</string>
+    <string name="settings_create_profile">Utwórz profil</string>
+    <string name="settings_delete_profile">Usuń profil</string>
+    <string name="settings_delete_profile_confirmation">Czy na pewno chcesz usunąć %1$s?</string>
+    <string name="settings_language">Język</string>
+    <string name="settings_update">Aktualizuj</string>
+    <string name="settings_update_available">Dostępna jest nowa aktualizacja</string>
+    <string name="settings_general_title">Ogólne</string>
+    <string name="settings_display_and_appearance">Wyświetlanie i wygląd</string>
+    <string name="settings_timer_and_sessions">Czasomierz i sesje</string>
+</resources>

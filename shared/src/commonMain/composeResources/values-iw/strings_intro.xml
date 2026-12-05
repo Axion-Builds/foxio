@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="intro1_title">הישאר ממוקד</string>
+    <string name="intro1_desc1">הגבר את הפרודוקטיביות עם פגישות עבודה מתוזמנות.</string>
+    <string name="intro1_desc2">בחר בין ספירה לאחור מובנית או טיימר גמיש לספירה לאחור.</string>
+    <string name="intro2_title">רענן את דעתך</string>
+    <string name="intro2_desc1">קח הפסקות שרווחו היטב כדי להיטען מחדש ולהישאר חדים.</string>
+    <string name="intro2_desc2">עבור טיימרים לספירה למעלה, צבור זמן הפסקה תוך כדי עבודה.</string>
+    <string name="intro3_title">התחל</string>
+    <string name="intro3_desc1">עקוב אחר ההתקדמות שלך עם נתונים סטטיסטיים מפורטים.</string>
+    <string name="intro3_desc2">לנצח את הדחיינות ולשפר את המיקוד שלך.</string>
+    <string name="tutorial_title">הדרכה</string>
+    <string name="tutorial_use_gestures">השתמש במחוות כדי לשלוט בטיימר</string>
+    <string name="tutorial_tap">👆 הקש על הטיימר כדי להפעיל ולהשהות.</string>
+    <string name="tutorial_swipe_right">👉 החלק ימינה או שמאלה כדי לדלג על הסשן הנוכחי.</string>
+    <string name="tutorial_swipe_up">☝️ החלק למעלה כדי להוסיף עוד דקה.</string>
+    <string name="tutorial_swipe_down">👇 Swipe down to stop.</string>
+    <string name="tutorial_time_profiles">To modify the time profile, edit the associated label</string>
+</resources>

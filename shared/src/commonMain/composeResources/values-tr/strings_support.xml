@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="unlock_premium">Premium'un kilidini aç</string>
+    <string name="unlock_premium_to_access_features">Özelliklere erişmek için Premium'un kilidini aç</string>
+    <string name="unlock_timer_style">Zamanlayıcı kişiselleştirmesi kaydetmek için Premium'un kilidini aç</string>
+    <string name="unlock_premium_tagline">Tek seferlik satın alım. Abonelik yok. Yalnızca daha iyi verimlilik.</string>
+    <string name="unlock_premium_desc1">%1$s basitlik ve harika bir kullanıcı deneyimi için tasarlanmış olan, bağımsız, açık kaynaklı bir zaman yönetimi aracıdır – reklam, takip ya da veri toplaması olmadan.</string>
+    <string name="unlock_premium_desc2">Eğer kullanışlı bulduysanız, daha fazla özelliğe erişmek için premium versiyona yükseltmeyi gözden geçirin.</string>
+    <string name="unlock_premium_desc3">Desteğiniz gelecekteki iyileştirmelere yardımcı oluyor!</string>
+    <string name="support_development">Geliştirmeyi destekle</string>
+    <string name="unlock_colors">Renkleri aç</string>
+    <string name="support_donate_desc">Eğer kullanışlı bulduysanız, bağış yapmayı gözden geçirin.</string>
+    <string name="feature_labels_title">Etiketler</string>
+    <string name="feature_labels_desc1">Kişisel zaman profilleriyle renkli etiketler atayın</string>
+    <string name="feature_labels_desc2">Daha iyi düzen için etiketleri arşivleyin</string>
+    <string name="feature_timer_customization_title">Zamanlayıcı Kişiselleştirmesi</string>
+    <string name="feature_timer_customization_desc1">Boyut, ağırlık, ve sürükleyici modlarını ayarlayın</string>
+    <string name="feature_timer_customization_desc2">Saniyeleri ve diğer göstergeleri saklayın</string>
+    <string name="feature_notifications_title">Gelişmiş Bildirimler</string>
+    <string name="feature_notifications_desc1">Işıklı ve sürekli uyarıları etkinleştir</string>
+    <string name="feature_stats_title">İyileştirilmiş istatistikler</string>
+    <string name="feature_stats_desc1">Etiket temelli olarak verileri görselleştirin</string>
+    <string name="feature_stats_desc2">Elle tamamlanmış oturumları ekleyin ya da düzenleyin</string>
+    <string name="feature_stats_desc3">Tamamlanmış oturumlara notlar ekleyin</string>
+    <string name="feature_backup_title"><![CDATA[Yedekle & Dışa Aktar]]></string>
+    <string name="feature_backup_desc1">Etiketler ve istatistikler için yedek çıkartın ve yükleyin</string>
+    <string name="feature_backup_desc2">İstatistikleri CSV ya da JSON olarak dışa aktar</string>
+    <string name="feature_support_title">Geliştirmeyi destekle</string>
+    <string name="feature_support_desc1">Bütün özellikleri bedavaya aç</string>
+</resources>

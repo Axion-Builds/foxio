@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="settings_title">설정</string>
+    <string name="settings_action_required">조치 필요</string>
+    <string name="settings_allow_background">앱이 백그라운드에서 실행되도록 허용</string>
+    <string name="settings_allow_notifications">알림 허용</string>
+    <string name="settings_allow_alarms">타이머 사용을 위해 알람 권한 허용</string>
+    <string name="settings_allow">허용</string>
+    <string name="settings_productivity_reminder_title">생산성 리마인더</string>
+    <string name="settings_days_of_the_week">요일</string>
+    <string name="settings_reminder_time">리마인더 시간</string>
+    <string name="settings_timer_style_title">타이머 사용자 설정</string>
+    <string name="settings_user_interface">인터페이스</string>
+    <string name="settings_notifications_title">알림</string>
+    <string name="settings_custom_start_of_day_title">하루 시작 설정</string>
+    <string name="settings_custom_start_of_day_desc">통계 설정을 위한 하루 시작 시점을 정의합니다</string>
+    <string name="settings_start_of_the_week">주 시작일</string>
+    <string name="settings_theme">테마</string>
+    <string-array name="settings_theme_options">
+        <item>시스템</item>
+        <item>라이트</item>
+        <item>다크</item>
+    </string-array>
+    <string name="settings_use_dynamic_color">다이나믹 컬러 사용</string>
+    <string name="settings_during_work_sessions">작업구간 중</string>
+    <string name="settings_fullscreen_mode">전체 화면 모드</string>
+    <string name="settings_true_black_mode_title">트루 블랙 모드</string>
+    <string name="settings_true_black_mode_desc">백그라운드 트루 블랙 사용</string>
+    <string name="settings_keep_the_screen_on">화면 켜진 상태 유지</string>
+    <string name="settings_screensaver_mode">화면 보호기 모드</string>
+    <string name="settings_pip_mode_title">PIP 모드</string>
+    <string name="settings_pip_mode_desc">앱을 나갈 때 작은 창에 타이머 표시</string>
+    <string name="settings_do_not_disturb_mode">방해 금지 모드</string>
+    <string name="settings_click_to_grant_permission">권한을 허용하십시오</string>
+    <string name="settings_demo">데모</string>
+    <string name="settings_refresh_demo_label">데모 라벨 새로고침</string>
+    <string name="settings_show_status_title">상태 표시</string>
+    <string name="settings_show_status_desc">업무 또는 휴식 아이콘 표시</string>
+    <string name="settings_show_sessions_long_break_title">Show sessions until long break</string>
+    <string name="settings_show_sessions_long_break_desc">For countdown timers with long breaks enabled</string>
+    <string name="settings_show_label">Show label</string>
+    <string name="settings_hide_seconds">Hide seconds</string>
+    <string name="settings_focus_complete_sound">Focus complete sound</string>
+    <string name="settings_break_complete_sound">Break complete sound</string>
+    <string name="settings_silent">무음</string>
+    <string name="settings_default">기본값</string>
+    <string name="settings_your_sounds">Your sounds</string>
+    <string name="settings_system_sounds">System sounds</string>
+    <string name="settings_delete_sound">Delete sound</string>
+    <string name="settings_remove">Remove</string>
+    <string name="settings_add_custom_sound">Add custom sound</string>
+    <string name="settings_override_sound_profile_title">소리/진동 모드 무시</string>
+    <string name="settings_override_sound_profile_desc">소리 알림이 휴대폰 알람과 비슷하게 작동합니다</string>
+    <string name="settings_sound_volume">볼륨</string>
+    <string name="settings_vibration_strength">Vibration strength</string>
+    <string name="settings_torch_title">Torch</string>
+    <string name="settings_screen_flash_title">Screen flash</string>
+    <string name="settings_torch_desc">무음 모드일 때 화면 알림 사용</string>
+    <string name="settings_insistent_notification_title">계속 알림</string>
+    <string name="settings_insistent_notification_desc">취소하기 전까지 알림을 반복합니다</string>
+    <string name="settings_auto_start_focus_title">작업 바로 시작하기</string>
+    <string name="settings_auto_start_focus_desc">휴식구간이 끝나면 조작 없이 작업구간을 시작합니다</string>
+    <string name="settings_auto_start_break_title">휴식 바로 시작하기</string>
+    <string name="settings_auto_start_break_desc">Start the break session after a work session without user interaction</string>
+    <string name="settings_display_over_lock_screen">잠금 화면 위에 표시</string>
+    <string name="settings_display_over_lock_screen_desc">잠금 화면에서도 앱을 표시합니다</string>
+    <string name="settings_timer_durations_title">Timer profile</string>
+    <string name="settings_timer_durations_desc">작업구간과 휴식구간에 쓸 시간을 설정해주세요</string>
+    <string name="settings_create_profile">Create profile</string>
+    <string name="settings_delete_profile">Delete profile</string>
+    <string name="settings_delete_profile_confirmation">Are you sure you want to delete %1$s?</string>
+    <string name="settings_language">언어</string>
+    <string name="settings_update">업데이트</string>
+    <string name="settings_update_available">새로운 업데이트가 있습니다</string>
+    <string name="settings_general_title">일반</string>
+    <string name="settings_display_and_appearance">디스플레이 및 외관</string>
+    <string name="settings_timer_and_sessions">타이머 및 세션</string>
+</resources>

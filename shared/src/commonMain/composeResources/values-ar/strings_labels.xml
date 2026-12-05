@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="labels_title">تسميات</string>
+    <string name="labels_default_label_name">افتراضي</string>
+    <string name="labels_others">الآخرين</string>
+    <string name="labels_countdown">العد التنازلي</string>
+    <string name="labels_count_up">عد تصاعدي</string>
+    <string name="labels_focus_time">وقت التركيز</string>
+    <string name="labels_break_time">وقت الاستراحة</string>
+    <string name="labels_long_break">استراحة طويلة</string>
+    <string name="labels_sessions_before_long_break">الجلسات قبل استراحة طويلة</string>
+    <string name="labels_enable_break_budget">تمكين ميزانية الاستراحة</string>
+    <string name="labels_focus_break_ratio">نسبة التركيز / الاستراحة</string>
+    <string name="labels_select_active_label">حدد تسمية نشطة</string>
+    <string name="labels_edit_labels">تحرير التسميات</string>
+    <string name="labels_edit_active_label">تعديل التسمية النشطة</string>
+    <string name="labels_break_budget_info">اكسب وقت الاستراحة مع التركيز</string>
+    <string name="labels_break_budget_desc1">ترتفع ميزانية الاستراحة الخاصة بك وفقا لنسبة التركيز/الاستراحة المحددة الخاصة بك وتقل عند انقطاعك.</string>
+    <string name="labels_break_budget_desc2">خذ استراحة كلما أردت.</string>
+    <string name="labels_break_budget">ميزانية الاستراحة</string>
+    <string name="labels_follow_default_time_profile">اتبع الوضع الزمني الافتراضي</string>
+    <string name="labels_add_label">أضف تسمية</string>
+    <string name="labels_add_label_name">إضافة اسم التسمية</string>
+    <string name="labels_label_name_already_exists">اسم التسمية موجود مسبقاً</string>
+    <string name="labels_archived_labels_title">العناوين المؤرشفة</string>
+    <string name="labels_delete">حذف %1$s؟</string>
+    <string name="labels_delete_desc">سيؤدي حذف هذه التسمية إلى إزالتها من الجلسات المكتملة المرتبطة بها.</string>
+    <string name="labels_more_about">المزيد عن %1$s</string>
+    <string name="labels_archive">أرشفة</string>
+    <string name="labels_archived">أرشيف</string>
+    <string name="labels_unarchive">إلغاء الأرشيف</string>
+    <string name="labels_select_label">حدد التسمية</string>
+    <string name="labels_select_labels">حدد التسميات</string>
+    <string name="labels_edit_label">تعديل التسمية</string>
+    <string name="labels_delete_label_confirmation">سيؤدي حذف هذه التسمية إلى إزالتها من الجلسات المكتملة المرتبطة بها.</string>
+    <string name="labels_navigate_to_archived">انتقل إلى التسميات المؤرشفة</string>
+    <string name="labels_clear_label">مسح التسمية</string>
+    <string name="labels_delete_label_name">حذف %1$s</string>
+    <string name="labels_archive_label_name">أرشيف %1$s</string>
+    <string name="labels_duplicate_label_name">Duplicate %1$s</string>
+    <string name="labels_edit_label_name">تحرير %1$s</string>
+    <string name="labels_custom">مخصص</string>
+</resources>

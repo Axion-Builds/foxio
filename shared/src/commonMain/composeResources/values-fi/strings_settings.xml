@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="settings_title">Asetukset</string>
+    <string name="settings_action_required">Vaaditaan toimenpiteitä</string>
+    <string name="settings_allow_background">Salli tämän sovelluksen toimia taustalla</string>
+    <string name="settings_allow_notifications">Salli ilmoitukset</string>
+    <string name="settings_allow_alarms">Salli hälytyksen käyttöoikeus ajastimen käyttöön</string>
+    <string name="settings_allow">Salli</string>
+    <string name="settings_productivity_reminder_title">Tuottavuusmuistutus</string>
+    <string name="settings_days_of_the_week">Viikonpäivät</string>
+    <string name="settings_reminder_time">Muistutuksen aika</string>
+    <string name="settings_timer_style_title">Ajastimen mukautus</string>
+    <string name="settings_user_interface">Käyttöliittymä</string>
+    <string name="settings_notifications_title">Ilmoitukset</string>
+    <string name="settings_custom_start_of_day_title">Mukautettu päivän alku</string>
+    <string name="settings_custom_start_of_day_desc">Määrittelee milloin päivä alkaa tilastojen osalta</string>
+    <string name="settings_start_of_the_week">Viikon alku</string>
+    <string name="settings_theme">Teema</string>
+    <string-array name="settings_theme_options">
+        <item>Järjestelmä</item>
+        <item>Vaalea</item>
+        <item>Tumma</item>
+    </string-array>
+    <string name="settings_use_dynamic_color">Käytä dynaamista väriä</string>
+    <string name="settings_during_work_sessions">Työistuntojen aikana</string>
+    <string name="settings_fullscreen_mode">Kokonäyttötila</string>
+    <string name="settings_true_black_mode_title">Tosi musta tila</string>
+    <string name="settings_true_black_mode_desc">Käytä tosi mustaa taustalle</string>
+    <string name="settings_keep_the_screen_on">Pidä näyttö päällä</string>
+    <string name="settings_screensaver_mode">Näytönsäästäjätila</string>
+    <string name="settings_pip_mode_title">Kuva kuvassa</string>
+    <string name="settings_pip_mode_desc">Näytä ajastin pienessä ikkunassa, kun poistut sovelluksesta</string>
+    <string name="settings_do_not_disturb_mode">Älä häiritse -tila</string>
+    <string name="settings_click_to_grant_permission">Napauta luvan myöntämiseen</string>
+    <string name="settings_demo">demo</string>
+    <string name="settings_refresh_demo_label">Päivitä demotunniste</string>
+    <string name="settings_show_status_title">Näytä tila</string>
+    <string name="settings_show_status_desc">Työtä tai taukoa osoittava kuvake</string>
+    <string name="settings_show_sessions_long_break_title">Näytä istuntoja pitkään taukoon asti</string>
+    <string name="settings_show_sessions_long_break_desc">Ajastimille, joilla on pitkät tauot käytössä</string>
+    <string name="settings_show_label">Näytä tunniste</string>
+    <string name="settings_hide_seconds">Piilota sekunnit</string>
+    <string name="settings_focus_complete_sound">Keskittyminen suoritettu -ääni</string>
+    <string name="settings_break_complete_sound">Tauko ohi -ääni</string>
+    <string name="settings_silent">Äänetön</string>
+    <string name="settings_default">Oletus</string>
+    <string name="settings_your_sounds">Sinun hälytyksesi</string>
+    <string name="settings_system_sounds">Järjestelmän hälytykset</string>
+    <string name="settings_delete_sound">Poista hälytys</string>
+    <string name="settings_remove">Poista</string>
+    <string name="settings_add_custom_sound">Lisää mukautettu hälytys</string>
+    <string name="settings_override_sound_profile_title">Ohita ääniprofiili</string>
+    <string name="settings_override_sound_profile_desc">Ilmoitusääni käyttäytyy kuin hälytys</string>
+    <string name="settings_sound_volume">Äänenvoimakkuus</string>
+    <string name="settings_vibration_strength">Värinän voimakkuus</string>
+    <string name="settings_torch_title">Lamppu</string>
+    <string name="settings_screen_flash_title">Näytön salama</string>
+    <string name="settings_torch_desc">Visuaalinen ilmoitus hiljaisille ympäristöille</string>
+    <string name="settings_insistent_notification_title">Itsepintainen ilmoitus</string>
+    <string name="settings_insistent_notification_desc">Toista ilmoitus, kunnes se perutaan</string>
+    <string name="settings_auto_start_focus_title">Keskittymisen pika-aloitus</string>
+    <string name="settings_auto_start_focus_desc">Aloita työistunto tauon jälkeen ilman käyttäjän toimenpidettä</string>
+    <string name="settings_auto_start_break_title">Tauon pika-aloitus</string>
+    <string name="settings_auto_start_break_desc">Pidä tauko työistunnon jälkeen ilman käyttäjän vuorovaikutusta</string>
+    <string name="settings_display_over_lock_screen">Näytä lukitusnäytön päällä</string>
+    <string name="settings_display_over_lock_screen_desc">Pidä sovellus näkyvissä lukitusnäytön päällä</string>
+    <string name="settings_timer_durations_title">Ajastimen profiili</string>
+    <string name="settings_timer_durations_desc">Aseta työ- ja taukoistuntojen kestot</string>
+    <string name="settings_create_profile">Luo profiili</string>
+    <string name="settings_delete_profile">Poista profiili</string>
+    <string name="settings_delete_profile_confirmation">Oletko varma, että haluat poistaa %1$s?</string>
+    <string name="settings_language">Kieli</string>
+    <string name="settings_update">Päivitä</string>
+    <string name="settings_update_available">Uusi päivitys on saatavilla</string>
+    <string name="settings_general_title">Yleiset</string>
+    <string name="settings_display_and_appearance">Näyttö ja ulkoasu</string>
+    <string name="settings_timer_and_sessions">Ajastin ja istunnot</string>
+</resources>

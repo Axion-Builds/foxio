@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="stats_title">İstatistikler</string>
+    <string name="stats_overview">Genel bakış</string>
+    <string name="stats_timeline">Zaman çizgisi</string>
+    <string name="stats_today">Bugün</string>
+    <string name="stats_week">Hafta %1$s</string>
+    <string name="stats_total">Toplam</string>
+    <string-array name="stats_overview_type_options">
+        <item>Oturumlar</item>
+        <item>Zaman</item>
+    </string-array>
+    <string name="stats_history_title">Geçmiş</string>
+    <string-array name="stats_history_interval_type_options">
+        <item>Günler</item>
+        <item>Haftalar</item>
+        <item>Aylar</item>
+        <item>Çeyrekler</item>
+        <item>Yıllar</item>
+    </string-array>
+    <string name="stats_productive_hours">Verimli saatler</string>
+    <string name="stats_heatmap">Isı haritası</string>
+    <string name="stats_focus_distribution">Odak dağılımı</string>
+    <string name="stats_focus_break_ratio">Odak/ara oranı</string>
+    <string name="stats_add_session">Oturum ekle</string>
+    <string name="stats_focus">Odak</string>
+    <string name="stats_break">Ara</string>
+    <string name="stats_duration">Uzunluk</string>
+    <string name="stats_time">Zaman</string>
+    <string name="stats_label">Etiket</string>
+    <string name="stats_delete_selected_sessions">Seçilen oturumları sil?</string>
+    <string name="stats_change_label_of_selected_sessions">Seçilmiş oturumların etiketini değiştir?</string>
+    <string name="stats_add_notes">Not ekle</string>
+    <string name="stats_select_all">Tümünü seç</string>
+    <string name="stats_no_items">Öğe yok</string>
+    <string name="stats_show_label_breakdown_title">Etiket özetini göster</string>
+    <string name="stats_show_label_breakdown_desc">Veriyi etiketlere göre ayrılmış çubuklar olarak görselleştir</string>
+    <string name="stats_more_options">Daha fazla seçenek</string>
+    <string name="stats_show_breaks">Araları göster</string>
+    <string name="stats_show_archived">Arşivi göster</string>
+</resources>

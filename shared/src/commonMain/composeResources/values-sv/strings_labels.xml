@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="labels_title">Etiketter</string>
+    <string name="labels_default_label_name">standard</string>
+    <string name="labels_others">andra</string>
+    <string name="labels_countdown">Nedräkning</string>
+    <string name="labels_count_up">Räkna upp</string>
+    <string name="labels_focus_time">Fokus tid</string>
+    <string name="labels_break_time">Pausa tid</string>
+    <string name="labels_long_break">Lång paus</string>
+    <string name="labels_sessions_before_long_break">Sessioner före lång paus</string>
+    <string name="labels_enable_break_budget">Aktivera pausbudget</string>
+    <string name="labels_focus_break_ratio">Fokus/brytningsförhållande</string>
+    <string name="labels_select_active_label">Välj aktiv etikett</string>
+    <string name="labels_edit_labels">Redigera etiketter</string>
+    <string name="labels_edit_active_label">Redigera aktiv etikett</string>
+    <string name="labels_break_budget_info">Tjäna paustid när du fokuserar</string>
+    <string name="labels_break_budget_desc1">Din pausbudget ökar enligt det valda fokus/paus-förhållandet och minskar när du blir avbruten.</string>
+    <string name="labels_break_budget_desc2">Ta pauser när du vill.</string>
+    <string name="labels_break_budget">Pausbudget</string>
+    <string name="labels_follow_default_time_profile">Följ standardtidsprofil</string>
+    <string name="labels_add_label">Lägg till etikett</string>
+    <string name="labels_add_label_name">Lägg till etikettnamn</string>
+    <string name="labels_label_name_already_exists">Etikettnamnet finns redan</string>
+    <string name="labels_archived_labels_title">Arkiverade etiketter</string>
+    <string name="labels_delete">Ta bort %1$s?</string>
+    <string name="labels_delete_desc">Borttagning av denna etikett kommer att ta bort den från associerade avslutade sessioner.</string>
+    <string name="labels_more_about">Mer om %1$s</string>
+    <string name="labels_archive">Arkivera</string>
+    <string name="labels_archived">Arkiverad</string>
+    <string name="labels_unarchive">Avarkivera</string>
+    <string name="labels_select_label">Välj etikett</string>
+    <string name="labels_select_labels">Välj etiketter</string>
+    <string name="labels_edit_label">Redigera etikett</string>
+    <string name="labels_delete_label_confirmation">Borttagning av denna etikett kommer att ta bort den från associerade avslutade sessioner.</string>
+    <string name="labels_navigate_to_archived">Navigera till arkiverade etiketter</string>
+    <string name="labels_clear_label">Rensa etikett</string>
+    <string name="labels_delete_label_name">Ta bort %1$s</string>
+    <string name="labels_archive_label_name">Arkivera %1$s</string>
+    <string name="labels_duplicate_label_name">Duplicate %1$s</string>
+    <string name="labels_edit_label_name">Redigera %1$s</string>
+    <string name="labels_custom">Anpassad</string>
+</resources>

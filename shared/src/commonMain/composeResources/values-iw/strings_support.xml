@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="unlock_premium">פתח את הנעילה של פרימיום</string>
+    <string name="unlock_premium_to_access_features">בטל את הנעילה של Premium כדי לגשת לתכונות</string>
+    <string name="unlock_timer_style">בטל את הנעילה של Premium כדי לחסוך בהתאמה אישית של טיימר</string>
+    <string name="unlock_premium_tagline">רכישה חד פעמית. אין מנויים. רק פרודוקטיביות טובה יותר.</string>
+    <string name="unlock_premium_desc1">%1$s הוא כלי אינדי לניהול זמן בקוד פתוח, שנועד לפשטות ולחוויית משתמש נהדרת - ללא מודעות, מעקב או איסוף נתונים.</string>
+    <string name="unlock_premium_desc2">אם אתה מוצא את זה שימושי, שקול לשדרג לגרסת הפרימיום כדי לפתוח תכונות נוספות.</string>
+    <string name="unlock_premium_desc3">התמיכה שלך עוזרת לשיפורים עתידיים!</string>
+    <string name="support_development">תמיכה בפיתוח</string>
+    <string name="unlock_colors">בטל נעילת צבעים</string>
+    <string name="support_donate_desc">אם אתה מוצא את זה שימושי, שקול לתרום.</string>
+    <string name="feature_labels_title">תוויות</string>
+    <string name="feature_labels_desc1">Assign colored labels with custom time profiles</string>
+    <string name="feature_labels_desc2">ארכיון תוויות לארגון טוב יותר</string>
+    <string name="feature_timer_customization_title">התאמה אישית של טיימר</string>
+    <string name="feature_timer_customization_desc1">Adjust size, weight, and immersive mode</string>
+    <string name="feature_timer_customization_desc2">הסתר שניות ומחוונים אחרים</string>
+    <string name="feature_notifications_title">התראות טיימר</string>
+    <string name="feature_notifications_desc1">אפשר לפיד והתראות מתמשכות</string>
+    <string name="feature_stats_title">סטטיסטיקות מפורטות</string>
+    <string name="feature_stats_desc1">הדמיית נתונים על סמך תוויות</string>
+    <string name="feature_stats_desc2">הוסף או ערוך באופן ידני הפעלות שהושלמו</string>
+    <string name="feature_stats_desc3">הוסף הערות למפגשים שהושלמו</string>
+    <string name="feature_backup_title"><![CDATA[גיבוי וייצוא]]></string>
+    <string name="feature_backup_desc1">ייצוא ויבוא גיבויים עבור תוויות וסטטיסטיקות</string>
+    <string name="feature_backup_desc2">ייצא נתונים סטטיסטיים כ-CSV או JSON</string>
+    <string name="feature_support_title">תמיכה בפיתוח</string>
+    <string name="feature_support_desc1">• כל התכונות העתידיות בחינם</string>
+</resources>

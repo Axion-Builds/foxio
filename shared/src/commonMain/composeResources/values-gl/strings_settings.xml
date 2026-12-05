@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="settings_title">Axustes</string>
+    <string name="settings_action_required">Acción necesaria</string>
+    <string name="settings_allow_background">Permite que a aplicación se execute en segundo plano</string>
+    <string name="settings_allow_notifications">Permitir notificacións</string>
+    <string name="settings_allow_alarms">Allow alarm permission to use the timer</string>
+    <string name="settings_allow">Permitir</string>
+    <string name="settings_productivity_reminder_title">Recordatorio de produtividade</string>
+    <string name="settings_days_of_the_week">Días da semana</string>
+    <string name="settings_reminder_time">Hora do recordatorio</string>
+    <string name="settings_timer_style_title">Personalización do temporizador</string>
+    <string name="settings_user_interface">User interface</string>
+    <string name="settings_notifications_title">Notificacións</string>
+    <string name="settings_custom_start_of_day_title">Inicio de día personalizado</string>
+    <string name="settings_custom_start_of_day_desc">Define cando comeza o día para as estatísticas</string>
+    <string name="settings_start_of_the_week">Inicio da semana</string>
+    <string name="settings_theme">Tema</string>
+    <string-array name="settings_theme_options">
+        <item>Sistema</item>
+        <item>Claro</item>
+        <item>Escuro</item>
+    </string-array>
+    <string name="settings_use_dynamic_color">Usa a cor dinámica</string>
+    <string name="settings_during_work_sessions">Durante as sesións de traballo</string>
+    <string name="settings_fullscreen_mode">Modo de pantalla completa</string>
+    <string name="settings_true_black_mode_title">Modo negro verdadeiro</string>
+    <string name="settings_true_black_mode_desc">Usa o negro verdadeiro para o fondo</string>
+    <string name="settings_keep_the_screen_on">Manter a pantalla acesa</string>
+    <string name="settings_screensaver_mode">Modo protector de pantalla</string>
+    <string name="settings_pip_mode_title">Imaxe en imaxe</string>
+    <string name="settings_pip_mode_desc">Mostrar o temporizador nunha ventá pequena ao saír da aplicación</string>
+    <string name="settings_do_not_disturb_mode">Modo Non molestar</string>
+    <string name="settings_click_to_grant_permission">Fai clic para conceder permiso</string>
+    <string name="settings_demo">demo</string>
+    <string name="settings_refresh_demo_label">Actualizar a etiqueta de demostración</string>
+    <string name="settings_show_status_title">Mostrar estado</string>
+    <string name="settings_show_status_desc">Unha icona que indica traballo ou descanso</string>
+    <string name="settings_show_sessions_long_break_title">Show sessions until long break</string>
+    <string name="settings_show_sessions_long_break_desc">Para temporizadores de conta atrás con pausas longas activadas</string>
+    <string name="settings_show_label">Mostrar etiqueta</string>
+    <string name="settings_hide_seconds">Ocultar segundos</string>
+    <string name="settings_focus_complete_sound">Focalizar o son completo</string>
+    <string name="settings_break_complete_sound">Rompe o son completo</string>
+    <string name="settings_silent">Silencio</string>
+    <string name="settings_default">Predeterminado</string>
+    <string name="settings_your_sounds">Os teus sons</string>
+    <string name="settings_system_sounds">Sons do sistema</string>
+    <string name="settings_delete_sound">Eliminar son</string>
+    <string name="settings_remove">Eliminar</string>
+    <string name="settings_add_custom_sound">Queres engadir un son personalizado</string>
+    <string name="settings_override_sound_profile_title">Sobrescribir o son do perfil</string>
+    <string name="settings_override_sound_profile_desc">O son da notificación compórtase coma unha alarma</string>
+    <string name="settings_sound_volume">Volume</string>
+    <string name="settings_vibration_strength">Resistencia á vibración</string>
+    <string name="settings_torch_title">Lanterna</string>
+    <string name="settings_screen_flash_title">Screen flash</string>
+    <string name="settings_torch_desc">Unha notificación visual para ambientes silenciosos</string>
+    <string name="settings_insistent_notification_title">Notificación insistente</string>
+    <string name="settings_insistent_notification_desc">Repetir a notificación até que sexa cancelada</string>
+    <string name="settings_auto_start_focus_title">Comezar traballo automaticamente</string>
+    <string name="settings_auto_start_focus_desc">Comece a sesión de traballo despois dun descanso sen interacción do usuario</string>
+    <string name="settings_auto_start_break_title">Comezar descanso automaticamente</string>
+    <string name="settings_auto_start_break_desc">Comece a pausa despois dunha sesión de traballo sen interacción do usuario</string>
+    <string name="settings_display_over_lock_screen">Mostrar sobre a pantalla de bloqueo</string>
+    <string name="settings_display_over_lock_screen_desc">Personalización do temporizador</string>
+    <string name="settings_timer_durations_title">Timer profile</string>
+    <string name="settings_timer_durations_desc">Estabelece a duración das sesións de traballo e dos descansos</string>
+    <string name="settings_create_profile">Create profile</string>
+    <string name="settings_delete_profile">Delete profile</string>
+    <string name="settings_delete_profile_confirmation">Are you sure you want to delete %1$s?</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_update">Actualizar</string>
+    <string name="settings_update_available">Hai unha nova actualización dispoñible</string>
+    <string name="settings_general_title">Xeral</string>
+    <string name="settings_display_and_appearance">Visualización e aparencia</string>
+    <string name="settings_timer_and_sessions">Temporizador e sesións</string>
+</resources>

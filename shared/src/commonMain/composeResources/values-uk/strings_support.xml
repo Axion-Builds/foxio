@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="unlock_premium">Розблокувати Premium</string>
+    <string name="unlock_premium_to_access_features">Розблокуйте Преміум, аби отримати доступ до функцій</string>
+    <string name="unlock_timer_style">Розблокуйте Преміум, щоб зберегти налаштування таймера</string>
+    <string name="unlock_premium_tagline">Одноразова купівля. Без підписок. Просто краща продуктивність.</string>
+    <string name="unlock_premium_desc1">%1$s - це інді інструмент для керування відкритим вихідним кодом, розроблений для простоти і чудового користувацького досвіду — без реклами, відстеження чи збору даних.</string>
+    <string name="unlock_premium_desc2">Якщо ви вважаєте це корисним, подумайте про оновлення до преміум-версії, щоб розблокувати більше можливостей.</string>
+    <string name="unlock_premium_desc3">Ваша підтримка допомагає майбутніх покращень!</string>
+    <string name="support_development">Підтримати розробку</string>
+    <string name="unlock_colors">Відкріпляти кольори</string>
+    <string name="support_donate_desc">Якщо ти вважаєш це корисним, радий робити пожертву.</string>
+    <string name="feature_labels_title">Мітки</string>
+    <string name="feature_labels_desc1">Призначити кольорові ярлики користувацьким часом</string>
+    <string name="feature_labels_desc2">Архівувати мітки для кращої організації</string>
+    <string name="feature_timer_customization_title">Налаштування таймера</string>
+    <string name="feature_timer_customization_desc1">Регулювання розміру, ваги та повноекранного режиму</string>
+    <string name="feature_timer_customization_desc2">Приховати секунди та інші індикатори</string>
+    <string name="feature_notifications_title">Розширені сповіщення</string>
+    <string name="feature_notifications_desc1">Увімкнути ліхтарик та постійні сповіщення</string>
+    <string name="feature_stats_title">Розширена статистика</string>
+    <string name="feature_stats_desc1">Візуалізація даних на основі міток</string>
+    <string name="feature_stats_desc2">Ручне додавання або редагування завершених сесій</string>
+    <string name="feature_stats_desc3">Додати нотатки до завершених сесій</string>
+    <string name="feature_backup_title"><![CDATA[Резервне копіювання та Експорт]]></string>
+    <string name="feature_backup_desc1">Експортувати та імпортувати резервні копії для міток та статистики</string>
+    <string name="feature_backup_desc2">Експортувати статистику у вигляді CSV або JSON</string>
+    <string name="feature_support_title">Підтримати розробку</string>
+    <string name="feature_support_desc1">Розблокувати всі майбутні функції безкоштовно</string>
+</resources>

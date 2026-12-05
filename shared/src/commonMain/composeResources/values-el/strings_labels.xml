@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="labels_title">Ετικέτες</string>
+    <string name="labels_default_label_name">προεπιλογή</string>
+    <string name="labels_others">άλλα</string>
+    <string name="labels_countdown">Αντίστροφη μέτρηση</string>
+    <string name="labels_count_up">Μέτρηση</string>
+    <string name="labels_focus_time">Χρόνος εστίασης</string>
+    <string name="labels_break_time">Χρόνος διακοπής</string>
+    <string name="labels_long_break">Μεγάλο διάλειμμα</string>
+    <string name="labels_sessions_before_long_break">Συνεδρίες πριν το μεγάλο διάλειμμα</string>
+    <string name="labels_enable_break_budget">Ενεργοποίηση προϋπολογισμού διαλείμματος</string>
+    <string name="labels_focus_break_ratio">Λόγος εστίασης/θραύσης</string>
+    <string name="labels_select_active_label">Επιλογή ενεργού ετικέτας</string>
+    <string name="labels_edit_labels">Επεξεργασία ετικετών</string>
+    <string name="labels_edit_active_label">Επεξεργασία ενεργής ετικέτας</string>
+    <string name="labels_break_budget_info">Κερδίστε χρόνο διάλειμμα καθώς εστιάζετε</string>
+    <string name="labels_break_budget_desc1">Ο προϋπολογισμός διαλείμματος αυξάνεται σύμφωνα με την επιλεγμένη αναλογία εστίασης/διαλείμματος και μειώνεται όταν σας διακόπτουν.</string>
+    <string name="labels_break_budget_desc2">Πάρτε διαλείμματα όποτε σας αρέσει.</string>
+    <string name="labels_break_budget">Προϋπολογισμός διαλείμματος</string>
+    <string name="labels_follow_default_time_profile">Ακολουθήστε το προεπιλεγμένο προφίλ ώρας</string>
+    <string name="labels_add_label">Προσθήκη ετικέτας</string>
+    <string name="labels_add_label_name">Προσθήκη ονόματος ετικέτας</string>
+    <string name="labels_label_name_already_exists">Το όνομα της ετικέτας υπάρχει ήδη</string>
+    <string name="labels_archived_labels_title">Αρχειοθετημένες ετικέτα</string>
+    <string name="labels_delete">Διαγραφή %1$s?</string>
+    <string name="labels_delete_desc">Η διαγραφή αυτής της ετικέτας θα την αφαιρέσει από τις σχετικές ολοκληρωμένες συνεδρίες</string>
+    <string name="labels_more_about">Περισσότερα για το %1$s</string>
+    <string name="labels_archive">Αρχειοθέτηση</string>
+    <string name="labels_archived">Αρχειοθετημένο</string>
+    <string name="labels_unarchive">Αποσυμπιεσμένο</string>
+    <string name="labels_select_label">Επιλέξτε ετικέτα</string>
+    <string name="labels_select_labels">Επιλογή ετικετών</string>
+    <string name="labels_edit_label">Επεξεργασία ετικέτας</string>
+    <string name="labels_delete_label_confirmation">Η διαγραφή αυτής της ετικέτας θα την αφαιρέσει από τις σχετικές ολοκληρωμένες συνεδρίες.</string>
+    <string name="labels_navigate_to_archived">Πλοήγηση σε αρχειοθετημένες ετικέτες</string>
+    <string name="labels_clear_label">Καθαρισμός ετικέτας</string>
+    <string name="labels_delete_label_name">Διαγραφή %1$s</string>
+    <string name="labels_archive_label_name">Αρχειοθέτηση %1$s</string>
+    <string name="labels_duplicate_label_name">Duplicate %1$s</string>
+    <string name="labels_edit_label_name">Επεξεργασία %1$s</string>
+    <string name="labels_custom">Προσαρμοσμένο</string>
+</resources>

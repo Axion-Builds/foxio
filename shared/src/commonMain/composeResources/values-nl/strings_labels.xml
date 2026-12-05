@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="labels_title">Labels</string>
+    <string name="labels_default_label_name">standaard</string>
+    <string name="labels_others">Overige</string>
+    <string name="labels_countdown">Aftellen</string>
+    <string name="labels_count_up">Aftellen</string>
+    <string name="labels_focus_time">Focus tijd</string>
+    <string name="labels_break_time">Pauze tijd</string>
+    <string name="labels_long_break">Lange pauze</string>
+    <string name="labels_sessions_before_long_break">Sessies voor lange pauze</string>
+    <string name="labels_enable_break_budget">Pauzebudget inschakelen</string>
+    <string name="labels_focus_break_ratio">Focus/pauze ratio</string>
+    <string name="labels_select_active_label">Selecteer actief label</string>
+    <string name="labels_edit_labels">Labels bewerken</string>
+    <string name="labels_edit_active_label">Actief label bewerken</string>
+    <string name="labels_break_budget_info">Verdien pauzetijd terwijl u focus op</string>
+    <string name="labels_break_budget_desc1">Je pauzebudget stijgt volgens de gekozen focus/pauze-verhouding en daalt wanneer je onderbroken wordt.</string>
+    <string name="labels_break_budget_desc2">Neem pauzes wanneer je maar wilt.</string>
+    <string name="labels_break_budget">Pauzebudget</string>
+    <string name="labels_follow_default_time_profile">Volg standaard tijdprofiel</string>
+    <string name="labels_add_label">Label toevoegen</string>
+    <string name="labels_add_label_name">Label naam toevoegen</string>
+    <string name="labels_label_name_already_exists">Label naam bestaat al</string>
+    <string name="labels_archived_labels_title">Gearchiveerde labels</string>
+    <string name="labels_delete">Verwijder %1$s?</string>
+    <string name="labels_delete_desc">Het verwijderen van dit label zal het verwijderen van de bijbehorende voltooide sessies.</string>
+    <string name="labels_more_about">Meer over %1$s</string>
+    <string name="labels_archive">Archiveren</string>
+    <string name="labels_archived">Gearchiveerd</string>
+    <string name="labels_unarchive">Dearchiveren</string>
+    <string name="labels_select_label">Label kiezen</string>
+    <string name="labels_select_labels">Selecteer labels</string>
+    <string name="labels_edit_label">Bewerk label</string>
+    <string name="labels_delete_label_confirmation">Het verwijderen van dit label zal het verwijderen van de bijbehorende voltooide sessies.</string>
+    <string name="labels_navigate_to_archived">Navigeer naar gearchiveerde labels</string>
+    <string name="labels_clear_label">Verwijder label</string>
+    <string name="labels_delete_label_name">Verwijder %1$s</string>
+    <string name="labels_archive_label_name">Archief %1$s</string>
+    <string name="labels_duplicate_label_name">Duplicate %1$s</string>
+    <string name="labels_edit_label_name">%1$s bewerken</string>
+    <string name="labels_custom">Aangepaste</string>
+</resources>

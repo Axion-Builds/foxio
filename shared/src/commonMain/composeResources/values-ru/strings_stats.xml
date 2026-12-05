@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="stats_title">Статистика</string>
+    <string name="stats_overview">Обзор</string>
+    <string name="stats_timeline">Хронология</string>
+    <string name="stats_today">Сегодня</string>
+    <string name="stats_week">Неделя %1$s</string>
+    <string name="stats_total">Итого</string>
+    <string-array name="stats_overview_type_options">
+        <item>Сессии</item>
+        <item>Продолжительность</item>
+    </string-array>
+    <string name="stats_history_title">История</string>
+    <string-array name="stats_history_interval_type_options">
+        <item>Дни</item>
+        <item>Недели</item>
+        <item>Месяцы</item>
+        <item>Кварталы</item>
+        <item>Годы</item>
+    </string-array>
+    <string name="stats_productive_hours">Производительные часы</string>
+    <string name="stats_heatmap">Тепловая карта</string>
+    <string name="stats_focus_distribution">Распределение фокуса</string>
+    <string name="stats_focus_break_ratio">Коэффициент фокусировки/перерыва</string>
+    <string name="stats_add_session">Добавить сессию</string>
+    <string name="stats_focus">Фокус</string>
+    <string name="stats_break">Перерыв</string>
+    <string name="stats_duration">Продолжительность</string>
+    <string name="stats_time">Продолжительность</string>
+    <string name="stats_label">Метка</string>
+    <string name="stats_delete_selected_sessions">Удалить выбранные сессии?</string>
+    <string name="stats_change_label_of_selected_sessions">Изменить метку выбранных сессий?</string>
+    <string name="stats_add_notes">Добавить заметки</string>
+    <string name="stats_select_all">Выделить все</string>
+    <string name="stats_no_items">Нет ярлыков</string>
+    <string name="stats_show_label_breakdown_title">Показать разбивку по меткам</string>
+    <string name="stats_show_label_breakdown_desc">Визуализировать данные как укладываемые полосы, разделенные меткой</string>
+    <string name="stats_more_options">Больше опций</string>
+    <string name="stats_show_breaks">Показать перерывы</string>
+    <string name="stats_show_archived">Показать архив</string>
+</resources>

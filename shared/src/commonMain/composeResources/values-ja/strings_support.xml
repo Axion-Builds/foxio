@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="unlock_premium">プレミアム版をアンロック</string>
+    <string name="unlock_premium_to_access_features">機能にアクセスするにはプレミアムをアンロック</string>
+    <string name="unlock_timer_style">プレミアムを解放してタイマーのカスタマイズを保存</string>
+    <string name="unlock_premium_tagline">一回の購入でサブスクリプションはありません。生産性が向上します。</string>
+    <string name="unlock_premium_desc1">%1$s は、広告なし、トラッキング、データ収集なしで、シンプルで優れたユーザーエクスペリエンスを実現するために設計された、インディーなオープンソースタイム管理ツールです。</string>
+    <string name="unlock_premium_desc2">便利だとわかった場合は、プレミアムバージョンにアップグレードして、より多くの機能をアンロックすることを検討してください。</string>
+    <string name="unlock_premium_desc3">あなたのサポートは将来の改善に役立ちます！</string>
+    <string name="support_development">開発を支援する</string>
+    <string name="unlock_colors">ロック解除色</string>
+    <string name="support_donate_desc">もし役に立つと思ったら、寄付をすることを検討してください。</string>
+    <string name="feature_labels_title">ラベル</string>
+    <string name="feature_labels_desc1">カスタム時間プロファイルでカラーラベルを割り当てる</string>
+    <string name="feature_labels_desc2">より良い組織のためのラベルをアーカイブ</string>
+    <string name="feature_timer_customization_title">タイマーのカスタマイズ</string>
+    <string name="feature_timer_customization_desc1">サイズ、重量、没入モードを調整する</string>
+    <string name="feature_timer_customization_desc2">秒やその他のインジケータを非表示にする</string>
+    <string name="feature_notifications_title">高度な通知</string>
+    <string name="feature_notifications_desc1">トーチと永続的なアラートを有効にする</string>
+    <string name="feature_stats_title">統計情報の強化</string>
+    <string name="feature_stats_desc1">ラベルに基づいてデータを視覚化</string>
+    <string name="feature_stats_desc2">完了したセッションを手動で追加または編集</string>
+    <string name="feature_stats_desc3">完了したセッションにメモを追加</string>
+    <string name="feature_backup_title"><![CDATA[バックアップとエクスポート]]></string>
+    <string name="feature_backup_desc1">ラベルと統計情報のバックアップのエクスポートとインポート</string>
+    <string name="feature_backup_desc2">統計情報をCSVまたはJSONとしてエクスポート</string>
+    <string name="feature_support_title">開発を支援する</string>
+    <string name="feature_support_desc1">すべての将来の機能を無料でロック解除する</string>
+</resources>

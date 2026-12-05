@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="labels_title">ラベル</string>
+    <string name="labels_default_label_name">デフォルト</string>
+    <string name="labels_others">その他</string>
+    <string name="labels_countdown">カウントダウン</string>
+    <string name="labels_count_up">カウントアップ</string>
+    <string name="labels_focus_time">フォーカス時間</string>
+    <string name="labels_break_time">休憩時間</string>
+    <string name="labels_long_break">長い休憩時間</string>
+    <string name="labels_sessions_before_long_break">長い休憩前のセッション</string>
+    <string name="labels_enable_break_budget">休憩予算を有効にする</string>
+    <string name="labels_focus_break_ratio">フォーカス/ブレーク比</string>
+    <string name="labels_select_active_label">アクティブなラベルを選択</string>
+    <string name="labels_edit_labels">ラベルを編集</string>
+    <string name="labels_edit_active_label">アクティブなラベルを編集</string>
+    <string name="labels_break_budget_info">集中して休憩時間を稼ぎましょう</string>
+    <string name="labels_break_budget_desc1">休憩予算は選択した集中/休憩の比率に応じて増え、中断されると減ります。</string>
+    <string name="labels_break_budget_desc2">好きなときはいつでも休憩しましょう。</string>
+    <string name="labels_break_budget">休憩予算</string>
+    <string name="labels_follow_default_time_profile">既定の時間プロファイルをフォロー</string>
+    <string name="labels_add_label">ラベルを追加</string>
+    <string name="labels_add_label_name">ラベル名を追加</string>
+    <string name="labels_label_name_already_exists">ラベル名は既に存在します</string>
+    <string name="labels_archived_labels_title">アーカイブされたラベル</string>
+    <string name="labels_delete">%1$s を削除しますか？</string>
+    <string name="labels_delete_desc">このラベルを削除すると、関連する完了したセッションから削除されます。</string>
+    <string name="labels_more_about">%1$s の詳細</string>
+    <string name="labels_archive">アーカイブ</string>
+    <string name="labels_archived">アーカイブ済み</string>
+    <string name="labels_unarchive">アーカイブ解除</string>
+    <string name="labels_select_label">ラベルを選択</string>
+    <string name="labels_select_labels">ラベルを選択</string>
+    <string name="labels_edit_label">ラベルを編集</string>
+    <string name="labels_delete_label_confirmation">このラベルを削除すると、関連する完了したセッションから削除されます。</string>
+    <string name="labels_navigate_to_archived">アーカイブされたラベルに移動</string>
+    <string name="labels_clear_label">ラベルをクリア</string>
+    <string name="labels_delete_label_name">%1$s を削除</string>
+    <string name="labels_archive_label_name">アーカイブ %1$s</string>
+    <string name="labels_duplicate_label_name">Duplicate %1$s</string>
+    <string name="labels_edit_label_name">編集 %1$s</string>
+    <string name="labels_custom">カスタム</string>
+</resources>

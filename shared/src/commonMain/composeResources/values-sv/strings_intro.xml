@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="intro1_title">Håll dig fokuserad</string>
+    <string name="intro1_desc1">Öka produktiviteten med tidsinställda arbetspass.</string>
+    <string name="intro1_desc2">Välj mellan en strukturerad nedräkning eller en flexibel nedräkningstimer.</string>
+    <string name="intro2_title">Uppdatera ditt sinne</string>
+    <string name="intro2_desc1">Ta välförtjänta pauser för att ladda och hålla sig skarp.</string>
+    <string name="intro2_desc2">För räknetimers, ackumulera paustid när du arbetar.</string>
+    <string name="intro3_title">Kom igång</string>
+    <string name="intro3_desc1">Följ dina framsteg med detaljerad statistik.</string>
+    <string name="intro3_desc2">Slå förhalning och förbättra ditt fokus.</string>
+    <string name="tutorial_title">Guide</string>
+    <string name="tutorial_use_gestures">Använd gester för att styra timern</string>
+    <string name="tutorial_tap">👆 Tryck på timern för att starta och pausa.</string>
+    <string name="tutorial_swipe_right">👉 Dra åt vänster eller höger för att hoppa över den aktuella sessionen.</string>
+    <string name="tutorial_swipe_up">☝️ Dra upp för att lägga till en minut.</string>
+    <string name="tutorial_swipe_down">👇 Svep nedåt för att stanna.</string>
+    <string name="tutorial_time_profiles">Redigera den associerade etiketten för att ändra tidsprofilen</string>
+</resources>

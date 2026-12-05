@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="intro1_title">집중력을 유지하세요</string>
+    <string name="intro1_desc1">타이머를 활용해 작업 생산성을 높이세요.</string>
+    <string name="intro1_desc2">규칙적인 카운트다운 옵션과 유연한 스톱워치 옵션 중 선택하세요.</string>
+    <string name="intro2_title">Refresh Your Mind</string>
+    <string name="intro2_desc1">Take well-earned breaks to recharge and stay sharp.</string>
+    <string name="intro2_desc2">For count-up timers, accumulate break time as you work.</string>
+    <string name="intro3_title">시작하세요</string>
+    <string name="intro3_desc1">Track your progress with detailed statistics.</string>
+    <string name="intro3_desc2">Beat procrastination and enhance your focus.</string>
+    <string name="tutorial_title">사용 방법</string>
+    <string name="tutorial_use_gestures">제스처로 타이머를 제어하세요</string>
+    <string name="tutorial_tap">👆 타이머를 탭하여 시작 또는 일시정지.</string>
+    <string name="tutorial_swipe_right">👉 왼쪽 또는 오른쪽으로 스와이프하여 현재 세션 건너뛰기.</string>
+    <string name="tutorial_swipe_up">☝️ 위로 스와이프하여 1분 추가.</string>
+    <string name="tutorial_swipe_down">👇 아래로 스와이프하여 정지.</string>
+    <string name="tutorial_time_profiles">To modify the time profile, edit the associated label</string>
+</resources>

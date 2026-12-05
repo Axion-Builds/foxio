@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="stats_title">Statistieken</string>
+    <string name="stats_overview">Overzicht</string>
+    <string name="stats_timeline">Tijdlijn</string>
+    <string name="stats_today">Vandaag</string>
+    <string name="stats_week">Week %1$s</string>
+    <string name="stats_total">Totaal</string>
+    <string-array name="stats_overview_type_options">
+        <item>Sessies</item>
+        <item>Tijd</item>
+    </string-array>
+    <string name="stats_history_title">Geschiedenis</string>
+    <string-array name="stats_history_interval_type_options">
+        <item>Dagen</item>
+        <item>Weken</item>
+        <item>Maanden</item>
+        <item>Kwartalen</item>
+        <item>Jaar</item>
+    </string-array>
+    <string name="stats_productive_hours">Productieve uren</string>
+    <string name="stats_heatmap">Warmtekaart</string>
+    <string name="stats_focus_distribution">Focus distributie</string>
+    <string name="stats_focus_break_ratio">Focus/pauze ratio</string>
+    <string name="stats_add_session">Sessie toevoegen</string>
+    <string name="stats_focus">Focus</string>
+    <string name="stats_break">Pauze</string>
+    <string name="stats_duration">Duur</string>
+    <string name="stats_time">Tijd</string>
+    <string name="stats_label">Omschrijving</string>
+    <string name="stats_delete_selected_sessions">Geselecteerde sessies verwijderen?</string>
+    <string name="stats_change_label_of_selected_sessions">Wijzig label van geselecteerde sessies?</string>
+    <string name="stats_add_notes">Notities toevoegen</string>
+    <string name="stats_select_all">Alles selecteren</string>
+    <string name="stats_no_items">Geen items</string>
+    <string name="stats_show_label_breakdown_title">Verdeling label weergeven</string>
+    <string name="stats_show_label_breakdown_desc">Visualiseer gegevens als gestapelde balken, gescheiden door label</string>
+    <string name="stats_more_options">Meer opties</string>
+    <string name="stats_show_breaks">Pauzes weergeven</string>
+    <string name="stats_show_archived">Toon gearchiveerde bestanden</string>
+</resources>

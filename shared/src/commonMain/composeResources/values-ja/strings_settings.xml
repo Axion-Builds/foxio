@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="settings_title">設定</string>
+    <string name="settings_action_required">アクションが必要です</string>
+    <string name="settings_allow_background">このアプリをバックグラウンドで実行することを許可する</string>
+    <string name="settings_allow_notifications">通知を許可する</string>
+    <string name="settings_allow_alarms">アラームによるタイマーの使用を許可する</string>
+    <string name="settings_allow">許可する</string>
+    <string name="settings_productivity_reminder_title">生産性通知</string>
+    <string name="settings_days_of_the_week">週の日数</string>
+    <string name="settings_reminder_time">リマインダー時間</string>
+    <string name="settings_timer_style_title">タイマーのカスタマイズ</string>
+    <string name="settings_user_interface">ユーザー インターフェイス</string>
+    <string name="settings_notifications_title">通知</string>
+    <string name="settings_custom_start_of_day_title">カスタム開始日</string>
+    <string name="settings_custom_start_of_day_desc">統計情報の開始日を定義します。</string>
+    <string name="settings_start_of_the_week">週の始まり</string>
+    <string name="settings_theme">テーマ</string>
+    <string-array name="settings_theme_options">
+        <item>システム</item>
+        <item>ライト</item>
+        <item>ダーク</item>
+    </string-array>
+    <string name="settings_use_dynamic_color">動的な色を使用</string>
+    <string name="settings_during_work_sessions">作業中</string>
+    <string name="settings_fullscreen_mode">全画面モード</string>
+    <string name="settings_true_black_mode_title">トゥルーブラックモード</string>
+    <string name="settings_true_black_mode_desc">背景に真黒を使用</string>
+    <string name="settings_keep_the_screen_on">画面を表示し続ける</string>
+    <string name="settings_screensaver_mode">スクリーンセーバーモード</string>
+    <string name="settings_pip_mode_title">ピクチャー イン ピクチャー</string>
+    <string name="settings_pip_mode_desc">アプリを離れたときにタイマーを小さなウィンドウで表示します</string>
+    <string name="settings_do_not_disturb_mode">マナーモード</string>
+    <string name="settings_click_to_grant_permission">クリックして許可を与える</string>
+    <string name="settings_demo">デモ</string>
+    <string name="settings_refresh_demo_label">デモのラベルを更新</string>
+    <string name="settings_show_status_title">ステータスを表示</string>
+    <string name="settings_show_status_desc">仕事または休憩を示すアイコン</string>
+    <string name="settings_show_sessions_long_break_title">休憩時間までのセッションを表示</string>
+    <string name="settings_show_sessions_long_break_desc">長い休憩が有効なカウントダウンタイマーの場合</string>
+    <string name="settings_show_label">ラベルを表示</string>
+    <string name="settings_hide_seconds">秒を非表示</string>
+    <string name="settings_focus_complete_sound">フォーカス完了時の音</string>
+    <string name="settings_break_complete_sound">休憩完了時の音</string>
+    <string name="settings_silent">サイレントモード</string>
+    <string name="settings_default">デフォルト</string>
+    <string name="settings_your_sounds">あなたのサウンド</string>
+    <string name="settings_system_sounds">システム音</string>
+    <string name="settings_delete_sound">サウンドを削除</string>
+    <string name="settings_remove">削除</string>
+    <string name="settings_add_custom_sound">カスタムサウンドを追加</string>
+    <string name="settings_override_sound_profile_title">サイレントモードを無視する</string>
+    <string name="settings_override_sound_profile_desc">アラーム同様、常に通知音が鳴ります</string>
+    <string name="settings_sound_volume">音量</string>
+    <string name="settings_vibration_strength">振動の強さ</string>
+    <string name="settings_torch_title">トーチ</string>
+    <string name="settings_screen_flash_title">画面のフラッシュ</string>
+    <string name="settings_torch_desc">音を出せないときのために、視覚的に通知します</string>
+    <string name="settings_insistent_notification_title">しつこい通知</string>
+    <string name="settings_insistent_notification_desc">キャンセルされるまで通知を繰り返します</string>
+    <string name="settings_auto_start_focus_title">オートスタートフォーカス</string>
+    <string name="settings_auto_start_focus_desc">休憩の終了後、操作なしで作業セッションを開始する</string>
+    <string name="settings_auto_start_break_title">自動で休憩開始</string>
+    <string name="settings_auto_start_break_desc">ユーザーの操作なしで作業セッションの後に休憩セッションを開始する</string>
+    <string name="settings_display_over_lock_screen">ロック画面上に表示</string>
+    <string name="settings_display_over_lock_screen_desc">アプリをロック画面上に常に表示する</string>
+    <string name="settings_timer_durations_title">タイマープロファイル</string>
+    <string name="settings_timer_durations_desc">作業時間と休憩時間を設定する</string>
+    <string name="settings_create_profile">プロファイルを作成</string>
+    <string name="settings_delete_profile">プロファイルを削除</string>
+    <string name="settings_delete_profile_confirmation">%1$s を削除してもよろしいですか？</string>
+    <string name="settings_language">言語</string>
+    <string name="settings_update">更新</string>
+    <string name="settings_update_available">新しいアップデートが利用可能です</string>
+    <string name="settings_general_title">一般</string>
+    <string name="settings_display_and_appearance">表示と外観</string>
+    <string name="settings_timer_and_sessions">タイマーとセッション</string>
+</resources>

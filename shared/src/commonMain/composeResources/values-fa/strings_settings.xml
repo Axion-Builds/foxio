@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_action_required">اقدامی لازم است</string>
+    <string name="settings_allow_background">به این برنامه اجازه دهید در پس‌زمینه اجرا شود</string>
+    <string name="settings_allow_notifications">اجازه دادن به اعلان‌ها</string>
+    <string name="settings_allow_alarms">به دسترسی آلارم اجازه استفاده از زمان‌سنج را بدهید</string>
+    <string name="settings_allow">اجازه دادن</string>
+    <string name="settings_productivity_reminder_title">یادآوری بهره‌وری</string>
+    <string name="settings_days_of_the_week">روز از هفته</string>
+    <string name="settings_reminder_time">زمان یادآوری</string>
+    <string name="settings_timer_style_title">سفارشی سازی زمان‌سنج</string>
+    <string name="settings_user_interface">User interface</string>
+    <string name="settings_notifications_title">اعلان‌ها</string>
+    <string name="settings_custom_start_of_day_title">شروع روز سفارشی</string>
+    <string name="settings_custom_start_of_day_desc">برای آماره‌ها مشخص کنید روز چه زمانی آغاز می‌شود</string>
+    <string name="settings_start_of_the_week">شروع هفته</string>
+    <string name="settings_theme">زمینه</string>
+    <string-array name="settings_theme_options">
+        <item>سیستم</item>
+        <item>روشن</item>
+        <item>تیره</item>
+    </string-array>
+    <string name="settings_use_dynamic_color">استفاده از رنگ پویا</string>
+    <string name="settings_during_work_sessions">در حین کار</string>
+    <string name="settings_fullscreen_mode">حالت تمام‌ صفحه</string>
+    <string name="settings_true_black_mode_title">حالت سیاه کامل</string>
+    <string name="settings_true_black_mode_desc">استفاده از سیاه کامل برای پس زمینه</string>
+    <string name="settings_keep_the_screen_on">روشن نگهداشتن صفحه</string>
+    <string name="settings_screensaver_mode">حالت محافظ صفحه</string>
+    <string name="settings_pip_mode_title">تصویر در تصویر</string>
+    <string name="settings_pip_mode_desc">نمایش تایمر در یک پنجره کوچک هنگام خروج از برنامه</string>
+    <string name="settings_do_not_disturb_mode">حالت مزاحم نشوید</string>
+    <string name="settings_click_to_grant_permission">برای دادن مجوز لمس کنید</string>
+    <string name="settings_demo">پیش نمایش</string>
+    <string name="settings_refresh_demo_label">برچسب آزمایشی را نوسازی کن</string>
+    <string name="settings_show_status_title">نمایش وضعیت</string>
+    <string name="settings_show_status_desc">یک شکلک نشان دهنده کار یا استراحت</string>
+    <string name="settings_show_sessions_long_break_title">تا استراحت طولانی دوره‌ها را نشان بده</string>
+    <string name="settings_show_sessions_long_break_desc">برای زمان‌سنج شمارش معکوس با استراحت‌های طولانی فعال</string>
+    <string name="settings_show_label">نمایش برچسب</string>
+    <string name="settings_hide_seconds">مخفی کردن ثانیه ها</string>
+    <string name="settings_focus_complete_sound">صدای اتمام تمرکز</string>
+    <string name="settings_break_complete_sound">صدای اتمام استراحت</string>
+    <string name="settings_silent">بی‌صدا</string>
+    <string name="settings_default">پیش‌فرض</string>
+    <string name="settings_your_sounds">صداهای شما</string>
+    <string name="settings_system_sounds">صداهای سیستم</string>
+    <string name="settings_delete_sound">حذف صدا</string>
+    <string name="settings_remove">حذف کردن</string>
+    <string name="settings_add_custom_sound">صدای سفارشی را اضافه کنید</string>
+    <string name="settings_override_sound_profile_title">نادیده‌گیری وضعیت صدای گوشی</string>
+    <string name="settings_override_sound_profile_desc">صدای اعلان مانند آلارم رفتار می‌کند</string>
+    <string name="settings_sound_volume">میزان صدا</string>
+    <string name="settings_vibration_strength">قدرت لرزش</string>
+    <string name="settings_torch_title">چراغ قوه</string>
+    <string name="settings_screen_flash_title">Screen flash</string>
+    <string name="settings_torch_desc">نوتیفیکیشن تصویری برای محیط‌های ساکت</string>
+    <string name="settings_insistent_notification_title">نوتیفیکیشن پایدار</string>
+    <string name="settings_insistent_notification_desc">نوتیفیکیشن را تا وقتی که کنسل شود تکرار کن</string>
+    <string name="settings_auto_start_focus_title">شروع خودکار تمرکز</string>
+    <string name="settings_auto_start_focus_desc">نوبت کاری را پس از استراحت بدون پرسش آغاز کن</string>
+    <string name="settings_auto_start_break_title">شروع خودکار استراحت</string>
+    <string name="settings_auto_start_break_desc">نوبت استراحت را بدون پرسش از کاربر آغاز کن</string>
+    <string name="settings_display_over_lock_screen">نمایش روی صفحه قفل</string>
+    <string name="settings_display_over_lock_screen_desc">برنامه را روی صفحه قفل نمایان نگه دارید</string>
+    <string name="settings_timer_durations_title">Timer profile</string>
+    <string name="settings_timer_durations_desc">مدت زمان دوره‌های کار و استراحت را تنظیم کنید</string>
+    <string name="settings_create_profile">Create profile</string>
+    <string name="settings_delete_profile">Delete profile</string>
+    <string name="settings_delete_profile_confirmation">Are you sure you want to delete %1$s?</string>
+    <string name="settings_language">زبان</string>
+    <string name="settings_update">به روز رسانی</string>
+    <string name="settings_update_available">یک به روز رسانی جدید در دسترس است</string>
+    <string name="settings_general_title">عمومی</string>
+    <string name="settings_display_and_appearance">نمایش و ظاهر</string>
+    <string name="settings_timer_and_sessions">تایمر و جلسات</string>
+</resources>

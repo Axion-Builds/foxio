@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="stats_title">統計</string>
+    <string name="stats_overview">總覽</string>
+    <string name="stats_timeline">時間軸</string>
+    <string name="stats_today">今天</string>
+    <string name="stats_week">星期 %1$s</string>
+    <string name="stats_total">總共</string>
+    <string-array name="stats_overview_type_options">
+        <item>工作階段</item>
+        <item>時間</item>
+    </string-array>
+    <string name="stats_history_title">過去歷程</string>
+    <string-array name="stats_history_interval_type_options">
+        <item>天</item>
+        <item>週</item>
+        <item>月</item>
+        <item>季</item>
+        <item>年</item>
+    </string-array>
+    <string name="stats_productive_hours">將應用程式保持在鎖定的螢幕上可見</string>
+    <string name="stats_heatmap">熱圖</string>
+    <string name="stats_focus_distribution">工作分佈</string>
+    <string name="stats_focus_break_ratio">聚焦/斷續比</string>
+    <string name="stats_add_session">添加工作</string>
+    <string name="stats_focus">專注</string>
+    <string name="stats_break">休息</string>
+    <string name="stats_duration">持續時間</string>
+    <string name="stats_time">時間</string>
+    <string name="stats_label">標籤</string>
+    <string name="stats_delete_selected_sessions">刪除已選環節?</string>
+    <string name="stats_change_label_of_selected_sessions">變更選定會話的標籤？</string>
+    <string name="stats_add_notes">添加说明</string>
+    <string name="stats_select_all">全選</string>
+    <string name="stats_no_items">沒有任何項目</string>
+    <string name="stats_show_label_breakdown_title">Show label breakdown</string>
+    <string name="stats_show_label_breakdown_desc">Visualize data as stacked bars separated by label</string>
+    <string name="stats_more_options">More options</string>
+    <string name="stats_show_breaks">Show breaks</string>
+    <string name="stats_show_archived">Show archived</string>
+</resources>

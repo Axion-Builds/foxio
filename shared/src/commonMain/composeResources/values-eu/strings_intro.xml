@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="intro1_title">Mantendu kontzentratuta</string>
+    <string name="intro1_desc1">Areagotu produktibitatea denboraz mugatutako lan-saioekin.</string>
+    <string name="intro1_desc2">Hautatu egituratutako atzerako kontaketa edo malgua den aurrerako kontagailua.</string>
+    <string name="intro2_title">Freskatu Zure Burua</string>
+    <string name="intro2_desc1">Hartu merezitako atsedenak berriz indarberritu eta adi jarraitzeko.</string>
+    <string name="intro2_desc2">Aurrerako kontagailuentzat, pilatu atsedeneko denbora lanean ari zarenean.</string>
+    <string name="intro3_title">Hasi erabiltzen</string>
+    <string name="intro3_desc1">Jarraitu zure aurrerapena estatistika xeheekin.</string>
+    <string name="intro3_desc2">Gainditu atzerapena eta hobetzeko arreta.</string>
+    <string name="tutorial_title">Tutoriala</string>
+    <string name="tutorial_use_gestures">Erabili keinuak tenporizadorea kontrolatzeko</string>
+    <string name="tutorial_tap">👆 Ukitu tenporizadorea hasteko eta pausatzeko.</string>
+    <string name="tutorial_swipe_right">👉 Pasatu hatza ezkerrerantz edo eskubirantz uneko saioa saltatzeko.</string>
+    <string name="tutorial_swipe_up">☝️ Pasatu hatza gorantz minutu bat gehitzeko.</string>
+    <string name="tutorial_swipe_down">👇 Swipe down to stop.</string>
+    <string name="tutorial_time_profiles">To modify the time profile, edit the associated label</string>
+</resources>

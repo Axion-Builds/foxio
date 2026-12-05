@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="labels_title">Мітки</string>
+    <string name="labels_default_label_name">за замовчуванням</string>
+    <string name="labels_others">інші</string>
+    <string name="labels_countdown">Зворотний відлік</string>
+    <string name="labels_count_up">Зворотний зв'язок</string>
+    <string name="labels_focus_time">Час фокусу</string>
+    <string name="labels_break_time">Перерва</string>
+    <string name="labels_long_break">Довга перерва</string>
+    <string name="labels_sessions_before_long_break">Кількість сесій перед тривалою перервою</string>
+    <string name="labels_enable_break_budget">Увімкнути бюджет перерви</string>
+    <string name="labels_focus_break_ratio">Коефіцієнт фокусу/перерви</string>
+    <string name="labels_select_active_label">Оберіть активну мітку</string>
+    <string name="labels_edit_labels">Редагувати мітку</string>
+    <string name="labels_edit_active_label">Редагувати активну мітку</string>
+    <string name="labels_break_budget_info">Заробляйте час перерви при фокусі</string>
+    <string name="labels_break_budget_desc1">Ваш бюджет перерви збільшується відповідно до ваших обраних сторін фокусу/перерви і зменшується, коли вас переривають.</string>
+    <string name="labels_break_budget_desc2">Робіть перерви коли забажаєте.</string>
+    <string name="labels_break_budget">Бюджет перерви</string>
+    <string name="labels_follow_default_time_profile">Слідкувати за часом профілю за замовчуванням</string>
+    <string name="labels_add_label">Додати мітку</string>
+    <string name="labels_add_label_name">Додати назву мітки</string>
+    <string name="labels_label_name_already_exists">Така назва мітки вже існує</string>
+    <string name="labels_archived_labels_title">Архівовані мітки</string>
+    <string name="labels_delete">Видалити %1$s?</string>
+    <string name="labels_delete_desc">Видалення цієї мітки прибере її з пов'язаних сесій.</string>
+    <string name="labels_more_about">Детальніше про %1$s</string>
+    <string name="labels_archive">Архівувати</string>
+    <string name="labels_archived">Архівовано</string>
+    <string name="labels_unarchive">Видобути з архіву</string>
+    <string name="labels_select_label">Виберіть мітку</string>
+    <string name="labels_select_labels">Виберіть мітки</string>
+    <string name="labels_edit_label">Редагувати мітку</string>
+    <string name="labels_delete_label_confirmation">Видалення цієї мітки прибере її з пов'язаних сесій.</string>
+    <string name="labels_navigate_to_archived">Перейти до архівованих міток</string>
+    <string name="labels_clear_label">Видалити мітку</string>
+    <string name="labels_delete_label_name">Видалити %1$s</string>
+    <string name="labels_archive_label_name">Архівувати %1$s</string>
+    <string name="labels_duplicate_label_name">Duplicate %1$s</string>
+    <string name="labels_edit_label_name">Редагувати %1$s</string>
+    <string name="labels_custom">Користувацька</string>
+</resources>

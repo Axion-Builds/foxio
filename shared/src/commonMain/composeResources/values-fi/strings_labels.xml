@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="labels_title">Tunnisteet</string>
+    <string name="labels_default_label_name">oletus</string>
+    <string name="labels_others">muut</string>
+    <string name="labels_countdown">Ajastin</string>
+    <string name="labels_count_up">Aikasuhteellinen</string>
+    <string name="labels_focus_time">Aika keskittymiseen</string>
+    <string name="labels_break_time">Tauko</string>
+    <string name="labels_long_break">Pitkä tauko</string>
+    <string name="labels_sessions_before_long_break">Istuntoja ennen pitkää taukoa</string>
+    <string name="labels_enable_break_budget">Ota taukobudjetti käyttöön</string>
+    <string name="labels_focus_break_ratio">Keskittymis/tauko-suhde</string>
+    <string name="labels_select_active_label">Valitse aktiivinen tunniste</string>
+    <string name="labels_edit_labels">Muokkaa tunnisteita</string>
+    <string name="labels_edit_active_label">Muokkaa aktiivista tunnistetta</string>
+    <string name="labels_break_budget_info">Ansaitse taukoaikaa aina kun keskityt</string>
+    <string name="labels_break_budget_desc1">Taukoaikasi kasvaa valitun keskittymis/taukosuhteen mukaisesti ja pienenee, kun sinut keskeytetään.</string>
+    <string name="labels_break_budget_desc2">Pidä taukoja mielesi mukaan.</string>
+    <string name="labels_break_budget">Taukobudjetti</string>
+    <string name="labels_follow_default_time_profile">Seuraa oletusaikaprofiilia</string>
+    <string name="labels_add_label">Lisää tunniste</string>
+    <string name="labels_add_label_name">Lisää tunnistenimi</string>
+    <string name="labels_label_name_already_exists">Tunnistenimi on jo olemassa</string>
+    <string name="labels_archived_labels_title">Arkistoidut tunnisteet</string>
+    <string name="labels_delete">Poista %1$s?</string>
+    <string name="labels_delete_desc">Tämän tunnisteen poistaminen irrottaa sen suoritetuista istunnoista.</string>
+    <string name="labels_more_about">Lisätietoja %1$s</string>
+    <string name="labels_archive">Arkistoi</string>
+    <string name="labels_archived">Arkistoitu</string>
+    <string name="labels_unarchive">Poista</string>
+    <string name="labels_select_label">Valitse tunniste</string>
+    <string name="labels_select_labels">Valitse tunnisteet</string>
+    <string name="labels_edit_label">Muokkaa tunnistetta</string>
+    <string name="labels_delete_label_confirmation">Tämän tunnisteen poistaminen irrottaa sen suoritetuista istunnoista.</string>
+    <string name="labels_navigate_to_archived">Siirry arkistoituihin tunnisteisiin</string>
+    <string name="labels_clear_label">Tyhjennä tunniste</string>
+    <string name="labels_delete_label_name">Poista %1$s</string>
+    <string name="labels_archive_label_name">Arkistoi %1$s</string>
+    <string name="labels_duplicate_label_name">Duplicate %1$s</string>
+    <string name="labels_edit_label_name">Muokkaa %1$s</string>
+    <string name="labels_custom">Mukautettu</string>
+</resources>

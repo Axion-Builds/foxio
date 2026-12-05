@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="labels_title">برچسب‌ها</string>
+    <string name="labels_default_label_name">پیش فرض</string>
+    <string name="labels_others">سایر موارد</string>
+    <string name="labels_countdown">شمارش معکوس</string>
+    <string name="labels_count_up">شمارش به بالا</string>
+    <string name="labels_focus_time">زمان تمرکز</string>
+    <string name="labels_break_time">زمان استراحت</string>
+    <string name="labels_long_break">استراحت طولانی</string>
+    <string name="labels_sessions_before_long_break">تعداد نوبت‌های پیش از استراحت طولانی</string>
+    <string name="labels_enable_break_budget">فعال کردن بودجه استراحت</string>
+    <string name="labels_focus_break_ratio">نسبت تمرکز/استراحت</string>
+    <string name="labels_select_active_label">انتخاب برچسب فعال</string>
+    <string name="labels_edit_labels">ویرایش برچسب</string>
+    <string name="labels_edit_active_label">ویرایش برچسب فعال</string>
+    <string name="labels_break_budget_info">همزمان که تمرکز کرده‌اید زمان استراحت بدست بیاورید</string>
+    <string name="labels_break_budget_desc1">بودجه استراحت شما با توجه به نرخ تمرکز/استراحت انتخاب شدتان زیاد می‌شود و هنگامی که وقفه ایجاد کردید کم می‌شود.</string>
+    <string name="labels_break_budget_desc2">هر زمان که دوست داشتید استراحت کنید.</string>
+    <string name="labels_break_budget">بودجه استراحت</string>
+    <string name="labels_follow_default_time_profile">پروفایل زمانی پیش فرض را دنبال کنید</string>
+    <string name="labels_add_label">افزودن برچسب</string>
+    <string name="labels_add_label_name">اسم برچسب اضافه کنید</string>
+    <string name="labels_label_name_already_exists">اسم برچسب از قبل موجود است</string>
+    <string name="labels_archived_labels_title">برچسب‌های بایگانی شده</string>
+    <string name="labels_delete">%1$s حذف شود؟</string>
+    <string name="labels_delete_desc">حذف کردن این برچسب باعث حذف شدنش در دوره‌های اتمام یافته مربوطه می‌شود.</string>
+    <string name="labels_more_about">More about %1$s</string>
+    <string name="labels_archive">بایگانی</string>
+    <string name="labels_archived">Archived</string>
+    <string name="labels_unarchive">خروج از بایگانی</string>
+    <string name="labels_select_label">انتخاب برچسب</string>
+    <string name="labels_select_labels">برچسب‌ها را انتخاب کنید</string>
+    <string name="labels_edit_label">ویرایش برچسب</string>
+    <string name="labels_delete_label_confirmation">حذف کردن این برچسب باعث حذف شدنش در دوره‌های اتمام یافته مربوطه می‌شود.</string>
+    <string name="labels_navigate_to_archived">راهیابی به برچسب‌های بایگانی شده</string>
+    <string name="labels_clear_label">Clear label</string>
+    <string name="labels_delete_label_name">Delete %1$s</string>
+    <string name="labels_archive_label_name">Archive %1$s</string>
+    <string name="labels_duplicate_label_name">Duplicate %1$s</string>
+    <string name="labels_edit_label_name">Edit %1$s</string>
+    <string name="labels_custom">Custom</string>
+</resources>

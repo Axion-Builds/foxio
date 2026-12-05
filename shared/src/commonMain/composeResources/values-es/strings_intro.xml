@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="intro1_title">Permanecer concentrado</string>
+    <string name="intro1_desc1">Aumentar la productividad con sesiones de trabajo temporizadas.</string>
+    <string name="intro1_desc2">Elija entre una cuenta regresiva estructurada o un temporizador de cuenta atrás flexible.</string>
+    <string name="intro2_title">Actualizar tu mente</string>
+    <string name="intro2_desc1">Tome unas vacaciones bien merecidas para recargar y mantenerse afilado.</string>
+    <string name="intro2_desc2">Para los temporizadores contables, acumule el tiempo de descanso mientras trabaja.</string>
+    <string name="intro3_title">Iniciar</string>
+    <string name="intro3_desc1">Siga su progreso con estadísticas detalladas.</string>
+    <string name="intro3_desc2">Supera la procrastinación y mejora tu enfoque.</string>
+    <string name="tutorial_title">Tutorial</string>
+    <string name="tutorial_use_gestures">Usa gestos para controlar el temporizador</string>
+    <string name="tutorial_tap">👆 Toque el temporizador para iniciar y pausar.</string>
+    <string name="tutorial_swipe_right">👉 Deslizar hacia izquierda o derecha para saltar la sesión actual.</string>
+    <string name="tutorial_swipe_up">☝️ Deslizar hacia arriba para añadir un minuto más.</string>
+    <string name="tutorial_swipe_down">👇 Deslice hacia abajo para detener.</string>
+    <string name="tutorial_time_profiles">Para modificar el perfil de tiempo, edite la etiqueta asociada</string>
+</resources>

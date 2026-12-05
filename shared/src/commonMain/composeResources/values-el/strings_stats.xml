@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="stats_title">Στατιστικά</string>
+    <string name="stats_overview">Επισκόπηση</string>
+    <string name="stats_timeline">Χρονοδιάγραμμα</string>
+    <string name="stats_today">Σήμερα</string>
+    <string name="stats_week">Εβδομάδα %1$s</string>
+    <string name="stats_total">Σύνολο</string>
+    <string-array name="stats_overview_type_options">
+        <item>Συνεδρίες</item>
+        <item>Χρόνος</item>
+    </string-array>
+    <string name="stats_history_title">Ιστορία</string>
+    <string-array name="stats_history_interval_type_options">
+        <item>Ημέρες</item>
+        <item>Εβδομάδες</item>
+        <item>Μήνες</item>
+        <item>Τέταρτα</item>
+        <item>Χρόνια</item>
+    </string-array>
+    <string name="stats_productive_hours">Ώρες παραγωγής</string>
+    <string name="stats_heatmap">Χάρτης Θερμότητας</string>
+    <string name="stats_focus_distribution">Εστίαση κατανομής</string>
+    <string name="stats_focus_break_ratio">Λόγος εστίασης/θραύσης</string>
+    <string name="stats_add_session">Προσθήκη λειτουργίας</string>
+    <string name="stats_focus">Εστίαση</string>
+    <string name="stats_break">Διάλειμμα</string>
+    <string name="stats_duration">Διάρκεια</string>
+    <string name="stats_time">Χρόνος</string>
+    <string name="stats_label">Ετικέτα</string>
+    <string name="stats_delete_selected_sessions">Διαγραφή επιλεγμένων συνεδριών?</string>
+    <string name="stats_change_label_of_selected_sessions">Αλλαγή ετικέτας επιλεγμένων συνεδριών?</string>
+    <string name="stats_add_notes">Προσθήκη σημειώσεων</string>
+    <string name="stats_select_all">Επιλογή Όλων</string>
+    <string name="stats_no_items">Δεν υπάρχει τίποτα, προς το παρόν</string>
+    <string name="stats_show_label_breakdown_title">Εμφάνιση ανάλυσης ετικέτας</string>
+    <string name="stats_show_label_breakdown_desc">Οπτικοποίηση δεδομένων ως σωρευμένες γραμμές διαχωρισμένες με ετικέτα</string>
+    <string name="stats_more_options">Περισσότερες επιλογές</string>
+    <string name="stats_show_breaks">Εμφάνιση αλλαγών</string>
+    <string name="stats_show_archived">Εμφάνιση αρχειοθετημένων</string>
+</resources>

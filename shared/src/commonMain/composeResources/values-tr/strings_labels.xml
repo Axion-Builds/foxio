@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="labels_title">Etiketler</string>
+    <string name="labels_default_label_name">varsayılan</string>
+    <string name="labels_others">diğerleri</string>
+    <string name="labels_countdown">Geri sayım</string>
+    <string name="labels_count_up">Sayım</string>
+    <string name="labels_focus_time">Odak süresi</string>
+    <string name="labels_break_time">Ara süresi</string>
+    <string name="labels_long_break">Uzun ara</string>
+    <string name="labels_sessions_before_long_break">Uzun aradan önce oturumlar</string>
+    <string name="labels_enable_break_budget">Ara bütçesini etkinleştir</string>
+    <string name="labels_focus_break_ratio">Odak/ara oranı</string>
+    <string name="labels_select_active_label">Etkin etiketi seç</string>
+    <string name="labels_edit_labels">Etiketleri düzenle</string>
+    <string name="labels_edit_active_label">Etkin etiketi düzenle</string>
+    <string name="labels_break_budget_info">Odaklandıkça ara zamanı kazanın</string>
+    <string name="labels_break_budget_desc1">Ara bütçeniz seçtiğiniz odak/ara oranına göre artar ve kesintiye uğradığınızda azalır.</string>
+    <string name="labels_break_budget_desc2">İstediğiniz zaman ara verin.</string>
+    <string name="labels_break_budget">Ara bütçesi</string>
+    <string name="labels_follow_default_time_profile">Varsayılan zaman profilini kullan</string>
+    <string name="labels_add_label">Etiket ekle</string>
+    <string name="labels_add_label_name">Etiket ismi ekle</string>
+    <string name="labels_label_name_already_exists">Etiket ismi zaten mevcut</string>
+    <string name="labels_archived_labels_title">Arşivlenmiş etiketler</string>
+    <string name="labels_delete">%1$s etiketini sil?</string>
+    <string name="labels_delete_desc">Bu etiketi silmek bağlı olduğu tamamlanmış oturumlardan kaldıracaktır.</string>
+    <string name="labels_more_about">%1$s etiketi hakkında</string>
+    <string name="labels_archive">Arşivle</string>
+    <string name="labels_archived">Arşivle</string>
+    <string name="labels_unarchive">Arşivden çıkar</string>
+    <string name="labels_select_label">Etiket seç</string>
+    <string name="labels_select_labels">Etiketleri seç</string>
+    <string name="labels_edit_label">Etiketi düzenle</string>
+    <string name="labels_delete_label_confirmation">Bu etiketi silmek bağlı olduğu tamamlanmış oturumlardan kaldıracaktır.</string>
+    <string name="labels_navigate_to_archived">Arşivlenmiş etiketlere git</string>
+    <string name="labels_clear_label">Etiketi kaldır</string>
+    <string name="labels_delete_label_name">%1$s etiketini sil</string>
+    <string name="labels_archive_label_name">%1$s etiketini arşivle</string>
+    <string name="labels_duplicate_label_name">%1$s etiketini çoğalt</string>
+    <string name="labels_edit_label_name">%1$s etiketini düzenle</string>
+    <string name="labels_custom">Özelleştirilmiş</string>
+</resources>

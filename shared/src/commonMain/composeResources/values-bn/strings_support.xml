@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="unlock_premium">প্রিমিয়াম আনলক করুন</string>
+    <string name="unlock_premium_to_access_features">বৈশিষ্ট্যগুলি অ্যাক্সেস করতে প্রিমিয়াম আনলক করুন</string>
+    <string name="unlock_timer_style">টাইমার কাস্টমাইজেশন সংরক্ষণ করতে প্রিমিয়াম আনলক করুন</string>
+    <string name="unlock_premium_tagline">এককালীন কেনাকাটা। কোন সদস্যতা নেই. শুধু ভাল উত্পাদনশীলতা.</string>
+    <string name="unlock_premium_desc1">%1$s হল একটি ইন্ডি ওপেন সোর্স অ্যাপ, যা সরলতা এবং একটি দুর্দান্ত ব্যবহারকারীর অভিজ্ঞতার জন্য ডিজাইন করা হয়েছে — বিজ্ঞাপন, ট্র্যাকিং বা ডেটা সংগ্রহ ছাড়াই৷.</string>
+    <string name="unlock_premium_desc2">আপনি যদি এটি দরকারী মনে করেন, আরও বৈশিষ্ট্য আনলক করতে প্রিমিয়াম সংস্করণে আপগ্রেড করার কথা বিবেচনা করুন৷.</string>
+    <string name="unlock_premium_desc3">আপনার সমর্থন ভবিষ্যতে উন্নতি সাহায্য!</string>
+    <string name="support_development">ডেভেলপমেন্টকে সমর্থন করুন</string>
+    <string name="unlock_colors">রং আনলক</string>
+    <string name="support_donate_desc">যদি আপনি এটি দরকারী মনে করেন, একটি দান করার বিবেচনা করুন.</string>
+    <string name="feature_labels_title">লেবেল</string>
+    <string name="feature_labels_desc1">কাস্টম টাইম প্রোফাইলের সাথে রঙিন লেবেল বরাদ্দ করুন</string>
+    <string name="feature_labels_desc2">ভাল সংগঠনের জন্য আর্কাইভ লেবেল</string>
+    <string name="feature_timer_customization_title">টাইমার কাস্টমাইজেশন</string>
+    <string name="feature_timer_customization_desc1">আকার, ওজন এবং ইমারসিভ মোড সামঞ্জস্য করুন</string>
+    <string name="feature_timer_customization_desc2">সেকেন্ড এবং অন্যান্য সূচক লুকান</string>
+    <string name="feature_notifications_title">গুডটাইম বিজ্ঞপ্তি</string>
+    <string name="feature_notifications_desc1">টর্চ এবং ক্রমাগত সতর্কতা সক্ষম করুন</string>
+    <string name="feature_stats_title">উন্নত পরিসংখ্যান</string>
+    <string name="feature_stats_desc1">লেবেলের উপর ভিত্তি করে ডেটা ভিজ্যুয়ালাইজ করুন</string>
+    <string name="feature_stats_desc2">সম্পূর্ণ সেশন ম্যানুয়ালি যোগ বা সম্পাদনা করুন</string>
+    <string name="feature_stats_desc3">সম্পূর্ণ সেশনে নোট যোগ করুন</string>
+    <string name="feature_backup_title"><![CDATA[ব্যাকআপ এবং রপ্তানি]]></string>
+    <string name="feature_backup_desc1">লেবেল এবং পরিসংখ্যানের জন্য ব্যাকআপ রপ্তানি এবং আমদানি করুন</string>
+    <string name="feature_backup_desc2">CSV বা JSON হিসাবে পরিসংখ্যান রপ্তানি করুন</string>
+    <string name="feature_support_title">ডেভেলপমেন্টকে সমর্থন করুন</string>
+    <string name="feature_support_desc1">সকল ভবিষ্যৎ ফ্রি বৈশিষ্ট্য</string>
+</resources>

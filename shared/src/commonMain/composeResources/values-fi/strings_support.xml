@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="unlock_premium">Avaa Premium</string>
+    <string name="unlock_premium_to_access_features">Avaa Premium ja hyödynnä lisäominaisuuksia</string>
+    <string name="unlock_timer_style">Avaa Premium tallentaaksesi ajastimen mukautuksia</string>
+    <string name="unlock_premium_tagline">Kertaosto. Ei tilauksia. Vain parempaa tuottavuutta.</string>
+    <string name="unlock_premium_desc1">%1$s on riippumaton avoimen lähdekoodin ajanhallintatyökalu, suoraviivaisuuteen ja erinomaiseen käyttäjäkokemukseen suunniteltu – ilman mainoksia, seurantaa tai tietokeräämistä.</string>
+    <string name="unlock_premium_desc2">Jos havaitset sen hyödylliseksi, harkitse päivittämistä Premium-versioon avataksesi lisää ominaisuuksia.</string>
+    <string name="unlock_premium_desc3">Tukesi auttaa tuomaan lisää parannuksia!</string>
+    <string name="support_development">Tue kehitystä</string>
+    <string name="unlock_colors">Avaa värit</string>
+    <string name="support_donate_desc">Jos pidät tätä hyödyllisenä, harkitse lahjoituksen tekemistä.</string>
+    <string name="feature_labels_title">Tunnisteet</string>
+    <string name="feature_labels_desc1">Määritä värillisiä tunnisteita mukautetuilla aikaprofiileilla</string>
+    <string name="feature_labels_desc2">Arkistoi tunnisteita parempaa järjestelyä varten</string>
+    <string name="feature_timer_customization_title">Ajastimen mukauttamista</string>
+    <string name="feature_timer_customization_desc1">Säädä kokoa, painoa ja immersiivistä tilaa</string>
+    <string name="feature_timer_customization_desc2">Piilota sekunnit ja muita mittareita</string>
+    <string name="feature_notifications_title">Edistyneempiä ilmoituksia</string>
+    <string name="feature_notifications_desc1">Ota soihtu ja pysyvät hälytykset käyttöön</string>
+    <string name="feature_stats_title">Tarkempia tilastoja</string>
+    <string name="feature_stats_desc1">Visualisoi tunnisteiden tiedoilla</string>
+    <string name="feature_stats_desc2">Lisää tai muokkaa käsin suoritettuja istuntoja</string>
+    <string name="feature_stats_desc3">Lisää muistiinpanoja suoritettuihin istuntoihin</string>
+    <string name="feature_backup_title"><![CDATA[Varmuuskopioi istuntosi]]></string>
+    <string name="feature_backup_desc1">Vie ja tuo varmuuskopiot tunnisteille ja tilastoille</string>
+    <string name="feature_backup_desc2">Vie tilastot CSV- tai JSON-tiedostoina</string>
+    <string name="feature_support_title">Tue kehitystä</string>
+    <string name="feature_support_desc1">Avaa kaikki tulevat ominaisuudet ilmaiseksi</string>
+</resources>

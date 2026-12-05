@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="settings_title">Postavke</string>
+    <string name="settings_action_required">Potrebna potvrda</string>
+    <string name="settings_allow_background">Dopustite rad aplikacije u pozadini</string>
+    <string name="settings_allow_notifications">Dopustite obavijesti</string>
+    <string name="settings_allow_alarms">Allow alarm permission to use the timer</string>
+    <string name="settings_allow">Dopusti</string>
+    <string name="settings_productivity_reminder_title">Podsjetnik za produktivnost</string>
+    <string name="settings_days_of_the_week">Dan u tjednu</string>
+    <string name="settings_reminder_time">Vrijeme podsjetnika</string>
+    <string name="settings_timer_style_title">Prilagodba timera</string>
+    <string name="settings_user_interface">User interface</string>
+    <string name="settings_notifications_title">Obavijesti</string>
+    <string name="settings_custom_start_of_day_title">Prilagođeni početak dana</string>
+    <string name="settings_custom_start_of_day_desc">Definira kada dan počinje za statistiku</string>
+    <string name="settings_start_of_the_week">Početak tjedna</string>
+    <string name="settings_theme">Tema</string>
+    <string-array name="settings_theme_options">
+        <item>Sustav</item>
+        <item>Svjetlo</item>
+        <item>Tamna</item>
+    </string-array>
+    <string name="settings_use_dynamic_color">Koristi dinamične boje</string>
+    <string name="settings_during_work_sessions">Tijekom radnih sesija</string>
+    <string name="settings_fullscreen_mode">Preko cijelog ekrana</string>
+    <string name="settings_true_black_mode_title">Pravi crni način</string>
+    <string name="settings_true_black_mode_desc">Koristite pravi crni za pozadinu</string>
+    <string name="settings_keep_the_screen_on">Zadrži uključen ekran</string>
+    <string name="settings_screensaver_mode">Screensaver način</string>
+    <string name="settings_pip_mode_title">Slika u slici</string>
+    <string name="settings_pip_mode_desc">Prikaži timer u malom prozoru kada napustite aplikaciju</string>
+    <string name="settings_do_not_disturb_mode">Način bez ometanja</string>
+    <string name="settings_click_to_grant_permission">Kliknite za odobrenje</string>
+    <string name="settings_demo">demo</string>
+    <string name="settings_refresh_demo_label">Osvježite demo oznaku</string>
+    <string name="settings_show_status_title">Prikaži status</string>
+    <string name="settings_show_status_desc">Ikona koja označava rad ili pauzu</string>
+    <string name="settings_show_sessions_long_break_title">Prikažite sesije do duže pauze</string>
+    <string name="settings_show_sessions_long_break_desc">Za tajmere s odbrojavanjem i omogućеним dugim pauzama</string>
+    <string name="settings_show_label">Zobrazit popisky</string>
+    <string name="settings_hide_seconds">Sakrij sekunde</string>
+    <string name="settings_focus_complete_sound">Zvuk završetka fokusa</string>
+    <string name="settings_break_complete_sound">Zvuk završetka fokusa</string>
+    <string name="settings_silent">Tiho</string>
+    <string name="settings_default">Zadano</string>
+    <string name="settings_your_sounds">Vaši zvukovi</string>
+    <string name="settings_system_sounds">Zvukovi sustava</string>
+    <string name="settings_delete_sound">Izbriši zvuk?</string>
+    <string name="settings_remove">Ukloniti</string>
+    <string name="settings_add_custom_sound">Dodati prilagođeni zvuk</string>
+    <string name="settings_override_sound_profile_title">Nadjačaj zvučni profil</string>
+    <string name="settings_override_sound_profile_desc">Zvuk obavijesti ponaša se kao alarm</string>
+    <string name="settings_sound_volume">Glasnoća</string>
+    <string name="settings_vibration_strength">Snaga vibracije</string>
+    <string name="settings_torch_title">Svjetiljka</string>
+    <string name="settings_screen_flash_title">Screen flash</string>
+    <string name="settings_torch_desc">Vizualna obavijest za tihe uvjete</string>
+    <string name="settings_insistent_notification_title">Uporne obavijesti</string>
+    <string name="settings_insistent_notification_desc">Ponovite obavijest dok ne bude otkazana</string>
+    <string name="settings_auto_start_focus_title">Auto početak rada</string>
+    <string name="settings_auto_start_focus_desc">Pokrenite radnu sesiju nakon prekida bez interakcije korisnika</string>
+    <string name="settings_auto_start_break_title">Auto početak pauze</string>
+    <string name="settings_auto_start_break_desc">Počnite pauzu nakon radne sesije bez interakcije korisnika</string>
+    <string name="settings_display_over_lock_screen">Prikaži preko zaslona za zaključavanje</string>
+    <string name="settings_display_over_lock_screen_desc">Održavajte aplikaciju vidljivom preko zaslona za zaključavanje</string>
+    <string name="settings_timer_durations_title">Timer profile</string>
+    <string name="settings_timer_durations_desc">Odredi dužinu rada i odmora</string>
+    <string name="settings_create_profile">Create profile</string>
+    <string name="settings_delete_profile">Delete profile</string>
+    <string name="settings_delete_profile_confirmation">Are you sure you want to delete %1$s?</string>
+    <string name="settings_language">Jezik</string>
+    <string name="settings_update">Ažuriraj</string>
+    <string name="settings_update_available">Dostupno je novo ažuriranje</string>
+    <string name="settings_general_title">Općenito</string>
+    <string name="settings_display_and_appearance">Prikaz i izgled</string>
+    <string name="settings_timer_and_sessions">Odbrojavanje i sesije</string>
+</resources>

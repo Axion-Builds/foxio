@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="labels_title">Nhãn</string>
+    <string name="labels_default_label_name">mặc định</string>
+    <string name="labels_others">người khác</string>
+    <string name="labels_countdown">Đếm ngược</string>
+    <string name="labels_count_up">đếm lên</string>
+    <string name="labels_focus_time">Thời gian tập trung</string>
+    <string name="labels_break_time">Thời gian nghỉ</string>
+    <string name="labels_long_break">Nghỉ dài</string>
+    <string name="labels_sessions_before_long_break">Số phiên tập trung để có phiên nghỉ dài</string>
+    <string name="labels_enable_break_budget">Bật Quỹ Nghỉ</string>
+    <string name="labels_focus_break_ratio">Tỷ lệ lấy nét/ngắt</string>
+    <string name="labels_select_active_label">Chọn nhãn đang hoạt động</string>
+    <string name="labels_edit_labels">Chỉnh sửa nhãn</string>
+    <string name="labels_edit_active_label">Chỉnh sửa nhãn đang hoạt động</string>
+    <string name="labels_break_budget_info">Tăng thời gian nghỉ khi bạn tập trung</string>
+    <string name="labels_break_budget_desc1">Ngân sách nghỉ ngơi của bạn tăng theo tỷ lệ tập trung/nghỉ ngơi bạn chọn và giảm khi bạn bị làm phiền.</string>
+    <string name="labels_break_budget_desc2">Nghỉ ngơi bất cứ khi nào bạn muốn.</string>
+    <string name="labels_break_budget">Quỹ nghỉ</string>
+    <string name="labels_follow_default_time_profile">Theo dõi hồ sơ thời gian mặc định</string>
+    <string name="labels_add_label">Thêm nhãn</string>
+    <string name="labels_add_label_name">Thêm tên nhãn</string>
+    <string name="labels_label_name_already_exists">Nhãn đã tồn tại</string>
+    <string name="labels_archived_labels_title">Nhãn đã lưu trữ</string>
+    <string name="labels_delete">Xóa %1$s?</string>
+    <string name="labels_delete_desc">Xóa nhãn này sẽ xóa nhãn đó khỏi các phiên đã hoàn thành có liên quan.</string>
+    <string name="labels_more_about">Tìm hiểu thêm về %1$s</string>
+    <string name="labels_archive">Lưu trữ</string>
+    <string name="labels_archived">Kho lưu trữ</string>
+    <string name="labels_unarchive">Bỏ lưu trữ</string>
+    <string name="labels_select_label">Chọn nhãn</string>
+    <string name="labels_select_labels">Chọn nhãn</string>
+    <string name="labels_edit_label">Chỉnh sửa nhãn</string>
+    <string name="labels_delete_label_confirmation">Xóa nhãn này sẽ xóa nhãn đó khỏi các phiên đã hoàn thành có liên quan.</string>
+    <string name="labels_navigate_to_archived">Điều hướng đến nhãn đã lưu trữ</string>
+    <string name="labels_clear_label">Xoá nhãn</string>
+    <string name="labels_delete_label_name">Xóa %1$s</string>
+    <string name="labels_archive_label_name">Lưu trữ %1$s</string>
+    <string name="labels_duplicate_label_name">Sao chép %1$s</string>
+    <string name="labels_edit_label_name">Sửa %1$s</string>
+    <string name="labels_custom">Tuỳ chỉnh</string>
+</resources>

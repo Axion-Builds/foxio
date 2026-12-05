@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="stats_title">統計</string>
+    <string name="stats_overview">概要</string>
+    <string name="stats_timeline">タイムライン</string>
+    <string name="stats_today">今日</string>
+    <string name="stats_week">第%1$s週</string>
+    <string name="stats_total">合計</string>
+    <string-array name="stats_overview_type_options">
+        <item>セッション</item>
+        <item>時間</item>
+    </string-array>
+    <string name="stats_history_title">履歴</string>
+    <string-array name="stats_history_interval_type_options">
+        <item>日間</item>
+        <item>週間</item>
+        <item>月間</item>
+        <item>四半期ごと</item>
+        <item>年</item>
+    </string-array>
+    <string name="stats_productive_hours">生産時間</string>
+    <string name="stats_heatmap">ヒートマップ</string>
+    <string name="stats_focus_distribution">分布にフォーカス</string>
+    <string name="stats_focus_break_ratio">フォーカス/ブレーク比</string>
+    <string name="stats_add_session">セッションを追加</string>
+    <string name="stats_focus">フォーカス</string>
+    <string name="stats_break">休憩</string>
+    <string name="stats_duration">期間</string>
+    <string name="stats_time">時間</string>
+    <string name="stats_label">ラベル</string>
+    <string name="stats_delete_selected_sessions">選択したセッションを削除しますか？</string>
+    <string name="stats_change_label_of_selected_sessions">選択したセッションのラベルを変更しますか？</string>
+    <string name="stats_add_notes">メモを追加</string>
+    <string name="stats_select_all">全て選択する</string>
+    <string name="stats_no_items">アイテムはありません</string>
+    <string name="stats_show_label_breakdown_title">ラベルの内訳を表示</string>
+    <string name="stats_show_label_breakdown_desc">ラベルで区切られた積み上げ棒としてデータを視覚化</string>
+    <string name="stats_more_options">その他のオプション</string>
+    <string name="stats_show_breaks">休憩を表示</string>
+    <string name="stats_show_archived">アーカイブを表示</string>
+</resources>

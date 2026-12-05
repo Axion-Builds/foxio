@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="stats_title">Số liệu thống kê</string>
+    <string name="stats_overview">Tổng quan</string>
+    <string name="stats_timeline">Thời gian biểu</string>
+    <string name="stats_today">Hôm nay</string>
+    <string name="stats_week">Tuần %1$s</string>
+    <string name="stats_total">Tổng cộng</string>
+    <string-array name="stats_overview_type_options">
+        <item>Phiên</item>
+        <item>Thời gian</item>
+    </string-array>
+    <string name="stats_history_title">Lịch sử</string>
+    <string-array name="stats_history_interval_type_options">
+        <item>Ngày</item>
+        <item>Tuần</item>
+        <item>Tháng</item>
+        <item>Quý</item>
+        <item>Năm</item>
+    </string-array>
+    <string name="stats_productive_hours">Giờ làm việc hiệu quả</string>
+    <string name="stats_heatmap">Biểu đồ nhiệt</string>
+    <string name="stats_focus_distribution">Phân bổ thời gian làm việc</string>
+    <string name="stats_focus_break_ratio">Tỷ lệ lấy nét/ngắt</string>
+    <string name="stats_add_session">Thêm phiên</string>
+    <string name="stats_focus">Tập trung</string>
+    <string name="stats_break">Nghỉ giải lao</string>
+    <string name="stats_duration">Thời lượng</string>
+    <string name="stats_time">Thời gian</string>
+    <string name="stats_label">Nhãn</string>
+    <string name="stats_delete_selected_sessions">Xóa mục đã chọn?</string>
+    <string name="stats_change_label_of_selected_sessions">Thay đổi nhãn của các phiên đã chọn?</string>
+    <string name="stats_add_notes">Thêm ghi chú</string>
+    <string name="stats_select_all">Chọn tất cả</string>
+    <string name="stats_no_items">Không có dữ liệu</string>
+    <string name="stats_show_label_breakdown_title">Phân loại theo nhãn</string>
+    <string name="stats_show_label_breakdown_desc">Hiển thị dữ liệu thành các cột phân tách bởi nhãn</string>
+    <string name="stats_more_options">Tuỳ chọn khác</string>
+    <string name="stats_show_breaks">Hiện phiên nghỉ</string>
+    <string name="stats_show_archived">Hiện các nhãn đã lưu trữ</string>
+</resources>

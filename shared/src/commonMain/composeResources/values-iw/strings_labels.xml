@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="labels_title">תוויות</string>
+    <string name="labels_default_label_name">ברירת מחדל</string>
+    <string name="labels_others">אחרים</string>
+    <string name="labels_countdown">ספירה לאחור</string>
+    <string name="labels_count_up">ספירה למעלה</string>
+    <string name="labels_focus_time">זמן מיקוד</string>
+    <string name="labels_break_time">זמן הפסקה</string>
+    <string name="labels_long_break">הפסקה ארוכה</string>
+    <string name="labels_sessions_before_long_break">סשנים לפני הפסקה ארוכה</string>
+    <string name="labels_enable_break_budget">אפשר תקציב הפסקה</string>
+    <string name="labels_focus_break_ratio">יחס מיקוד/הפסקה</string>
+    <string name="labels_select_active_label">בחר תווית פעילה</string>
+    <string name="labels_edit_labels">עריכת תוויות</string>
+    <string name="labels_edit_active_label">בחר תווית פעילה</string>
+    <string name="labels_break_budget_info">הרווח זמן הפסקה כשאתה מתמקד</string>
+    <string name="labels_break_budget_desc1">תקציב ההפסקה שלך גדל בהתאם ליחס המיקוד/הפסקה שבחרת ויורד כאשר מפריעים לך.</string>
+    <string name="labels_break_budget_desc2">קח הפסקות מתי שתרצה.</string>
+    <string name="labels_break_budget">תקציב הפסקות</string>
+    <string name="labels_follow_default_time_profile">לשבור את התקציב</string>
+    <string name="labels_add_label">הוסף תווית</string>
+    <string name="labels_add_label_name">הוסף שם תווית</string>
+    <string name="labels_label_name_already_exists">שם התווית כבר קיים</string>
+    <string name="labels_archived_labels_title">תוויות בארכיון</string>
+    <string name="labels_delete">למחוק %1$s?</string>
+    <string name="labels_delete_desc">מחיקת התווית הזו תסיר אותה מההפעלות שהושלמו המשויכות.</string>
+    <string name="labels_more_about">More about %1$s</string>
+    <string name="labels_archive">העבר לארכיון</string>
+    <string name="labels_archived">Archived</string>
+    <string name="labels_unarchive">הוסר מהארכיון</string>
+    <string name="labels_select_label">בחר תווית</string>
+    <string name="labels_select_labels">בחר תווית</string>
+    <string name="labels_edit_label">עריכת תווית</string>
+    <string name="labels_delete_label_confirmation">מחיקת התווית הזו תסיר אותה מההפעלות שהושלמו המשויכות.</string>
+    <string name="labels_navigate_to_archived">נווט אל תוויות בארכיון</string>
+    <string name="labels_clear_label">Clear label</string>
+    <string name="labels_delete_label_name">למחוק %1$s</string>
+    <string name="labels_archive_label_name">Archive %1$s</string>
+    <string name="labels_duplicate_label_name">Duplicate %1$s</string>
+    <string name="labels_edit_label_name">Edit %1$s</string>
+    <string name="labels_custom">Custom</string>
+</resources>

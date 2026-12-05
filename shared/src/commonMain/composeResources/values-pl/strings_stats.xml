@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="stats_title">Statystyki</string>
+    <string name="stats_overview">Przegląd</string>
+    <string name="stats_timeline">Oś czasu</string>
+    <string name="stats_today">Dzisiaj</string>
+    <string name="stats_week">Tydzień %1$s</string>
+    <string name="stats_total">Całkowity</string>
+    <string-array name="stats_overview_type_options">
+        <item>Sesje</item>
+        <item>Czas</item>
+    </string-array>
+    <string name="stats_history_title">Historia</string>
+    <string-array name="stats_history_interval_type_options">
+        <item>Dni</item>
+        <item>Tygodnie</item>
+        <item>Miesięcy</item>
+        <item>Kwartały</item>
+        <item>Lata</item>
+    </string-array>
+    <string name="stats_productive_hours">Wytwórcze godziny</string>
+    <string name="stats_heatmap">Mapa cieplna</string>
+    <string name="stats_focus_distribution">Dystrybucja skoncentrowana</string>
+    <string name="stats_focus_break_ratio">Współczynnik koncentracji/zerwania</string>
+    <string name="stats_add_session">Dodaj sesję</string>
+    <string name="stats_focus">Skupienie</string>
+    <string name="stats_break">Przerwa</string>
+    <string name="stats_duration">Czas trwania</string>
+    <string name="stats_time">Czas</string>
+    <string name="stats_label">Etykieta</string>
+    <string name="stats_delete_selected_sessions">Usunąć wybrane sesje?</string>
+    <string name="stats_change_label_of_selected_sessions">Zmienić etykietę wybranych sesji?</string>
+    <string name="stats_add_notes">Dodaj notatki</string>
+    <string name="stats_select_all">Zaznacz wszystko</string>
+    <string name="stats_no_items">Żadnych przedmiotów</string>
+    <string name="stats_show_label_breakdown_title">Pokaż podział etykiety</string>
+    <string name="stats_show_label_breakdown_desc">Wizualizuj dane jako stosy oddzielone etykietą</string>
+    <string name="stats_more_options">Więcej opcji</string>
+    <string name="stats_show_breaks">Pokaż przerwy</string>
+    <string name="stats_show_archived">Pokaż archiwizowane</string>
+</resources>

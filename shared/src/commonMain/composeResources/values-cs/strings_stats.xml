@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="stats_title">Statistika</string>
+    <string name="stats_overview">Přehled</string>
+    <string name="stats_timeline">Časová osa</string>
+    <string name="stats_today">Dnes</string>
+    <string name="stats_week">Týden %1$s</string>
+    <string name="stats_total">Celkem</string>
+    <string-array name="stats_overview_type_options">
+        <item>Pracovní bloky</item>
+        <item>Čas</item>
+    </string-array>
+    <string name="stats_history_title">Historie</string>
+    <string-array name="stats_history_interval_type_options">
+        <item>Dny</item>
+        <item>Týdny</item>
+        <item>Měsíce</item>
+        <item>Čtvrtletí</item>
+        <item>Roky</item>
+    </string-array>
+    <string name="stats_productive_hours">Produktivní hodiny</string>
+    <string name="stats_heatmap">Teplotní mapa</string>
+    <string name="stats_focus_distribution">Distribuce pracovních sesí</string>
+    <string name="stats_focus_break_ratio">Poměr pracovní blok/přestávka</string>
+    <string name="stats_add_session">Přidat blok</string>
+    <string name="stats_focus">Soustředění</string>
+    <string name="stats_break">Přestávka</string>
+    <string name="stats_duration">Délka</string>
+    <string name="stats_time">Čas</string>
+    <string name="stats_label">Štítek</string>
+    <string name="stats_delete_selected_sessions">Smazat vybrané bloky?</string>
+    <string name="stats_change_label_of_selected_sessions">Změnit štítek vybraných bloků?</string>
+    <string name="stats_add_notes">Přidat poznámky</string>
+    <string name="stats_select_all">Vybrat vše</string>
+    <string name="stats_no_items">Žádné položky</string>
+    <string name="stats_show_label_breakdown_title">Zobrazit rozpis štítku</string>
+    <string name="stats_show_label_breakdown_desc">Zobrazit data jako skládaný sloupcový graf rozdělený dle štítků</string>
+    <string name="stats_more_options">Další možnosti</string>
+    <string name="stats_show_breaks">Zobrazit zalomení</string>
+    <string name="stats_show_archived">Zobrazit archivované</string>
+</resources>

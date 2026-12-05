@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="intro1_title">Оставаться сфокусированным</string>
+    <string name="intro1_desc1">Повышение производительности с временными рабочими сессиями.</string>
+    <string name="intro1_desc2">Выберите между структурированным обратным отсчет или гибким таймером обратного отсчета.</string>
+    <string name="intro2_title">Обновить Ваш разум</string>
+    <string name="intro2_desc1">Пройдите хорошо заработанные перерывы для перезарядки и оставайтесь острыми.</string>
+    <string name="intro2_desc2">Для счетчика времени, накапливайте время перерыва при работе.</string>
+    <string name="intro3_title">Начнем</string>
+    <string name="intro3_desc1">Отслеживайте ваш прогресс с подробной статистикой.</string>
+    <string name="intro3_desc2">Пройди прокрастивание и повыши свою направленность.</string>
+    <string name="tutorial_title">Краткое руководство</string>
+    <string name="tutorial_use_gestures">Управляйте таймером жестами</string>
+    <string name="tutorial_tap">👆 Нажмите на таймер, чтобы начать и приостановить.</string>
+    <string name="tutorial_swipe_right">👉 Проведите влево или вправо, чтобы пропустить текущий сеанс.</string>
+    <string name="tutorial_swipe_up">☝️ Проведите пальцем вверх, чтобы добавить еще одну минуту.</string>
+    <string name="tutorial_swipe_down">👇 Проведите вниз для остановки.</string>
+    <string name="tutorial_time_profiles">Чтобы изменить профиль времени, отредактируйте соответствующую метку</string>
+</resources>

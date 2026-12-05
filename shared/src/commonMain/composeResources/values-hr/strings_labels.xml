@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="labels_title">Oznake</string>
+    <string name="labels_default_label_name">zadano</string>
+    <string name="labels_others">Drugi</string>
+    <string name="labels_countdown">Odbrojavanje</string>
+    <string name="labels_count_up">Brojanje unazad</string>
+    <string name="labels_focus_time">Vrijeme za fokusiranje</string>
+    <string name="labels_break_time">Vrijeme pauze</string>
+    <string name="labels_long_break">Duga pauza</string>
+    <string name="labels_sessions_before_long_break">Broj radnih aktivnosti prije duge pauze</string>
+    <string name="labels_enable_break_budget">Omogući budžet za pauze</string>
+    <string name="labels_focus_break_ratio">Omjer fokusa i pauza</string>
+    <string name="labels_select_active_label">Odaberite aktivnu oznaku</string>
+    <string name="labels_edit_labels">Uredi oznake</string>
+    <string name="labels_edit_active_label">Uredi aktivnu oznaku</string>
+    <string name="labels_break_budget_info">Zaradite vrijeme pauze dok se fokusirate</string>
+    <string name="labels_break_budget_desc1">Vaš budžet za pauze povećava se prema odabranom omjeru fokusa i pauza, a smanjuje se kada ste prekinuti.</string>
+    <string name="labels_break_budget_desc2">Uzmi pauze kad god želiš.</string>
+    <string name="labels_break_budget">Budžet za pauze</string>
+    <string name="labels_follow_default_time_profile">Follow default time profile</string>
+    <string name="labels_add_label">Dodajte oznaku</string>
+    <string name="labels_add_label_name">Dodajte naziv oznake</string>
+    <string name="labels_label_name_already_exists">Oznaka već postoji</string>
+    <string name="labels_archived_labels_title">Arhivirane oznake</string>
+    <string name="labels_delete">Izbrisati %1$s?</string>
+    <string name="labels_delete_desc">Brisanje ove oznake uklonit će je iz povezanih dovršenih sesija.</string>
+    <string name="labels_more_about">More about %1$s</string>
+    <string name="labels_archive">Arhiviraj</string>
+    <string name="labels_archived">Archived</string>
+    <string name="labels_unarchive">Neanhivirati</string>
+    <string name="labels_select_label">Odaberite oznaku</string>
+    <string name="labels_select_labels">Odaberi etikete</string>
+    <string name="labels_edit_label">Izmjeni oznaku</string>
+    <string name="labels_delete_label_confirmation">Brisanje ove oznake uklonit će je iz povezanih dovršenih sesija.</string>
+    <string name="labels_navigate_to_archived">Idite na arhivirane oznake</string>
+    <string name="labels_clear_label">Jasne oznake</string>
+    <string name="labels_delete_label_name">Izbrisati %1$s</string>
+    <string name="labels_archive_label_name">Archive %1$s</string>
+    <string name="labels_duplicate_label_name">Duplicate %1$s</string>
+    <string name="labels_edit_label_name">Edit %1$s</string>
+    <string name="labels_custom">Custom</string>
+</resources>

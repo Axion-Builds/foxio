@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="labels_title">Ярлыки</string>
+    <string name="labels_default_label_name">по умолчанию</string>
+    <string name="labels_others">другие</string>
+    <string name="labels_countdown">Обратный отсчет</string>
+    <string name="labels_count_up">Отсчет</string>
+    <string name="labels_focus_time">Время фокусировки</string>
+    <string name="labels_break_time">Время перерыва</string>
+    <string name="labels_long_break">Длинный перерыв</string>
+    <string name="labels_sessions_before_long_break">Сессии до длительного перерыва</string>
+    <string name="labels_enable_break_budget">Включить бюджет перерыва</string>
+    <string name="labels_focus_break_ratio">Коэффициент фокусировки/перерыва</string>
+    <string name="labels_select_active_label">Выберите активную метку</string>
+    <string name="labels_edit_labels">Редактировать ярлыки</string>
+    <string name="labels_edit_active_label">Редактировать активную метку</string>
+    <string name="labels_break_budget_info">Зарабатывайте время перерыва в фокусе</string>
+    <string name="labels_break_budget_desc1">Бюджет перерыва увеличивается в соответствии с выбранным соотношением фокуса и перерыва и уменьшается, когда вас прерывают.</string>
+    <string name="labels_break_budget_desc2">Возьмите перерыв в любое удобное для вас время.</string>
+    <string name="labels_break_budget">Бюджет перерыва</string>
+    <string name="labels_follow_default_time_profile">Перейти к профилю времени по умолчанию</string>
+    <string name="labels_add_label">Добавить ярлык</string>
+    <string name="labels_add_label_name">Добавить название метки</string>
+    <string name="labels_label_name_already_exists">Название ярлыка уже существует</string>
+    <string name="labels_archived_labels_title">Архивные метки</string>
+    <string name="labels_delete">Удалить %1$s?</string>
+    <string name="labels_delete_desc">Удаление ярлыка удалит его из связанных завершенных сессий.</string>
+    <string name="labels_more_about">Подробнее о %1$s</string>
+    <string name="labels_archive">Архивировать</string>
+    <string name="labels_archived">Архивировано</string>
+    <string name="labels_unarchive">Разархивировать</string>
+    <string name="labels_select_label">Выберите ярлык</string>
+    <string name="labels_select_labels">Выберите метки</string>
+    <string name="labels_edit_label">Изменить метку</string>
+    <string name="labels_delete_label_confirmation">Удаление ярлыка удалит его из связанных завершенных сессий.</string>
+    <string name="labels_navigate_to_archived">Перейдите к архивированным меткам</string>
+    <string name="labels_clear_label">Очистить метку</string>
+    <string name="labels_delete_label_name">Удалить %1$s</string>
+    <string name="labels_archive_label_name">Архивировать %1$s</string>
+    <string name="labels_duplicate_label_name">Duplicate %1$s</string>
+    <string name="labels_edit_label_name">Изменить %1$s</string>
+    <string name="labels_custom">Свой</string>
+</resources>

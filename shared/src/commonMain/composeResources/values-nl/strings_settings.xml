@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="settings_title">Instellingen</string>
+    <string name="settings_action_required">Actie vereist</string>
+    <string name="settings_allow_background">Deze app op de achtergrond laten uitvoeren</string>
+    <string name="settings_allow_notifications">Meldingen toestaan</string>
+    <string name="settings_allow_alarms">Toestaan van alarm om de timer te gebruiken</string>
+    <string name="settings_allow">Toestaan</string>
+    <string name="settings_productivity_reminder_title">Productiviteit herinnering</string>
+    <string name="settings_days_of_the_week">Dagen van de week</string>
+    <string name="settings_reminder_time">Herinnering tijd</string>
+    <string name="settings_timer_style_title">Timer aanpassing</string>
+    <string name="settings_user_interface">Gebruikers interface</string>
+    <string name="settings_notifications_title">Meldingen</string>
+    <string name="settings_custom_start_of_day_title">Aangepaste start van de dag</string>
+    <string name="settings_custom_start_of_day_desc">Definieert wanneer de dag begint voor statistieken</string>
+    <string name="settings_start_of_the_week">Begin van de week</string>
+    <string name="settings_theme">Thema</string>
+    <string-array name="settings_theme_options">
+        <item>Systeem</item>
+        <item>Licht</item>
+        <item>Donker</item>
+    </string-array>
+    <string name="settings_use_dynamic_color">Gebruik dynamische kleur</string>
+    <string name="settings_during_work_sessions">Tijdens werksessies</string>
+    <string name="settings_fullscreen_mode">Fullscreen-modus</string>
+    <string name="settings_true_black_mode_title">Ware zwarte modus</string>
+    <string name="settings_true_black_mode_desc">Gebruik waar zwart op de achtergrond</string>
+    <string name="settings_keep_the_screen_on">Houd het scherm aan</string>
+    <string name="settings_screensaver_mode">Screensaver-modus</string>
+    <string name="settings_pip_mode_title">Beeld-in-beeld</string>
+    <string name="settings_pip_mode_desc">Toon de timer in een klein venster wanneer je de app verlaat</string>
+    <string name="settings_do_not_disturb_mode">Niet storen</string>
+    <string name="settings_click_to_grant_permission">Klik om toestemming te geven</string>
+    <string name="settings_demo">Demo</string>
+    <string name="settings_refresh_demo_label">Demo label vernieuwen</string>
+    <string name="settings_show_status_title">Status weergeven</string>
+    <string name="settings_show_status_desc">Een pictogram dat werk of pauze aangeeft</string>
+    <string name="settings_show_sessions_long_break_title">Sessies tot lange pauze weergeven</string>
+    <string name="settings_show_sessions_long_break_desc">Voor aftellen timers met lange pauzes ingeschakeld</string>
+    <string name="settings_show_label">Label weergeven</string>
+    <string name="settings_hide_seconds">Seconden verbergen</string>
+    <string name="settings_focus_complete_sound">Voltooid geluid focussen</string>
+    <string name="settings_break_complete_sound">Afbreek compleet geluid</string>
+    <string name="settings_silent">Stil</string>
+    <string name="settings_default">Standaard</string>
+    <string name="settings_your_sounds">Jouw geluiden</string>
+    <string name="settings_system_sounds">Systeem geluiden</string>
+    <string name="settings_delete_sound">Geluid verwijderen</string>
+    <string name="settings_remove">Verwijderen</string>
+    <string name="settings_add_custom_sound">Aangepast geluid toevoegen</string>
+    <string name="settings_override_sound_profile_title">Geluidsprofiel overschrijven</string>
+    <string name="settings_override_sound_profile_desc">Het meldingsgeluid gedraagt zich als een alarm</string>
+    <string name="settings_sound_volume">Volume</string>
+    <string name="settings_vibration_strength">Vibratie sterkte</string>
+    <string name="settings_torch_title">Fakkel</string>
+    <string name="settings_screen_flash_title">Scherm flits</string>
+    <string name="settings_torch_desc">Een visuele melding voor stille omgevingen</string>
+    <string name="settings_insistent_notification_title">Aanhoudende melding</string>
+    <string name="settings_insistent_notification_desc">Herhaal de melding totdat deze is geannuleerd</string>
+    <string name="settings_auto_start_focus_title">Auto start focus</string>
+    <string name="settings_auto_start_focus_desc">Start de werksessie na een pauze zonder tussenkomst van de gebruiker</string>
+    <string name="settings_auto_start_break_title">Auto start pauze</string>
+    <string name="settings_auto_start_break_desc">Start de onderbreking sessie na een werksessie zonder gebruikersinteractie</string>
+    <string name="settings_display_over_lock_screen">Weergeven over vergrendelscherm</string>
+    <string name="settings_display_over_lock_screen_desc">Houd de app zichtbaar via het vergrendelingsscherm</string>
+    <string name="settings_timer_durations_title">Timer profiel</string>
+    <string name="settings_timer_durations_desc">Stel de duur van werk en pauze sessies in</string>
+    <string name="settings_create_profile">Profiel aanmaken</string>
+    <string name="settings_delete_profile">Profiel verwijderen</string>
+    <string name="settings_delete_profile_confirmation">Weet u zeker dat u %1$s wilt verwijderen?</string>
+    <string name="settings_language">Taal</string>
+    <string name="settings_update">Bijwerken</string>
+    <string name="settings_update_available">Er is een nieuwe update beschikbaar</string>
+    <string name="settings_general_title">Algemeen</string>
+    <string name="settings_display_and_appearance">Weergave en uiterlijk</string>
+    <string name="settings_timer_and_sessions">Timer en sessies</string>
+</resources>

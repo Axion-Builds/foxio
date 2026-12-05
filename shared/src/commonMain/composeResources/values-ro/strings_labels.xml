@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="labels_title">Etichete</string>
+    <string name="labels_default_label_name">prestabilit</string>
+    <string name="labels_others">altele</string>
+    <string name="labels_countdown">Numărătoare inversă</string>
+    <string name="labels_count_up">Numărător</string>
+    <string name="labels_focus_time">Timp de concentrare</string>
+    <string name="labels_break_time">Timp de întrerupere</string>
+    <string name="labels_long_break">Pauză lungă</string>
+    <string name="labels_sessions_before_long_break">Sesiuni înainte de pauză lungă</string>
+    <string name="labels_enable_break_budget">Activează bugetul de pauză</string>
+    <string name="labels_focus_break_ratio">Raport concentrare/pauză</string>
+    <string name="labels_select_active_label">Selectați eticheta activă</string>
+    <string name="labels_edit_labels">Editare etichete</string>
+    <string name="labels_edit_active_label">Editează eticheta activă</string>
+    <string name="labels_break_budget_info">Câștigă timp pauză în timp ce te concentrezi</string>
+    <string name="labels_break_budget_desc1">Bugetul tău de pauză crește în funcție de raportul concentrare/pauză selectat și scade atunci când ești întrerupt.</string>
+    <string name="labels_break_budget_desc2">Ia pauze ori de câte ori vrei.</string>
+    <string name="labels_break_budget">Buget de pauză</string>
+    <string name="labels_follow_default_time_profile">Urmărește profilul de timp implicit</string>
+    <string name="labels_add_label">Adauga o eticheta</string>
+    <string name="labels_add_label_name">Adaugă numele etichetei</string>
+    <string name="labels_label_name_already_exists">Numele etichetei există deja</string>
+    <string name="labels_archived_labels_title">Etichete arhivate</string>
+    <string name="labels_delete">Ștergeți %1$s?</string>
+    <string name="labels_delete_desc">Ștergerea acestei etichete o va elimina din sesiunile asociate cu finalizarea.</string>
+    <string name="labels_more_about">Mai multe despre %1$s</string>
+    <string name="labels_archive">Arhivează</string>
+    <string name="labels_archived">Arhivat</string>
+    <string name="labels_unarchive">Dezarhivare</string>
+    <string name="labels_select_label">Selectează eticheta</string>
+    <string name="labels_select_labels">Selectare etichete</string>
+    <string name="labels_edit_label">Editare etichetă</string>
+    <string name="labels_delete_label_confirmation">Stergerea acestei etichete o va elimina din sesiunile asociate cu finalizarea.</string>
+    <string name="labels_navigate_to_archived">Navigati spre etichete arhivate</string>
+    <string name="labels_clear_label">Ștergeți eticheta</string>
+    <string name="labels_delete_label_name">Șterge %1$s</string>
+    <string name="labels_archive_label_name">Arhivează %1$s</string>
+    <string name="labels_duplicate_label_name">Duplicate %1$s</string>
+    <string name="labels_edit_label_name">Editează %1$s</string>
+    <string name="labels_custom">Personalizat</string>
+</resources>

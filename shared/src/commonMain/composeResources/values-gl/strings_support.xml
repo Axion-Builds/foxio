@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="unlock_premium">Desbloquear Premium</string>
+    <string name="unlock_premium_to_access_features">Desbloquea Premium para acceder ás funcións</string>
+    <string name="unlock_timer_style">Desbloquea Premium para aforrar a personalización do temporizador</string>
+    <string name="unlock_premium_tagline">Compra única. Non hai subscricións. Só mellor produtividade.</string>
+    <string name="unlock_premium_desc1">%1$s é unha ferramenta de xestión de tempo independente de código aberto, deseñada para a simplicidade e unha excelente experiencia de usuario, sen anuncios, seguimento nin recollida de datos.</string>
+    <string name="unlock_premium_desc2">Se che resulta útil, considera actualizar á versión premium para desbloquear máis funcións.</string>
+    <string name="unlock_premium_desc3">O teu apoio axuda a mellorar futuras!</string>
+    <string name="support_development">Apoiar o desenvolvemento</string>
+    <string name="unlock_colors">Desbloquear cores</string>
+    <string name="support_donate_desc">Se che resulta útil, considera facer unha doazón.</string>
+    <string name="feature_labels_title">Etiquetas</string>
+    <string name="feature_labels_desc1">Asigna etiquetas de cores con perfís de tempo personalizados</string>
+    <string name="feature_labels_desc2">Arquiva as etiquetas para unha mellor organización</string>
+    <string name="feature_timer_customization_title">Personalización do temporizador</string>
+    <string name="feature_timer_customization_desc1">Adjust size, weight, and immersive mode</string>
+    <string name="feature_timer_customization_desc2">Ocultar segundos e outros indicadores</string>
+    <string name="feature_notifications_title">Notificacións de recordatorio</string>
+    <string name="feature_notifications_desc1">Activa o facho e as alertas persistentes</string>
+    <string name="feature_stats_title">Estatísticas detalladas</string>
+    <string name="feature_stats_desc1">Visualiza datos baseados en etiquetas</string>
+    <string name="feature_stats_desc2">Engade ou edita manualmente sesións completadas</string>
+    <string name="feature_stats_desc3">Engade notas ás sesións completadas</string>
+    <string name="feature_backup_title"><![CDATA[Copia de seguridade e exportación]]></string>
+    <string name="feature_backup_desc1">Exportar e importar copias de seguranza para etiquetas e estatísticas</string>
+    <string name="feature_backup_desc2">Exportar estatísticas como CSV ou JSON</string>
+    <string name="feature_support_title">Apoiar o desenvolvemento</string>
+    <string name="feature_support_desc1">• Todas as funcións futuras de balde</string>
+</resources>

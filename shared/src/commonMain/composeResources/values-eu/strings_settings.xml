@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="settings_title">Ezarpenak</string>
+    <string name="settings_action_required">Ekintza beharrezkoa</string>
+    <string name="settings_allow_background">Eman atzeko planoan exekutatzeko baimena aplikazioari</string>
+    <string name="settings_allow_notifications">Baieztatu jakinarazpenak</string>
+    <string name="settings_allow_alarms">Allow alarm permission to use the timer</string>
+    <string name="settings_allow">Baieztatu</string>
+    <string name="settings_productivity_reminder_title">Produktibitatearen gogorarazlea</string>
+    <string name="settings_days_of_the_week">Asteko egunak</string>
+    <string name="settings_reminder_time">Jakinarazpenaren iraupena</string>
+    <string name="settings_timer_style_title">Kontagailuaren pertsonalizazioa</string>
+    <string name="settings_user_interface">User interface</string>
+    <string name="settings_notifications_title">Jakinarazpenak</string>
+    <string name="settings_custom_start_of_day_title">Eguna hasiera pertsonalizatua</string>
+    <string name="settings_custom_start_of_day_desc">Definitzen du eguna noiz hasten den estatistikarako</string>
+    <string name="settings_start_of_the_week">Astearen hasiera</string>
+    <string name="settings_theme">Itxura</string>
+    <string-array name="settings_theme_options">
+        <item>System</item>
+        <item>Argia</item>
+        <item>Iluna</item>
+    </string-array>
+    <string name="settings_use_dynamic_color">Erabili Kolore Dinamikoa</string>
+    <string name="settings_during_work_sessions">Lan-saioetan zehar</string>
+    <string name="settings_fullscreen_mode">Pantaila osoko modua</string>
+    <string name="settings_true_black_mode_title">Benetako modu beltz iluna</string>
+    <string name="settings_true_black_mode_desc">Erabili beltz benetakoa atzeko planoarentzat</string>
+    <string name="settings_keep_the_screen_on">Pantaila piztuta mantendu</string>
+    <string name="settings_screensaver_mode">Pantaila-babesle modua</string>
+    <string name="settings_pip_mode_title">Irudia irudian</string>
+    <string name="settings_pip_mode_desc">Erakutsi tenporizadorea leiho txiki batean aplikaziotik irtetean</string>
+    <string name="settings_do_not_disturb_mode">"Ez molestatu" modua</string>
+    <string name="settings_click_to_grant_permission">Egin klik baimena emateko</string>
+    <string name="settings_demo">Demostració</string>
+    <string name="settings_refresh_demo_label">Freskatu demostración etiketa</string>
+    <string name="settings_show_status_title">Erakutsi egoera</string>
+    <string name="settings_show_status_desc">Ikon bat lana edo atseden adierazten duena</string>
+    <string name="settings_show_sessions_long_break_title">Erakutsi saioak atseden luzera arte</string>
+    <string name="settings_show_sessions_long_break_desc">Atzerako kontaketa kontagailuentzat, atseden luzeak aktibatuta</string>
+    <string name="settings_show_label">Etiketak erakutsi</string>
+    <string name="settings_hide_seconds">Ezkutatu segundoak\</string>
+    <string name="settings_focus_complete_sound">Arreta amaitutako soinua</string>
+    <string name="settings_break_complete_sound">Atsedena amaitutako soinua</string>
+    <string name="settings_silent">Isilik modua</string>
+    <string name="settings_default">Lehenetsia</string>
+    <string name="settings_your_sounds">Zure soinuak</string>
+    <string name="settings_system_sounds">Sistemaren soinuak</string>
+    <string name="settings_delete_sound">Ezabatu soinua</string>
+    <string name="settings_remove">Kendu</string>
+    <string name="settings_add_custom_sound">Soinu pertsonalizatua gehitu nahi duzu?</string>
+    <string name="settings_override_sound_profile_title">Gainidatzi soinu-profila</string>
+    <string name="settings_override_sound_profile_desc">Jakinarazpenaren soinua alarma balitz bezala jokatzen du</string>
+    <string name="settings_sound_volume">Bolumena</string>
+    <string name="settings_vibration_strength">Bizkortze-indarra</string>
+    <string name="settings_torch_title">Zuzia</string>
+    <string name="settings_screen_flash_title">Screen flash</string>
+    <string name="settings_torch_desc">Jakinarazpen bisuala ingurune isiletarako</string>
+    <string name="settings_insistent_notification_title">Jakinarazpen iraunkorra</string>
+    <string name="settings_insistent_notification_desc">Errepikatu jakinarazpena bertan behera utzi arte</string>
+    <string name="settings_auto_start_focus_title">Hasi lana automatikoki</string>
+    <string name="settings_auto_start_focus_desc">Hasi lan-saioa etenaldi baten ondoren erabiltzaile-interakziorik gabe</string>
+    <string name="settings_auto_start_break_title">Hasi etenaldia automatikoki</string>
+    <string name="settings_auto_start_break_desc">Hasi etenaldia lan-saio baten ondoren erabiltzaile-interakziorik gabe</string>
+    <string name="settings_display_over_lock_screen">Erakutsi blokeatutako pantailaren gainean</string>
+    <string name="settings_display_over_lock_screen_desc">Mantendu aplikazioa blokeatutako pantailaren gainean ikusgai</string>
+    <string name="settings_timer_durations_title">Timer profile</string>
+    <string name="settings_timer_durations_desc">Ezarri iraupena lan- eta etenaldi-saioetarako</string>
+    <string name="settings_create_profile">Create profile</string>
+    <string name="settings_delete_profile">Delete profile</string>
+    <string name="settings_delete_profile_confirmation">Are you sure you want to delete %1$s?</string>
+    <string name="settings_language">Hizkuntza</string>
+    <string name="settings_update">Eguneratu</string>
+    <string name="settings_update_available">Eguneratze berri bat dago eskuragarri</string>
+    <string name="settings_general_title">Orokorra</string>
+    <string name="settings_display_and_appearance">Bistaratzea eta itxura</string>
+    <string name="settings_timer_and_sessions">Tenporizadorea eta saioak</string>
+</resources>

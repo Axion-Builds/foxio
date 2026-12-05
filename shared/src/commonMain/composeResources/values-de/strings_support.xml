@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="unlock_premium">Premium freischalten</string>
+    <string name="unlock_premium_to_access_features">Premium freischalten für Funktionen</string>
+    <string name="unlock_timer_style">Premium freischalten um Timer-Anpassung zu speichern</string>
+    <string name="unlock_premium_tagline">Einmal-Kauf. Keine Abonnements. Nur bessere Produktivität.</string>
+    <string name="unlock_premium_desc1">%1$s ist ein Indie-Open-Source-Zeit-Management-Tool, das für Einfachheit und ein großartiges Benutzererlebnis entwickelt wurde — ohne Werbung, Verfolgung oder Datenerfassung.</string>
+    <string name="unlock_premium_desc2">Wenn du es für nützlich haltest, erwäge ein Upgrade auf die Premium-Version, um mehr Funktionen freizuschalten.</string>
+    <string name="unlock_premium_desc3">Ihre Unterstützung hilft zukünftigen Verbesserungen!</string>
+    <string name="support_development">Entwicklung unterstützen</string>
+    <string name="unlock_colors">Farben entsperren</string>
+    <string name="support_donate_desc">Wenn Sie es für sinnvoll halten, überlegen Sie eine Spende zu machen.</string>
+    <string name="feature_labels_title">Etiketten</string>
+    <string name="feature_labels_desc1">Farbige Beschriftungen mit benutzerdefinierten Zeitprofilen zuweisen</string>
+    <string name="feature_labels_desc2">Archiviere Labels für eine bessere Organisation</string>
+    <string name="feature_timer_customization_title">Timer-Anpassung</string>
+    <string name="feature_timer_customization_desc1">Größe, Gewicht und immersive Modus anpassen</string>
+    <string name="feature_timer_customization_desc2">Sekunden und andere Indikatoren ausblenden</string>
+    <string name="feature_notifications_title">Erweiterte Benachrichtigungen</string>
+    <string name="feature_notifications_desc1">Taschenlampe und Dauerwarnungen aktivieren</string>
+    <string name="feature_stats_title">Erweiterte Statistiken</string>
+    <string name="feature_stats_desc1">Visualisieren Sie Daten basierend auf Labels</string>
+    <string name="feature_stats_desc2">Fertige Sitzungen manuell hinzufügen oder bearbeiten</string>
+    <string name="feature_stats_desc3">Notizen zu abgeschlossenen Sitzungen hinzufügen</string>
+    <string name="feature_backup_title"><![CDATA[Backup & Export]]></string>
+    <string name="feature_backup_desc1">Backups für Labels und Statistiken exportieren und importieren</string>
+    <string name="feature_backup_desc2">Statistiken als CSV oder JSON exportieren</string>
+    <string name="feature_support_title">Entwicklung unterstützen</string>
+    <string name="feature_support_desc1">Alle zukünftigen Funktionen kostenlos freischalten</string>
+</resources>

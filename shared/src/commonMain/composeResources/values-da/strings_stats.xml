@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="stats_title">Statistikker</string>
+    <string name="stats_overview">Oversigt</string>
+    <string name="stats_timeline">Tidslinje</string>
+    <string name="stats_today">I dag</string>
+    <string name="stats_week">Uge %1$s</string>
+    <string name="stats_total">Total</string>
+    <string-array name="stats_overview_type_options">
+        <item>Sessioner</item>
+        <item>Tid</item>
+    </string-array>
+    <string name="stats_history_title">Historik</string>
+    <string-array name="stats_history_interval_type_options">
+        <item>Dage</item>
+        <item>Uger</item>
+        <item>Måneder</item>
+        <item>Kvartal</item>
+        <item>År</item>
+    </string-array>
+    <string name="stats_productive_hours">Produktive timer</string>
+    <string name="stats_heatmap">Heatmap</string>
+    <string name="stats_focus_distribution">Fokusér distribution</string>
+    <string name="stats_focus_break_ratio">Fokus/break ratio</string>
+    <string name="stats_add_session">Tilføj session</string>
+    <string name="stats_focus">Fokus</string>
+    <string name="stats_break">Pause</string>
+    <string name="stats_duration">Varighed</string>
+    <string name="stats_time">Tid</string>
+    <string name="stats_label">Etiket</string>
+    <string name="stats_delete_selected_sessions">Slet valgte sessioner?</string>
+    <string name="stats_change_label_of_selected_sessions">Skift etiket for valgte sessioner?</string>
+    <string name="stats_add_notes">Tilføj noter</string>
+    <string name="stats_select_all">Vælg alle</string>
+    <string name="stats_no_items">Ingen elementer</string>
+    <string name="stats_show_label_breakdown_title">Vis opdeling af etiketter</string>
+    <string name="stats_show_label_breakdown_desc">Visualiser data som stablede søjler adskilt af etiket</string>
+    <string name="stats_more_options">Flere valgmuligheder</string>
+    <string name="stats_show_breaks">Vis pauser</string>
+    <string name="stats_show_archived">Vis arkiverede</string>
+</resources>

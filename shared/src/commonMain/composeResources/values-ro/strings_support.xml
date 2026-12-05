@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="unlock_premium">Deblochează Premium</string>
+    <string name="unlock_premium_to_access_features">Deblochează Premium pentru a accesa funcțiile</string>
+    <string name="unlock_timer_style">Deblochează Premium pentru a salva personalizarea cronometrului</string>
+    <string name="unlock_premium_tagline">Achiziție unică. Fără abonamente. Doar o productivitate mai bună.</string>
+    <string name="unlock_premium_desc1">%1$s este o unealtă indie open-source de gestionare a timpului, proiectată pentru simplitate și o experiență bună a utilizatorului - fără reclame, urmărire sau colectare de date.</string>
+    <string name="unlock_premium_desc2">Dacă considerați că este utilă, luați în considerare actualizarea la versiunea premium pentru a debloca mai multe caracteristici.</string>
+    <string name="unlock_premium_desc3">Sprijinul dumneavoastră ajută îmbunătățirile viitoare!</string>
+    <string name="support_development">Sprijină dezvoltarea</string>
+    <string name="unlock_colors">Deblocare culori</string>
+    <string name="support_donate_desc">Dacă vi se pare util, luați în considerare o donaţie.</string>
+    <string name="feature_labels_title">Etichete</string>
+    <string name="feature_labels_desc1">Atribuie etichete colorate cu profiluri de timp personalizate</string>
+    <string name="feature_labels_desc2">Arhivează etichete pentru o organizare mai bună</string>
+    <string name="feature_timer_customization_title">Personalizare cronometru</string>
+    <string name="feature_timer_customization_desc1">Reglaţi dimensiunea, greutatea şi modul imersiv</string>
+    <string name="feature_timer_customization_desc2">Ascunde secunde și alți indicatori</string>
+    <string name="feature_notifications_title">Notificări avansate</string>
+    <string name="feature_notifications_desc1">Activează lanterna și alertele persistente</string>
+    <string name="feature_stats_title">Statistici îmbunătățite</string>
+    <string name="feature_stats_desc1">Vizualizează datele pe baza etichetelor</string>
+    <string name="feature_stats_desc2">Adăugarea sau editarea manuală a sesiunilor complete</string>
+    <string name="feature_stats_desc3">Adaugă note la sesiunile complete</string>
+    <string name="feature_backup_title"><![CDATA[Backup & Export]]></string>
+    <string name="feature_backup_desc1">Exportă și importă copii de rezervă pentru etichete și statistici</string>
+    <string name="feature_backup_desc2">Exportă statisticile ca CSV sau JSON</string>
+    <string name="feature_support_title">Sprijină dezvoltarea</string>
+    <string name="feature_support_desc1">Deblochează toate caracteristicile viitoare gratuit</string>
+</resources>

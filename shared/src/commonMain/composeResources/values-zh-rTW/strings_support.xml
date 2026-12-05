@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="unlock_premium">解鎖高級版</string>
+    <string name="unlock_premium_to_access_features">解鎖高級版以存取功能</string>
+    <string name="unlock_timer_style">解鎖高級版以儲存計時器自訂</string>
+    <string name="unlock_premium_tagline">一次性購買。沒有訂閱。只是更高的生產力。</string>
+    <string name="unlock_premium_desc1">%1$s 是一款獨立的開源時間管理工具，專為簡單性和出色的用戶體驗而設計 - 沒有廣告、追蹤或資料收集。</string>
+    <string name="unlock_premium_desc2">如果您覺得有用，請考慮升級到高級版本以解鎖更多功能。</string>
+    <string name="unlock_premium_desc3">如果您覺得有用，請考慮升級到高級版本以解鎖更多功能!</string>
+    <string name="support_development">中文（繁體）
+支持發展</string>
+    <string name="unlock_colors">解鎖顏色</string>
+    <string name="support_donate_desc">如果您覺得有用，請考慮捐贈。</string>
+    <string name="feature_labels_title">分類</string>
+    <string name="feature_labels_desc1">使用自訂時間設定檔指派彩色標籤</string>
+    <string name="feature_labels_desc2">歸檔標籤以便更好地組織</string>
+    <string name="feature_timer_customization_title">定時器定制</string>
+    <string name="feature_timer_customization_desc1">調整大小、重量和沈浸模式</string>
+    <string name="feature_timer_customization_desc2">隱藏秒和其他指示器</string>
+    <string name="feature_notifications_title">進階通知</string>
+    <string name="feature_notifications_desc1">啟用火炬和持續警報</string>
+    <string name="feature_stats_title">詳盡的工作時數統計</string>
+    <string name="feature_stats_desc1">基於標籤可視化數據</string>
+    <string name="feature_stats_desc2">手動新增或編輯已完成的會話</string>
+    <string name="feature_stats_desc3">為已完成的會話新增註釋</string>
+    <string name="feature_backup_title"><![CDATA[備份與匯出]]></string>
+    <string name="feature_backup_desc1">匯出和匯入標籤和統計資料的備份</string>
+    <string name="feature_backup_desc2">將統計資訊匯出為 CSV 或 JSON</string>
+    <string name="feature_support_title">支持開發者</string>
+    <string name="feature_support_desc1">免費解鎖所有未來功能</string>
+</resources>

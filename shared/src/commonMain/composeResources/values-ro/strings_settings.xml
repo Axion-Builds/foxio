@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="settings_title">Setări</string>
+    <string name="settings_action_required">Acțiune necesară</string>
+    <string name="settings_allow_background">Permite acestei aplicații să ruleze în fundal</string>
+    <string name="settings_allow_notifications">Permite notificări</string>
+    <string name="settings_allow_alarms">Permiteți permisiunea alarmei să utilizeze cronometrul</string>
+    <string name="settings_allow">Permite</string>
+    <string name="settings_productivity_reminder_title">Memento productivitate</string>
+    <string name="settings_days_of_the_week">Zile ale săptămânii</string>
+    <string name="settings_reminder_time">Timp de memento</string>
+    <string name="settings_timer_style_title">Personalizare cronometru</string>
+    <string name="settings_user_interface">Interfață utilizator</string>
+    <string name="settings_notifications_title">Notificări</string>
+    <string name="settings_custom_start_of_day_title">Pornire personalizată a zilei</string>
+    <string name="settings_custom_start_of_day_desc">Definește data la care începe ziua pentru statistici</string>
+    <string name="settings_start_of_the_week">Începutul săptămânii</string>
+    <string name="settings_theme">Tema</string>
+    <string-array name="settings_theme_options">
+        <item>Sistem</item>
+        <item>Lumină</item>
+        <item>Întunecat</item>
+    </string-array>
+    <string name="settings_use_dynamic_color">Folosește culoarea dinamică</string>
+    <string name="settings_during_work_sessions">În timpul sesiunilor de lucru</string>
+    <string name="settings_fullscreen_mode">Modul fullscreen</string>
+    <string name="settings_true_black_mode_title">Mod negru adevărat</string>
+    <string name="settings_true_black_mode_desc">Folosește negru adevărat pentru fundal</string>
+    <string name="settings_keep_the_screen_on">Păstrați ecranul pornit</string>
+    <string name="settings_screensaver_mode">Modul screensaver</string>
+    <string name="settings_pip_mode_title">Picture-in-picture</string>
+    <string name="settings_pip_mode_desc">Afișează cronometrul într-o fereastră mică la părăsirea aplicației</string>
+    <string name="settings_do_not_disturb_mode">Modul „Nu deranja”</string>
+    <string name="settings_click_to_grant_permission">Atingeţi pentru a acorda permisiunea</string>
+    <string name="settings_demo">demo</string>
+    <string name="settings_refresh_demo_label">Reîmprospătează eticheta demonstrativă</string>
+    <string name="settings_show_status_title">Arată starea</string>
+    <string name="settings_show_status_desc">O pictogramă care indică munca sau ruperea</string>
+    <string name="settings_show_sessions_long_break_title">Arată sesiunile până la pauză lungă</string>
+    <string name="settings_show_sessions_long_break_desc">Pentru cronometre numărătoare inversă cu pauze lungi activate</string>
+    <string name="settings_show_label">Arată eticheta</string>
+    <string name="settings_hide_seconds">Ascunde secunde</string>
+    <string name="settings_focus_complete_sound">Sunet la finalul concentrării</string>
+    <string name="settings_break_complete_sound">Sparge sunet complet</string>
+    <string name="settings_silent">Silențios</string>
+    <string name="settings_default">Implicit</string>
+    <string name="settings_your_sounds">Sunetele tale</string>
+    <string name="settings_system_sounds">Sunete sistem</string>
+    <string name="settings_delete_sound">Șterge sunet</string>
+    <string name="settings_remove">Elimină</string>
+    <string name="settings_add_custom_sound">Adaugă sunet personalizat</string>
+    <string name="settings_override_sound_profile_title">Suprascrie profilul sunetului</string>
+    <string name="settings_override_sound_profile_desc">Sunetul de notificare se comportă ca o alarmă</string>
+    <string name="settings_sound_volume">Volum</string>
+    <string name="settings_vibration_strength">Puterea vibrației</string>
+    <string name="settings_torch_title">Lanternă</string>
+    <string name="settings_screen_flash_title">Flash ecran</string>
+    <string name="settings_torch_desc">O notificare vizuală pentru mediile silențioase</string>
+    <string name="settings_insistent_notification_title">Notificare insistentă</string>
+    <string name="settings_insistent_notification_desc">Repetă notificarea până când este anulată</string>
+    <string name="settings_auto_start_focus_title">Pornire automată a concentrării</string>
+    <string name="settings_auto_start_focus_desc">Începe sesiunea de lucru după pauză fără interacțiunea utilizatorului</string>
+    <string name="settings_auto_start_break_title">Auto-start pauză</string>
+    <string name="settings_auto_start_break_desc">Începe sesiunea de pauză după o sesiune de lucru fără interacțiunea utilizatorului</string>
+    <string name="settings_display_over_lock_screen">Afiseaza peste ecranul de blocare</string>
+    <string name="settings_display_over_lock_screen_desc">Păstrați aplicația vizibilă pe ecranul de blocare</string>
+    <string name="settings_timer_durations_title">Profil cronometru</string>
+    <string name="settings_timer_durations_desc">Setați durata de lucru și de pauză a sesiunilor</string>
+    <string name="settings_create_profile">Crează profil</string>
+    <string name="settings_delete_profile">Ștergeți profilul</string>
+    <string name="settings_delete_profile_confirmation">Sunteţi sigur că doriţi să ştergeţi %1$s?</string>
+    <string name="settings_language">Limba</string>
+    <string name="settings_update">Actualizează</string>
+    <string name="settings_update_available">O nouă actualizare este disponibilă</string>
+    <string name="settings_general_title">General</string>
+    <string name="settings_display_and_appearance">Afișaj și aspect</string>
+    <string name="settings_timer_and_sessions">Cronometru și sesiuni</string>
+</resources>

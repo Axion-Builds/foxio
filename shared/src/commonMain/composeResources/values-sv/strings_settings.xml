@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="settings_title">Inställningar</string>
+    <string name="settings_action_required">Åtgärd krävs</string>
+    <string name="settings_allow_background">Tillåt att appen körs i bakgrunden</string>
+    <string name="settings_allow_notifications">Tillåt aviseringar</string>
+    <string name="settings_allow_alarms">Tillåt larmtillstånd att använda timern</string>
+    <string name="settings_allow">Tillåt</string>
+    <string name="settings_productivity_reminder_title">Påminnelse om produktivitet</string>
+    <string name="settings_days_of_the_week">Dagar i veckan</string>
+    <string name="settings_reminder_time">Tid för påminnelse</string>
+    <string name="settings_timer_style_title">Anpassning av Timer</string>
+    <string name="settings_user_interface">Användargränssnitt</string>
+    <string name="settings_notifications_title">Aviseringar</string>
+    <string name="settings_custom_start_of_day_title">Anpassad start på dagen</string>
+    <string name="settings_custom_start_of_day_desc">Definierar när dagen börjar för statistik</string>
+    <string name="settings_start_of_the_week">Början av veckan</string>
+    <string name="settings_theme">Tema</string>
+    <string-array name="settings_theme_options">
+        <item>System</item>
+        <item>Ljus</item>
+        <item>Mörk</item>
+    </string-array>
+    <string name="settings_use_dynamic_color">Använd dynamisk färg</string>
+    <string name="settings_during_work_sessions">Under arbetssessioner</string>
+    <string name="settings_fullscreen_mode">Helskärmsläge</string>
+    <string name="settings_true_black_mode_title">Sann svart läge</string>
+    <string name="settings_true_black_mode_desc">Använd äkta svart för bakgrunden</string>
+    <string name="settings_keep_the_screen_on">Håll skärmen igång</string>
+    <string name="settings_screensaver_mode">Skärmsläckarläge</string>
+    <string name="settings_pip_mode_title">Bild-i-bild</string>
+    <string name="settings_pip_mode_desc">Visa timern i ett litet fönster när du lämnar appen</string>
+    <string name="settings_do_not_disturb_mode">Stör ej-läge</string>
+    <string name="settings_click_to_grant_permission">Klicka för att bevilja tillstånd</string>
+    <string name="settings_demo">demo</string>
+    <string name="settings_refresh_demo_label">Uppdatera demo-etikett</string>
+    <string name="settings_show_status_title">Visa status</string>
+    <string name="settings_show_status_desc">En ikon som indikerar arbete eller paus</string>
+    <string name="settings_show_sessions_long_break_title">Visa sessioner tills lång paus</string>
+    <string name="settings_show_sessions_long_break_desc">För nedräkningstidtagare med långa pauser aktiverat</string>
+    <string name="settings_show_label">Visa etikett</string>
+    <string name="settings_hide_seconds">Dölj sekunder</string>
+    <string name="settings_focus_complete_sound">Fokusera komplett ljud</string>
+    <string name="settings_break_complete_sound">Bryt komplett ljud</string>
+    <string name="settings_silent">Tyst</string>
+    <string name="settings_default">Standard</string>
+    <string name="settings_your_sounds">Dina ljud</string>
+    <string name="settings_system_sounds">Systemets ljud</string>
+    <string name="settings_delete_sound">Ta bort ljud</string>
+    <string name="settings_remove">Radera</string>
+    <string name="settings_add_custom_sound">Lägg till anpassat ljud</string>
+    <string name="settings_override_sound_profile_title">Åsidosätt ljudprofil</string>
+    <string name="settings_override_sound_profile_desc">Meddelandeljudet fungerar som ett larm</string>
+    <string name="settings_sound_volume">Volym</string>
+    <string name="settings_vibration_strength">Vibrationsstyrka</string>
+    <string name="settings_torch_title">Ficklampa</string>
+    <string name="settings_screen_flash_title">Skärm blinkning</string>
+    <string name="settings_torch_desc">Visuell notifiering för tillfällen då ljudlöst krävs</string>
+    <string name="settings_insistent_notification_title">Insisterande notifiering</string>
+    <string name="settings_insistent_notification_desc">Upprepa meddelandet tills det har blivit avbrutet</string>
+    <string name="settings_auto_start_focus_title">Starta fokus automatiskt</string>
+    <string name="settings_auto_start_focus_desc">Starta arbetssessionen efter en paus utan användarinteraktion</string>
+    <string name="settings_auto_start_break_title">Automatisk start av paus</string>
+    <string name="settings_auto_start_break_desc">Starta paussessionen efter en arbetssession utan användarinteraktion</string>
+    <string name="settings_display_over_lock_screen">Visa över låsskärm</string>
+    <string name="settings_display_over_lock_screen_desc">Håll appen synlig över låsskärmen</string>
+    <string name="settings_timer_durations_title">Timer profil</string>
+    <string name="settings_timer_durations_desc">Ange varaktighet för arbets- och paussessioner</string>
+    <string name="settings_create_profile">Skapa profil</string>
+    <string name="settings_delete_profile">Ta bort profil</string>
+    <string name="settings_delete_profile_confirmation">Är du säker du vill ta bort %1$s?</string>
+    <string name="settings_language">Språk</string>
+    <string name="settings_update">Uppdatera</string>
+    <string name="settings_update_available">En ny uppdatering finns tillgänglig</string>
+    <string name="settings_general_title">Allmänt</string>
+    <string name="settings_display_and_appearance">Visning och utseende</string>
+    <string name="settings_timer_and_sessions">Timer och sessioner</string>
+</resources>

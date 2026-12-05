@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="intro1_title">Ostani fokusiran</string>
+    <string name="intro1_desc1">Povećajte produktivnost uz vremenski ograničene radne sesije.</string>
+    <string name="intro1_desc2">Odaberite između strukturiranog odbrojavanja ili fleksibilnog brojanja unazad.</string>
+    <string name="intro2_title">Osvježite svoj um</string>
+    <string name="intro2_desc1">Uzmi zaslužene pauze kako bi se napunio energijom i ostao oštar.</string>
+    <string name="intro2_desc2">Za tajmere s brojanjem unazad, akumulirajte vrijeme pauze dok radite.</string>
+    <string name="intro3_title">Započni</string>
+    <string name="intro3_desc1">Pratite svoj napredak uz detaljnu statistiku.</string>
+    <string name="intro3_desc2">Pobijedite prokrastinaciju i poboljšajte svoju koncentraciju.</string>
+    <string name="tutorial_title">Tutorijal</string>
+    <string name="tutorial_use_gestures">Koristite geste za upravljanje mjeračem vremena</string>
+    <string name="tutorial_tap">👆 Za početak i pauziranje taknite tajmer.</string>
+    <string name="tutorial_swipe_right">👉 Prijeđite prstom lijevo ili desno da biste preskočili trenutnu sesiju.</string>
+    <string name="tutorial_swipe_up">☝️ Prijeđite prstom prema gore da biste dodali još jednu minutu.</string>
+    <string name="tutorial_swipe_down">👇 Swipe down to stop.</string>
+    <string name="tutorial_time_profiles">To modify the time profile, edit the associated label</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="intro1_title">Hold fokus</string>
+    <string name="intro1_desc1">Styrke produktiviteten med timeforbruk i arbeidslivet.</string>
+    <string name="intro1_desc2">Velg mellom en strukturert nedtelling eller en fleksibel opptellingstidslinje.</string>
+    <string name="intro2_title">Oppdater ditt gruve</string>
+    <string name="intro2_desc1">Ta velfortjente pauser til å lade seg og forbli skarpe.</string>
+    <string name="intro2_desc2">For 'count-up'er, akkumuler tid når du fungerer.</string>
+    <string name="intro3_title">Kom igang</string>
+    <string name="intro3_desc1">Finn fremdriften din med detaljert statistikk.</string>
+    <string name="intro3_desc2">Slå på proffentinering og forbedre din fokus.</string>
+    <string name="tutorial_title">Opplæring</string>
+    <string name="tutorial_use_gestures">Bruk bevegelser for å styre tidtakeren</string>
+    <string name="tutorial_tap">👆 Trykk på timeren for å starte og pause.</string>
+    <string name="tutorial_swipe_right">👉 Dra til venstre eller høyre hoppe over gjeldende økt.</string>
+    <string name="tutorial_swipe_up">☝️ Dra opp for å legge til et minutt.</string>
+    <string name="tutorial_swipe_down">👇 Sveip ned for å stoppe.</string>
+    <string name="tutorial_time_profiles">Rediger tidsprofilen for å endre den tilknyttede etiketten</string>
+</resources>

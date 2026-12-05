@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="unlock_premium">Débloquer Premium</string>
+    <string name="unlock_premium_to_access_features">Débloquez Premium pour accéder aux fonctionnalités</string>
+    <string name="unlock_timer_style">Débloquez Premium pour économiser la personnalisation du minuteur</string>
+    <string name="unlock_premium_tagline">Achat unique. Pas d’abonnement. Une meilleure productivité.</string>
+    <string name="unlock_premium_desc1">%1$s est un outil de gestion de temps open-source indépendant, conçu pour la simplicité et une grande expérience utilisateur — sans publicité, suivi ou collecte de données.</string>
+    <string name="unlock_premium_desc2">Si vous le trouvez utile, envisagez de passer à la version premium pour débloquer plus de fonctionnalités.</string>
+    <string name="unlock_premium_desc3">Votre soutien aide les améliorations futures !</string>
+    <string name="support_development">Soutenir le développement</string>
+    <string name="unlock_colors">Débloquer les couleurs</string>
+    <string name="support_donate_desc">Si vous le trouvez utile, pensez à faire un don.</string>
+    <string name="feature_labels_title">Étiquettes</string>
+    <string name="feature_labels_desc1">Assigner des étiquettes colorées avec des profils de temps personnalisés</string>
+    <string name="feature_labels_desc2">Archiver les étiquettes pour une meilleure organisation</string>
+    <string name="feature_timer_customization_title">Personnalisation du minuteur</string>
+    <string name="feature_timer_customization_desc1">Ajuster la taille, le poids et le mode immersif</string>
+    <string name="feature_timer_customization_desc2">Masquer les secondes et autres indicateurs</string>
+    <string name="feature_notifications_title">Notifications avancées</string>
+    <string name="feature_notifications_desc1">Activer la lampe de poche et les alertes persistantes</string>
+    <string name="feature_stats_title">Statistiques améliorées</string>
+    <string name="feature_stats_desc1">Visualiser les données en fonction des étiquettes</string>
+    <string name="feature_stats_desc2">Ajouter ou modifier manuellement les sessions terminées</string>
+    <string name="feature_stats_desc3">Ajouter des notes aux sessions terminées</string>
+    <string name="feature_backup_title"><![CDATA[Sauvegarde & Exportation]]></string>
+    <string name="feature_backup_desc1">Exporter et importer des sauvegardes pour les étiquettes et les statistiques</string>
+    <string name="feature_backup_desc2">Exporter les statistiques au format CSV ou JSON</string>
+    <string name="feature_support_title">Soutenir le développement</string>
+    <string name="feature_support_desc1">Déverrouillez toutes les fonctionnalités futures gratuitement</string>
+</resources>

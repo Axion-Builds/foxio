@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="intro1_title">專注</string>
+    <string name="intro1_desc1">透過定時工作會議提高生產力。</string>
+    <string name="intro1_desc2">在結構化倒數計時或靈活的遞增計時器之間進行選擇。</string>
+    <string name="intro2_title">刷新你的頭腦</string>
+    <string name="intro2_desc1">好好休息一下，充電並保持敏銳。</string>
+    <string name="intro2_desc2">對於倒數計時器，在工作時累積休息時間。</string>
+    <string name="intro3_title">讓我們開始吧</string>
+    <string name="intro3_desc1">透過詳細的統計數據追蹤您的進度。</string>
+    <string name="intro3_desc2">戰勝拖延症並增強注意力。</string>
+    <string name="tutorial_title">使用教學</string>
+    <string name="tutorial_use_gestures">使用手勢控制計時器</string>
+    <string name="tutorial_tap">👆 點按計時器以啟動和暫停.</string>
+    <string name="tutorial_swipe_right">👉 向左或向右滑動以跳過當前工作.</string>
+    <string name="tutorial_swipe_up">☝️ 向上滑動可再添加一分鐘.</string>
+    <string name="tutorial_swipe_down">👇 Swipe down to stop.</string>
+    <string name="tutorial_time_profiles">To modify the time profile, edit the associated label</string>
+</resources>

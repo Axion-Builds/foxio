@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="intro1_title">ابقَ مركزًا</string>
+    <string name="intro1_desc1">• عزز الإنتاجية بتوقيت الجلسات الدراسية.</string>
+    <string name="intro1_desc2">اختر بين العد التنازلي المنظم أو مؤقت العد المرن.</string>
+    <string name="intro2_title">تحديث عقلك</string>
+    <string name="intro2_desc1">خذ فترات استراحة مكتسبة للتغذية والبقاء حادة.</string>
+    <string name="intro2_desc2">لتوقيت العد ، قم بتجميع وقت الاستراحة أثناء عملك.</string>
+    <string name="intro3_title">البدء</string>
+    <string name="intro3_desc1">تتبع تقدمك مع الإحصائيات التفصيلية.</string>
+    <string name="intro3_desc2">تغلب على المماطلة وتعزيز تركيزك.</string>
+    <string name="tutorial_title">البرنامج التعليمي</string>
+    <string name="tutorial_use_gestures">استخدم الإيماءات للتحكم في المؤقت</string>
+    <string name="tutorial_tap">👆 اضغط على الموقت لبدء وقفة.</string>
+    <string name="tutorial_swipe_right">👉 اسحب إلى اليسار أو اليمين لتخطي الجلسة الحالية.</string>
+    <string name="tutorial_swipe_up">☝️ اسحب لأعلى لإضافة دقيقة أخرى.</string>
+    <string name="tutorial_swipe_down">👇 اسحب للأسفل للتوقف.</string>
+    <string name="tutorial_time_profiles">لتعديل الملف الشخصي للوقت، قم بتحرير التسمية المرتبطة</string>
+</resources>

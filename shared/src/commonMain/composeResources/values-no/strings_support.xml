@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="unlock_premium">Lås opp Premium</string>
+    <string name="unlock_premium_to_access_features">Lås opp Premium for å få tilgang til funksjoner</string>
+    <string name="unlock_timer_style">Lås opp Premium for å lagre tidstilpasning</string>
+    <string name="unlock_premium_tagline">Engangskjøp. Ingen abonnementer. Bedre produktivitet.</string>
+    <string name="unlock_premium_desc1">%1$s er et alternativ for styring av åpen kildekode, designet for enkelhet og en stor brukeropplevelse - uten reklame, sporing eller datainnsamling.</string>
+    <string name="unlock_premium_desc2">Hvis du synes det er nyttig, vurder å oppgradere til premiumversjonen for å få flere egenskaper.</string>
+    <string name="unlock_premium_desc3">Din støtte hjelper til fremtidige forbedringer!</string>
+    <string name="support_development">Støtt utviklingen</string>
+    <string name="unlock_colors">Lås opp farger</string>
+    <string name="support_donate_desc">Hvis du synes det er nyttig, vurder å gi en donasjon.</string>
+    <string name="feature_labels_title">Etiketter</string>
+    <string name="feature_labels_desc1">Tilordne fargede etiketter med egendefinerte tidsprofiler</string>
+    <string name="feature_labels_desc2">Arkiver etiketter for bedre organisasjon</string>
+    <string name="feature_timer_customization_title">Tidtaker tilpasning</string>
+    <string name="feature_timer_customization_desc1">Juster størrelse, vekt og fullskjermsmodus</string>
+    <string name="feature_timer_customization_desc2">Skjul sekunder og andre indikatorer</string>
+    <string name="feature_notifications_title">Avanserte varsler</string>
+    <string name="feature_notifications_desc1">Aktiver lommelykt og vedvarende varsler</string>
+    <string name="feature_stats_title">Forbedret statistikk</string>
+    <string name="feature_stats_desc1">Visualiser data basert på etiketter</string>
+    <string name="feature_stats_desc2">Legg til eller rediger fullførte økter manuelt</string>
+    <string name="feature_stats_desc3">Legge til notater til fullførte økter</string>
+    <string name="feature_backup_title"><![CDATA[Sikkerhetskopiering & eksport]]></string>
+    <string name="feature_backup_desc1">Eksporter og importer for etiketter og statistikk</string>
+    <string name="feature_backup_desc2">Eksporter statistikk som CSV eller JSON</string>
+    <string name="feature_support_title">Støtt utviklingen</string>
+    <string name="feature_support_desc1">Lås opp alle fremtidige funksjoner gratis</string>
+</resources>

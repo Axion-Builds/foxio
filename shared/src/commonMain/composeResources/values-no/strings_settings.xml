@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="settings_title">Innstillinger</string>
+    <string name="settings_action_required">Handling påkrevd</string>
+    <string name="settings_allow_background">Tillat denne appen å kjøre i bakgrunnen</string>
+    <string name="settings_allow_notifications">Tillat varslinger</string>
+    <string name="settings_allow_alarms">Gi alarmtillatelse til å bruke tidtaker</string>
+    <string name="settings_allow">Tillat</string>
+    <string name="settings_productivity_reminder_title">Produktivitet påminnelse</string>
+    <string name="settings_days_of_the_week">Dager i uken</string>
+    <string name="settings_reminder_time">Påminnelses tid</string>
+    <string name="settings_timer_style_title">Tidtaker tilpasning</string>
+    <string name="settings_user_interface">Bruker grensesnitt</string>
+    <string name="settings_notifications_title">Varsler</string>
+    <string name="settings_custom_start_of_day_title">Egendefinert start på dagen</string>
+    <string name="settings_custom_start_of_day_desc">Definerer når dagen starter for statistikk</string>
+    <string name="settings_start_of_the_week">Start på uken</string>
+    <string name="settings_theme">Tema</string>
+    <string-array name="settings_theme_options">
+        <item>Systemadministrasjon</item>
+        <item>Lys</item>
+        <item>Mørk</item>
+    </string-array>
+    <string name="settings_use_dynamic_color">Bruk dynamisk farge</string>
+    <string name="settings_during_work_sessions">Under arbeidsøkter</string>
+    <string name="settings_fullscreen_mode">Fullskjermmodus</string>
+    <string name="settings_true_black_mode_title">Ekte svart modus</string>
+    <string name="settings_true_black_mode_desc">Bruk ekte sort for bakgrunnen</string>
+    <string name="settings_keep_the_screen_on">Hold skjermen på</string>
+    <string name="settings_screensaver_mode">Skjermsparer modus</string>
+    <string name="settings_pip_mode_title">Bilde-i-bilde</string>
+    <string name="settings_pip_mode_desc">Vis tidtakeren i et lite vindu når du forlater appen</string>
+    <string name="settings_do_not_disturb_mode">Ikke forstyrr modus</string>
+    <string name="settings_click_to_grant_permission">Trykk for å gi tillatelse</string>
+    <string name="settings_demo">demo</string>
+    <string name="settings_refresh_demo_label">Oppdater demoetiketten</string>
+    <string name="settings_show_status_title">Vis status</string>
+    <string name="settings_show_status_desc">Et ikon som viser arbeid eller knuser</string>
+    <string name="settings_show_sessions_long_break_title">Vis økter til den lange pausen</string>
+    <string name="settings_show_sessions_long_break_desc">For nedtellingsnedtellinger med aktiverte lange pauser</string>
+    <string name="settings_show_label">Vis etikett</string>
+    <string name="settings_hide_seconds">Skjul sekunder</string>
+    <string name="settings_focus_complete_sound">Fokus komplett lyd</string>
+    <string name="settings_break_complete_sound">Bryt ferdig lyd</string>
+    <string name="settings_silent">Stille</string>
+    <string name="settings_default">Standard</string>
+    <string name="settings_your_sounds">Dine lyder</string>
+    <string name="settings_system_sounds">System lyder</string>
+    <string name="settings_delete_sound">Slett lyd</string>
+    <string name="settings_remove">Fjern</string>
+    <string name="settings_add_custom_sound">Legg til egendefinert lyd</string>
+    <string name="settings_override_sound_profile_title">Overstyr lydprofil</string>
+    <string name="settings_override_sound_profile_desc">Notifikasjonslyden oppfører seg som en alarm</string>
+    <string name="settings_sound_volume">Volum</string>
+    <string name="settings_vibration_strength">Vibrasjon styrke</string>
+    <string name="settings_torch_title">Lommelykt</string>
+    <string name="settings_screen_flash_title">Skjermblits (Automatic Translation)</string>
+    <string name="settings_torch_desc">En visuell notifikasjon for stille omgivelser</string>
+    <string name="settings_insistent_notification_title">Insisterende melding</string>
+    <string name="settings_insistent_notification_desc">Gjenta varselet til det er kansellert</string>
+    <string name="settings_auto_start_focus_title">Automatisk start fokus</string>
+    <string name="settings_auto_start_focus_desc">Start arbeidsøkten etter en pause uten brukerinteraksjon</string>
+    <string name="settings_auto_start_break_title">Auto start pause</string>
+    <string name="settings_auto_start_break_desc">Start en pause økt etter en arbeidsøkt uten brukerinteraksjon</string>
+    <string name="settings_display_over_lock_screen">Vise over låseskjermen</string>
+    <string name="settings_display_over_lock_screen_desc">Hold appen synlig over låseskjermen</string>
+    <string name="settings_timer_durations_title">Tidtaker profil</string>
+    <string name="settings_timer_durations_desc">Angi varighet for arbeidsøkter og pauser</string>
+    <string name="settings_create_profile">Opprett profil</string>
+    <string name="settings_delete_profile">Slett profil</string>
+    <string name="settings_delete_profile_confirmation">Er du sikker på at du vil slette %1$s?</string>
+    <string name="settings_language">Språk</string>
+    <string name="settings_update">Oppdater</string>
+    <string name="settings_update_available">En ny oppdatering er tilgjengelig</string>
+    <string name="settings_general_title">Generelt</string>
+    <string name="settings_display_and_appearance">Visning og utseende</string>
+    <string name="settings_timer_and_sessions">Tidtaker og økter</string>
+</resources>

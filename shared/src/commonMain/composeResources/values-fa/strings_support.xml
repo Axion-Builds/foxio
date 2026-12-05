@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="unlock_premium">بازگشایی نسخه پولی</string>
+    <string name="unlock_premium_to_access_features">نسخه پولی را بازگشایی کنید تا به قابلیت‌ها دسترسی داشته باشید</string>
+    <string name="unlock_timer_style">نسخه پولی را بازگشایی کنید تا شخصی سازی زمان‌سنج را ذخیره کنید</string>
+    <string name="unlock_premium_tagline">یک‌بار بخرید. بدون حق اشتراک. فقط بهره‌وری بهتر.</string>
+    <string name="unlock_premium_desc1">%1$s یک ابزار مدیریت زمان متن باز مستقل است که برای استفاده راحت و تجربه کاربری عالی - بدون تبلیغات، رصد یا جمع‌آوری داده طراحی شده است.</string>
+    <string name="unlock_premium_desc2">اگر آن را مفید یافتید، ارتقاء به نسخه پولی برای بازگشایی امکانات بیشتر را مد نظر قرار دهید.</string>
+    <string name="unlock_premium_desc3">پشتیبانی شما به توسعه‌های آینده کمک می‌کند!</string>
+    <string name="support_development">پشتیبانی از توسعه دهنده</string>
+    <string name="unlock_colors">بازگشایی رنگ‌ها</string>
+    <string name="support_donate_desc">اگر آن را مفید یافتید، پشتیبانی مالی را در نظر بگیرید.</string>
+    <string name="feature_labels_title">برچسب‌ها</string>
+    <string name="feature_labels_desc1">برچسب‌های رنگی با شناسه‌های زمانی مجزا اختصاص دهید</string>
+    <string name="feature_labels_desc2">بایگانی برچسب‌ها برای سازماندهی بهتر</string>
+    <string name="feature_timer_customization_title">سفارشی کردن زمان‌سنج</string>
+    <string name="feature_timer_customization_desc1">اندازه، حجم و حالت چشم گیر</string>
+    <string name="feature_timer_customization_desc2">ثانیه‌ها و بقیه شاخص‌ها را مخفی کنید</string>
+    <string name="feature_notifications_title">اعلان های پیشرفته</string>
+    <string name="feature_notifications_desc1">فعال کردن چراغ‌قوه و اعلان‌های ماندگار</string>
+    <string name="feature_stats_title">آماره‌های پیشرفته</string>
+    <string name="feature_stats_desc1">تصویر سازی داده بر اساس برچسب‌ها</string>
+    <string name="feature_stats_desc2">به طور دستی دوره‌ها را اضافه و ویرایش کنید</string>
+    <string name="feature_stats_desc3">به دوره‌های خاتمه یافته یاداشت اضافه کنید</string>
+    <string name="feature_backup_title"><![CDATA[پشتیبان گیری و خروجی گرفتن]]></string>
+    <string name="feature_backup_desc1">خروجی گرفتن و وارد کردن خروجی‌ها برای برچسب‌ها و آماره‌ها</string>
+    <string name="feature_backup_desc2">آماره‌ها را در فرمت CSV یا JSON خروجی بگیرید</string>
+    <string name="feature_support_title">پشتیبانی از توسعه دهنده</string>
+    <string name="feature_support_desc1">بازگشایی تمام امکانات آینده به طور رایگان</string>
+</resources>

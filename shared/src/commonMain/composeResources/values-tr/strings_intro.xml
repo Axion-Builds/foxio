@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="intro1_title">Odaklı Kalın</string>
+    <string name="intro1_desc1">Zamanlı çalışma oturumlarıyla verimliliği arttırın.</string>
+    <string name="intro1_desc2">Yapılandırılmış bir geri sayım ya da esnek bir sayım zamanlayıcısı arasında seçim yapın.</string>
+    <string name="intro2_title">Zihninizi Tazeleyin</string>
+    <string name="intro2_desc1">Gücünüzü toplamak ve keskin kalmak için hak edilmiş aralar verin.</string>
+    <string name="intro2_desc2">Sayım zamanlayıcıları için, çalıştıkça ara zamanı biriktirin.</string>
+    <string name="intro3_title">Başlayın</string>
+    <string name="intro3_desc1">Gelişiminizi detaylı istatistikler ile takip edin.</string>
+    <string name="intro3_desc2">Ertelemeyi yenin ve odağınızı iyileştirin.</string>
+    <string name="tutorial_title">Öğretici</string>
+    <string name="tutorial_use_gestures">Zamanlayıcıyı kontrol etmek için hareketleri kullanın</string>
+    <string name="tutorial_tap">👆 Zamanlayıcıyı başlatmak ve duraklatmak için dokunun.</string>
+    <string name="tutorial_swipe_right">👉 Geçerli oturumu atlamak için sağa ya da sola kaydırın.</string>
+    <string name="tutorial_swipe_up">☝️ Bir dakika daha eklemek için yukarı kaydırın.</string>
+    <string name="tutorial_swipe_down">👇Durmak için aşağıya kaydırın.</string>
+    <string name="tutorial_time_profiles">Zaman profilini düzenlemek için, alakalı etiketi düzenleyin</string>
+</resources>

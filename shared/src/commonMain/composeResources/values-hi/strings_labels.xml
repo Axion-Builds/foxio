@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="labels_title">वर्ग</string>
+    <string name="labels_default_label_name">पूर्व निर्धारित</string>
+    <string name="labels_others">others</string>
+    <string name="labels_countdown">Countdown</string>
+    <string name="labels_count_up">Count-up</string>
+    <string name="labels_focus_time">Focus time</string>
+    <string name="labels_break_time">Break time</string>
+    <string name="labels_long_break">Long break</string>
+    <string name="labels_sessions_before_long_break">Sessions before long break</string>
+    <string name="labels_enable_break_budget">Enable break budget</string>
+    <string name="labels_focus_break_ratio">Focus/break ratio</string>
+    <string name="labels_select_active_label">Select active label</string>
+    <string name="labels_edit_labels">वर्ग संपादित करें</string>
+    <string name="labels_edit_active_label">Edit active label</string>
+    <string name="labels_break_budget_info">Earn break time as you focus</string>
+    <string name="labels_break_budget_desc1">Your break budget increases according to your selected focus/break ratio and decreases when you're interrupted.</string>
+    <string name="labels_break_budget_desc2">Take breaks whenever you like.</string>
+    <string name="labels_break_budget">Break budget</string>
+    <string name="labels_follow_default_time_profile">Follow default time profile</string>
+    <string name="labels_add_label">वर्ग जोड़ें</string>
+    <string name="labels_add_label_name">Add label name</string>
+    <string name="labels_label_name_already_exists">Label name already exists</string>
+    <string name="labels_archived_labels_title">Archived labels</string>
+    <string name="labels_delete">Delete %1$s?</string>
+    <string name="labels_delete_desc">Deleting this label will remove it from associated completed sessions.</string>
+    <string name="labels_more_about">More about %1$s</string>
+    <string name="labels_archive">संग्रहित करें</string>
+    <string name="labels_archived">Archived</string>
+    <string name="labels_unarchive">Unarchive</string>
+    <string name="labels_select_label">वर्ग का चयन करें</string>
+    <string name="labels_select_labels">Select labels</string>
+    <string name="labels_edit_label">Edit label</string>
+    <string name="labels_delete_label_confirmation">Deleting this label will remove it from associated completed sessions.</string>
+    <string name="labels_navigate_to_archived">Navigate to archived labels</string>
+    <string name="labels_clear_label">Clear label</string>
+    <string name="labels_delete_label_name">Delete %1$s</string>
+    <string name="labels_archive_label_name">Archive %1$s</string>
+    <string name="labels_duplicate_label_name">Duplicate %1$s</string>
+    <string name="labels_edit_label_name">Edit %1$s</string>
+    <string name="labels_custom">Custom</string>
+</resources>

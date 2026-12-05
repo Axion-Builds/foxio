@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="settings_title">समायोजन</string>
+    <string name="settings_action_required">कार्रवाई करने की जरूरत</string>
+    <string name="settings_allow_background">ऐप्लिकेशन को बैकग्राउंड में चलने दें</string>
+    <string name="settings_allow_notifications">नोटिफिकेशन की अनुमति दें</string>
+    <string name="settings_allow_alarms">Allow alarm permission to use the timer</string>
+    <string name="settings_allow">अनुमति दें</string>
+    <string name="settings_productivity_reminder_title">Productivity reminder</string>
+    <string name="settings_days_of_the_week">Days of the week</string>
+    <string name="settings_reminder_time">रिमाइंडर समय</string>
+    <string name="settings_timer_style_title">Timer Customization</string>
+    <string name="settings_user_interface">User interface</string>
+    <string name="settings_notifications_title">अधिसूचनाएँ</string>
+    <string name="settings_custom_start_of_day_title">Custom start of day</string>
+    <string name="settings_custom_start_of_day_desc">Defines when the day begins for statistics</string>
+    <string name="settings_start_of_the_week">सप्ताह की शुरुआत</string>
+    <string name="settings_theme">थीम</string>
+    <string-array name="settings_theme_options">
+        <item>सिस्टम</item>
+        <item>हल्का</item>
+        <item>काला</item>
+    </string-array>
+    <string name="settings_use_dynamic_color">Use Dynamic Color</string>
+    <string name="settings_during_work_sessions">कार्य सत्रों के दौरान</string>
+    <string name="settings_fullscreen_mode">पूर्ण स्क्रीन मोड</string>
+    <string name="settings_true_black_mode_title">True black mode</string>
+    <string name="settings_true_black_mode_desc">Use true black for the background</string>
+    <string name="settings_keep_the_screen_on">स्क्रीन चालू रखे</string>
+    <string name="settings_screensaver_mode">स्क्रीनसेवर मोड</string>
+    <string name="settings_pip_mode_title">पिक्चर-इन-पिक्चर</string>
+    <string name="settings_pip_mode_desc">ऐप छोड़ने पर टाइमर को एक छोटी विंडो में दिखाएं</string>
+    <string name="settings_do_not_disturb_mode">बाधा रहित</string>
+    <string name="settings_click_to_grant_permission">अनुमति देने क लिए दबाये</string>
+    <string name="settings_demo">डेमो</string>
+    <string name="settings_refresh_demo_label">Refresh demo label</string>
+    <string name="settings_show_status_title">Show status</string>
+    <string name="settings_show_status_desc">An icon indicating work or break</string>
+    <string name="settings_show_sessions_long_break_title">Show sessions until long break</string>
+    <string name="settings_show_sessions_long_break_desc">For countdown timers with long breaks enabled</string>
+    <string name="settings_show_label">Show label</string>
+    <string name="settings_hide_seconds">Hide seconds</string>
+    <string name="settings_focus_complete_sound">Focus complete sound</string>
+    <string name="settings_break_complete_sound">Break complete sound</string>
+    <string name="settings_silent">शांत</string>
+    <string name="settings_default">डिफ़ॉल्ट</string>
+    <string name="settings_your_sounds">Your sounds</string>
+    <string name="settings_system_sounds">सिस्टम ध्वनियां</string>
+    <string name="settings_delete_sound">ध्वनियों को हटाएं</string>
+    <string name="settings_remove">हटाएं</string>
+    <string name="settings_add_custom_sound">अपने मुताबिक आवाज़ जोड़ना चाहते हैं</string>
+    <string name="settings_override_sound_profile_title">ध्वनि शैली निरस्तीकरण</string>
+    <string name="settings_override_sound_profile_desc">अधिसूचना ध्वनि अलार्म की तरह व्यवहार करे</string>
+    <string name="settings_sound_volume">वॉल्यूम</string>
+    <string name="settings_vibration_strength">कंपन ताकत</string>
+    <string name="settings_torch_title">टॉर्च</string>
+    <string name="settings_screen_flash_title">Screen flash</string>
+    <string name="settings_torch_desc">शांत वातावरण के लिए दृष्टिबोध अधिसूचना</string>
+    <string name="settings_insistent_notification_title">आग्रहपूर्ण अधिसूचना</string>
+    <string name="settings_insistent_notification_desc">रद्द करने तक अधिसूचना दोहराएं</string>
+    <string name="settings_auto_start_focus_title">कार्य अवधि स्व-आरंभ करें</string>
+    <string name="settings_auto_start_focus_desc">विश्राम के बाद स्वतः कार्य सत्र शुरू करें</string>
+    <string name="settings_auto_start_break_title">विश्राम अवधि स्व-आरंभ करें</string>
+    <string name="settings_auto_start_break_desc">कार्य सत्र के बाद स्वतः विश्राम शुरू करें</string>
+    <string name="settings_display_over_lock_screen">Display over lock screen</string>
+    <string name="settings_display_over_lock_screen_desc">Keep the app visible over the lock screen</string>
+    <string name="settings_timer_durations_title">Timer profile</string>
+    <string name="settings_timer_durations_desc">कार्य एवम विश्राम सत्रों की अवधि निर्धारित करें</string>
+    <string name="settings_create_profile">Create profile</string>
+    <string name="settings_delete_profile">Delete profile</string>
+    <string name="settings_delete_profile_confirmation">Are you sure you want to delete %1$s?</string>
+    <string name="settings_language">भाषा</string>
+    <string name="settings_update">अपडेट</string>
+    <string name="settings_update_available">एक नया अपडेट उपलब्ध है</string>
+    <string name="settings_general_title">सामान्य</string>
+    <string name="settings_display_and_appearance">प्रदर्शन और उपस्थिति</string>
+    <string name="settings_timer_and_sessions">टाइमर और सत्र</string>
+</resources>

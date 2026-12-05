@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="unlock_premium">Unlock Premium</string>
+    <string name="unlock_premium_to_access_features">Unlock Premium to access features</string>
+    <string name="unlock_timer_style">Unlock Premium to save timer customization</string>
+    <string name="unlock_premium_tagline">One-time purchase. No subscriptions. Just better productivity.</string>
+    <string name="unlock_premium_desc1">%1$s is an indie open-source time management tool, designed for simplicity and a great user experience — without ads, tracking, or data collection.</string>
+    <string name="unlock_premium_desc2">If you find it useful, consider upgrading to the premium version to unlock more features.</string>
+    <string name="unlock_premium_desc3">Your support helps future improvements!</string>
+    <string name="support_development">Support development</string>
+    <string name="unlock_colors">Unlock colors</string>
+    <string name="support_donate_desc">If you find it useful, consider making a donation.</string>
+    <string name="feature_labels_title">वर्ग</string>
+    <string name="feature_labels_desc1">Assign colored labels with custom time profiles</string>
+    <string name="feature_labels_desc2">Archive labels for better organization</string>
+    <string name="feature_timer_customization_title">Timer Customization</string>
+    <string name="feature_timer_customization_desc1">Adjust size, weight, and immersive mode</string>
+    <string name="feature_timer_customization_desc2">Hide seconds and other indicators</string>
+    <string name="feature_notifications_title">Advanced Notifications</string>
+    <string name="feature_notifications_desc1">Enable torch and persistent alerts</string>
+    <string name="feature_stats_title">Enhanced statistics</string>
+    <string name="feature_stats_desc1">Visualize data based on labels</string>
+    <string name="feature_stats_desc2">Manually add or edit completed sessions</string>
+    <string name="feature_stats_desc3">Add notes to completed sessions</string>
+    <string name="feature_backup_title"><![CDATA[Backup & Export]]></string>
+    <string name="feature_backup_desc1">Export and import backups for labels and statistics</string>
+    <string name="feature_backup_desc2">Export statistics as CSV or JSON</string>
+    <string name="feature_support_title">Support development</string>
+    <string name="feature_support_desc1">Unlock all future features for free</string>
+</resources>

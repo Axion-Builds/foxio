@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Goodtime Productivity
+    Copyright (C) Adrian Cotfas
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-->
+<resources>
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_action_required">Hành động cần thiết</string>
+    <string name="settings_allow_background">Cho phép ứng dụng chạy trong nền</string>
+    <string name="settings_allow_notifications">Cho phép gửi thông báo</string>
+    <string name="settings_allow_alarms">Cấp quyền báo thức để sử dụng bộ hẹn giờ</string>
+    <string name="settings_allow">Cho phép</string>
+    <string name="settings_productivity_reminder_title">Nhắc nhở năng suất</string>
+    <string name="settings_days_of_the_week">Ngày trong tuần</string>
+    <string name="settings_reminder_time">Thời gian nhắc</string>
+    <string name="settings_timer_style_title">Tùy chỉnh hẹn giờ</string>
+    <string name="settings_user_interface">Giao diện</string>
+    <string name="settings_notifications_title">Thông báo</string>
+    <string name="settings_custom_start_of_day_title">Tùy chỉnh bắt đầu ngày</string>
+    <string name="settings_custom_start_of_day_desc">Xác định thời điểm bắt đầu ngày để thống kê</string>
+    <string name="settings_start_of_the_week">Ngày bắt đầu tuần</string>
+    <string name="settings_theme">Giao diện</string>
+    <string-array name="settings_theme_options">
+        <item>Hệ thống</item>
+        <item>Sáng</item>
+        <item>Tối</item>
+    </string-array>
+    <string name="settings_use_dynamic_color">Sử dụng màu động</string>
+    <string name="settings_during_work_sessions">Khi đang trong phiên làm việc</string>
+    <string name="settings_fullscreen_mode">Chế độ toàn màn hình</string>
+    <string name="settings_true_black_mode_title">Chế độ tương phản cao</string>
+    <string name="settings_true_black_mode_desc">Sử dụng màu đen thực sự cho nền</string>
+    <string name="settings_keep_the_screen_on">Giữ cho màn hình luôn bật</string>
+    <string name="settings_screensaver_mode">Chế độ bảo vệ màn hình</string>
+    <string name="settings_pip_mode_title">Hình trong hình</string>
+    <string name="settings_pip_mode_desc">Hiển thị bộ hẹn giờ trong một cửa sổ nhỏ khi rời khỏi ứng dụng</string>
+    <string name="settings_do_not_disturb_mode">Chế độ không làm phiền</string>
+    <string name="settings_click_to_grant_permission">Nhấn vào để chọn cho phép ứng dụng</string>
+    <string name="settings_demo">mẫu thử</string>
+    <string name="settings_refresh_demo_label">Làm mới nhãn demo</string>
+    <string name="settings_show_status_title">Hiển Thị Trạng Thái</string>
+    <string name="settings_show_status_desc">Biểu tượng cho biết công việc hoặc nghỉ ngơi</string>
+    <string name="settings_show_sessions_long_break_title">Hiển thị các phiên cho đến khi nghỉ dài</string>
+    <string name="settings_show_sessions_long_break_desc">Đối với bộ đếm thời gian đếm ngược có thời gian nghỉ dài được bật</string>
+    <string name="settings_show_label">Hiển thị nhãn</string>
+    <string name="settings_hide_seconds">Ẩn giây</string>
+    <string name="settings_focus_complete_sound">Tập trung âm thanh hoàn chỉnh</string>
+    <string name="settings_break_complete_sound">Tập trung âm thanh hoàn chỉnh</string>
+    <string name="settings_silent">Im lặng</string>
+    <string name="settings_default">Mặc định</string>
+    <string name="settings_your_sounds">Âm thanh của bạn</string>
+    <string name="settings_system_sounds">Hệ thống âm thanh</string>
+    <string name="settings_delete_sound">Xóa âm thanh</string>
+    <string name="settings_remove">Loại bỏ</string>
+    <string name="settings_add_custom_sound">Thêm âm thanh tùy chỉnh?</string>
+    <string name="settings_override_sound_profile_title">Bỏ qua cài đặt âm thanh</string>
+    <string name="settings_override_sound_profile_desc">Sử dụng âm thanh thông báo của hệ thống</string>
+    <string name="settings_sound_volume">Âm lượng</string>
+    <string name="settings_vibration_strength">Độ rung</string>
+    <string name="settings_torch_title">Đèn pin</string>
+    <string name="settings_screen_flash_title">Nhấp nháy màn hình</string>
+    <string name="settings_torch_desc">Thông báo cho môi trường cần sự yên tĩnh</string>
+    <string name="settings_insistent_notification_title">Luôn hiển thị thông báo</string>
+    <string name="settings_insistent_notification_desc">Lặp lại thông báo cho đến khi nó bị hủy</string>
+    <string name="settings_auto_start_focus_title">Tự khởi động phiên làm việc</string>
+    <string name="settings_auto_start_focus_desc">Tự khởi động phiên làm việc sau khi phiên nghỉ kết thúc</string>
+    <string name="settings_auto_start_break_title">Tự khởi động phiên nghỉ</string>
+    <string name="settings_auto_start_break_desc">Tự khởi động phiên nghỉ sau khi phiên làm việc kết thúc</string>
+    <string name="settings_display_over_lock_screen">Hiển thị trên màn hình khóa</string>
+    <string name="settings_display_over_lock_screen_desc">Giữ ứng dụng hiển thị trên màn hình khóa</string>
+    <string name="settings_timer_durations_title">Cấu hình thời gian</string>
+    <string name="settings_timer_durations_desc">Cài đặt thời lượng cho phiên làm việc và phiên nghỉ</string>
+    <string name="settings_create_profile">Tạo cấu hình</string>
+    <string name="settings_delete_profile">Xóa cấu hình</string>
+    <string name="settings_delete_profile_confirmation">Bạn có chắc chắn muốn xóa %1$s không?</string>
+    <string name="settings_language">Ngôn ngữ</string>
+    <string name="settings_update">Cập nhật</string>
+    <string name="settings_update_available">Bản cập nhật mới đã sẵn sàng</string>
+    <string name="settings_general_title">Chung</string>
+    <string name="settings_display_and_appearance">Hiển thị và giao diện</string>
+    <string name="settings_timer_and_sessions">Hẹn giờ và phiên</string>
+</resources>
