@@ -48,6 +48,7 @@ data class ReleaseAsset(
     val name: String,
     val downloadUrl: String,
     val sizeBytes: Long,
+    val sha256Digest: String? = null,
 )
 
 object FoxioUpdateVerifier {
@@ -146,7 +147,14 @@ object FoxioUpdateVerifier {
     fun extractSha256ForAsset(
         releaseBody: String,
         assetName: String,
+        assetDigestField: String? = null,
     ): String? {
+        val digestHex =
+            assetDigestField
+                ?.trim()
+                ?.removePrefix("sha256:")
+                ?.takeIf { Regex("^[a-fA-F0-9]{64}$").matches(it) }
+        if (digestHex != null) return digestHex
         val regex = Regex("([a-fA-F0-9]{64})\\s+\\*?${Regex.escape(assetName)}")
         regex.find(releaseBody)?.groupValues?.getOrNull(1)?.let { return it }
         val generic = Regex("SHA-?256:\\s*([a-fA-F0-9]{64})", RegexOption.IGNORE_CASE)
@@ -182,9 +190,52 @@ class AndroidFoxioUpdaterBridge(
     }
 
     private fun fetchLatestRelease(): FoxioUpdateState {
-        val url = URL("https://api.github.com/repos/${BuildConfig.UPDATE_REPO}/releases/latest")
+        val latestJson = fetchReleaseJson("https://api.github.com/repos/${BuildConfig.UPDATE_REPO}/releases/latest")
+        val json =
+            latestJson ?: fetchFirstReleaseFromList("https://api.github.com/repos/${BuildConfig.UPDATE_REPO}/releases?per_page=5")
+                ?: return FoxioUpdateState.UpToDate(BuildConfig.VERSION_NAME)
+
+        val tag = json.optString("tag_name")
+        if (!FoxioUpdateVerifier.isNewerVersion(BuildConfig.VERSION_NAME, tag)) {
+            return FoxioUpdateState.UpToDate(BuildConfig.VERSION_NAME)
+        }
+        val notes = json.optString("body")
+        val jsonAssets = json.optJSONArray("assets")
+        val assets =
+            buildList {
+                if (jsonAssets != null) {
+                    for (i in 0 until jsonAssets.length()) {
+                        val obj = jsonAssets.getJSONObject(i)
+                        add(
+                            ReleaseAsset(
+                                name = obj.optString("name"),
+                                downloadUrl = obj.optString("browser_download_url"),
+                                sizeBytes = obj.optLong("size"),
+                                sha256Digest = obj.optString("digest").takeIf { it.isNotBlank() && it != "null" },
+                            ),
+                        )
+                    }
+                }
+            }
+        val picked =
+            FoxioUpdateVerifier.selectBestAsset(assets, Build.SUPPORTED_ABIS.toList())
+                ?: return FoxioUpdateState.Failed("No compatible APK asset found in release $tag.")
+        if (!FoxioUpdateVerifier.isAllowedDownloadUrl(picked.downloadUrl)) {
+            return FoxioUpdateState.Failed("Untrusted download host for ${picked.name}.")
+        }
+        val expectedSha = FoxioUpdateVerifier.extractSha256ForAsset(notes, picked.name, picked.sha256Digest)
+        return FoxioUpdateState.UpdateAvailable(
+            latestVersion = tag,
+            notes = notes,
+            sizeBytes = picked.sizeBytes,
+            downloadUrl = picked.downloadUrl,
+            expectedSha256 = expectedSha,
+        )
+    }
+
+    private fun fetchReleaseJson(endpoint: String): JSONObject? {
         val conn =
-            (url.openConnection() as HttpURLConnection).apply {
+            (URL(endpoint).openConnection() as HttpURLConnection).apply {
                 connectTimeout = 10_000
                 readTimeout = 10_000
                 setRequestProperty("Accept", "application/vnd.github+json")
@@ -192,49 +243,36 @@ class AndroidFoxioUpdaterBridge(
             }
         return try {
             val code = conn.responseCode
-            if (code !in 200..299) {
-                return FoxioUpdateState.Failed("GitHub returned HTTP $code")
-            }
+            if (code == 404) return null
+            if (code !in 200..299) error("GitHub returned HTTP $code")
             val body = conn.inputStream.bufferedReader().use { it.readText() }
-            val json = JSONObject(body)
-            val tag = json.optString("tag_name")
-            if (!FoxioUpdateVerifier.isNewerVersion(BuildConfig.VERSION_NAME, tag)) {
-                return FoxioUpdateState.UpToDate(BuildConfig.VERSION_NAME)
+            JSONObject(body)
+        } finally {
+            conn.disconnect()
+        }
+    }
+
+    private fun fetchFirstReleaseFromList(endpoint: String): JSONObject? {
+        val conn =
+            (URL(endpoint).openConnection() as HttpURLConnection).apply {
+                connectTimeout = 10_000
+                readTimeout = 10_000
+                setRequestProperty("Accept", "application/vnd.github+json")
+                setRequestProperty("User-Agent", "Foxio-Android")
             }
-            val notes = json.optString("body")
-            val jsonAssets = json.optJSONArray("assets")
-            val assets =
-                buildList {
-                    if (jsonAssets != null) {
-                        for (i in 0 until jsonAssets.length()) {
-                            val obj = jsonAssets.getJSONObject(i)
-                            add(
-                                ReleaseAsset(
-                                    name = obj.optString("name"),
-                                    downloadUrl = obj.optString("browser_download_url"),
-                                    sizeBytes = obj.optLong("size"),
-                                ),
-                            )
-                        }
-                    }
+        return try {
+            val code = conn.responseCode
+            if (code == 404) return null
+            if (code !in 200..299) error("GitHub returned HTTP $code")
+            val body = conn.inputStream.bufferedReader().use { it.readText() }
+            val arr = org.json.JSONArray(body)
+            for (i in 0 until arr.length()) {
+                val item = arr.getJSONObject(i)
+                if (!item.optBoolean("draft", false)) {
+                    return item
                 }
-            val picked =
-                FoxioUpdateVerifier.selectBestAsset(assets, Build.SUPPORTED_ABIS.toList())
-                    ?: return FoxioUpdateState.Failed("No compatible APK asset found in release $tag.")
-            if (!FoxioUpdateVerifier.isAllowedDownloadUrl(picked.downloadUrl)) {
-                return FoxioUpdateState.Failed("Untrusted download host for ${picked.name}.")
             }
-            val expectedSha = FoxioUpdateVerifier.extractSha256ForAsset(notes, picked.name)
-            if (expectedSha.isNullOrBlank()) {
-                return FoxioUpdateState.Failed("Release $tag is missing required SHA-256 checksum for ${picked.name}.")
-            }
-            FoxioUpdateState.UpdateAvailable(
-                latestVersion = tag,
-                notes = notes,
-                sizeBytes = picked.sizeBytes,
-                downloadUrl = picked.downloadUrl,
-                expectedSha256 = expectedSha,
-            )
+            null
         } finally {
             conn.disconnect()
         }
@@ -243,8 +281,8 @@ class AndroidFoxioUpdaterBridge(
     override fun downloadAndVerify() {
         val current = _state.value as? FoxioUpdateState.UpdateAvailable ?: return
         val expectedSha = current.expectedSha256
-        if (expectedSha.isNullOrBlank() || !FoxioUpdateVerifier.isAllowedDownloadUrl(current.downloadUrl)) {
-            _state.value = FoxioUpdateState.Failed("Missing checksum or untrusted download URL.")
+        if (!FoxioUpdateVerifier.isAllowedDownloadUrl(current.downloadUrl)) {
+            _state.value = FoxioUpdateState.Failed("Untrusted download URL.")
             return
         }
         downloadJob?.cancel()
@@ -282,9 +320,12 @@ class AndroidFoxioUpdaterBridge(
                             return@launch
                         }
 
-                        val shaOk = FoxioUpdateVerifier.verifyAndCleanupOnMismatch(targetApk, expectedSha)
-                        if (!shaOk) {
-                            return@runCatching FoxioUpdateState.Failed("SHA-256 verification failed. Deleted file.")
+                        val hasExpectedSha = !expectedSha.isNullOrBlank()
+                        if (hasExpectedSha) {
+                            val shaOk = FoxioUpdateVerifier.verifyAndCleanupOnMismatch(targetApk, expectedSha!!)
+                            if (!shaOk) {
+                                return@runCatching FoxioUpdateState.Failed("SHA-256 verification failed. Deleted file.")
+                            }
                         }
 
                         if (!verifyApkIdentity(targetApk)) {
@@ -295,6 +336,7 @@ class AndroidFoxioUpdaterBridge(
                         FoxioUpdateState.ReadyToInstall(
                             apkPath = targetApk.absolutePath,
                             version = current.latestVersion,
+                            shaVerified = hasExpectedSha,
                         )
                     }.getOrElse { err ->
                         if (targetApk.exists()) targetApk.delete()

@@ -112,4 +112,26 @@ class FoxioUpdateCheckerTest {
         assertFalse(FoxioUpdateVerifier.isAllowedDownloadUrl("http://github.com/Axi0n-dev/foxio/releases/download/v1.0/foxio.apk"))
         assertFalse(FoxioUpdateVerifier.isAllowedDownloadUrl("https://evil.example.com/foxio.apk"))
     }
+
+    @Test
+    fun `extractSha256ForAsset reads github asset digest field and release notes`() {
+        val sampleHex = "a".repeat(64)
+        assertEquals(
+            sampleHex,
+            FoxioUpdateVerifier.extractSha256ForAsset(
+                releaseBody = "",
+                assetName = "foxio.apk",
+                assetDigestField = "sha256:$sampleHex",
+            ),
+        )
+        val notesHex = "b".repeat(64)
+        assertEquals(
+            notesHex,
+            FoxioUpdateVerifier.extractSha256ForAsset(
+                releaseBody = "SHA-256: $notesHex",
+                assetName = "foxio.apk",
+                assetDigestField = null,
+            ),
+        )
+    }
 }

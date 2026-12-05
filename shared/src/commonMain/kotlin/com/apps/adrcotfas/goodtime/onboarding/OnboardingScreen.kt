@@ -93,7 +93,7 @@ fun OnboardingScreen(
     viewModel: MainViewModel = koinViewModel(),
     blockerBridge: BlockerBridge = koinInject(),
 ) {
-    val pages = OnboardingPage.pages
+    val pages = if (isFoxio()) emptyList() else OnboardingPage.pages
     val totalPageCount = pages.size + 1
     val pagerState = rememberPagerState(pageCount = { totalPageCount })
     val coroutineScope = rememberCoroutineScope()
@@ -219,16 +219,18 @@ fun OnboardingScreen(
                 }
             }
 
-            PageIndicator(
-                modifier =
-                Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(32.dp),
-                pageCount = totalPageCount,
-                currentPage = pagerState.currentPage,
-                color = MaterialTheme.colorScheme.surfaceVariant,
-                selectionColor = MaterialTheme.colorScheme.onSurface,
-            )
+            if (totalPageCount > 1) {
+                PageIndicator(
+                    modifier =
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(32.dp),
+                    pageCount = totalPageCount,
+                    currentPage = pagerState.currentPage,
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    selectionColor = MaterialTheme.colorScheme.onSurface,
+                )
+            }
         }
     }
 }

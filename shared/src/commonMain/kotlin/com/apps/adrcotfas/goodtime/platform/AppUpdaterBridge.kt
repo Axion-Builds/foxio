@@ -40,6 +40,7 @@ sealed interface FoxioUpdateState {
     data class ReadyToInstall(
         val apkPath: String,
         val version: String,
+        val shaVerified: Boolean = true,
     ) : FoxioUpdateState
 
     data class Failed(val message: String) : FoxioUpdateState

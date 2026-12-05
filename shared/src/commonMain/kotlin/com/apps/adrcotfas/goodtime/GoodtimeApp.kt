@@ -17,6 +17,12 @@
  */
 package com.apps.adrcotfas.goodtime
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -203,6 +209,22 @@ fun GoodtimeApp(
                 NavHost(
                     navController = navController,
                     startDestination = startDestination,
+                    enterTransition = {
+                        fadeIn(tween(240, easing = FastOutSlowInEasing)) +
+                            slideInHorizontally(tween(260, easing = FastOutSlowInEasing)) { it / 16 }
+                    },
+                    exitTransition = {
+                        fadeOut(tween(180, easing = FastOutSlowInEasing)) +
+                            slideOutHorizontally(tween(240, easing = FastOutSlowInEasing)) { -it / 24 }
+                    },
+                    popEnterTransition = {
+                        fadeIn(tween(240, easing = FastOutSlowInEasing)) +
+                            slideInHorizontally(tween(260, easing = FastOutSlowInEasing)) { -it / 16 }
+                    },
+                    popExitTransition = {
+                        fadeOut(tween(180, easing = FastOutSlowInEasing)) +
+                            slideOutHorizontally(tween(240, easing = FastOutSlowInEasing)) { it / 16 }
+                    },
                 ) {
                     goodtimeNavGraph(
                         navController = navController,

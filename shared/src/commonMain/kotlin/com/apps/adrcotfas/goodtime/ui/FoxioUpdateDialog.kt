@@ -86,7 +86,7 @@ fun FoxioUpdateDialog(
 
                     is FoxioUpdateState.Downloading -> {
                         val pct = (state.progress * 100).toInt().coerceIn(0, 100)
-                        Text("Downloading & verifying SHA-256 ($pct%)…", fontSize = 13.5.sp, color = palette.muted)
+                        Text("Downloading & verifying APK ($pct%)…", fontSize = 13.5.sp, color = palette.muted)
                         LinearProgressIndicator(
                             progress = { state.progress.coerceIn(0f, 1f) },
                             modifier = Modifier.fillMaxWidth(),
@@ -94,8 +94,14 @@ fun FoxioUpdateDialog(
                     }
 
                     is FoxioUpdateState.ReadyToInstall -> {
+                        val msg =
+                            if (state.shaVerified) {
+                                "SHA-256 checksum & package signature verified for ${state.version}."
+                            } else {
+                                "Package ID & signing certificate verified for ${state.version}."
+                            }
                         Text(
-                            "APK integrity & package signature verified for ${state.version}.",
+                            msg,
                             fontSize = 13.5.sp,
                             color = palette.muted,
                         )

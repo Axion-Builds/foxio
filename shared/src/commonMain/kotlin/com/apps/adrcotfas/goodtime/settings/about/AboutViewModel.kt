@@ -25,8 +25,12 @@ class AboutViewModel(
     private val urlOpener: UrlOpener,
     private val feedbackHelper: FeedbackHelper,
 ) : ViewModel() {
-    fun openSourceCode() {
-        urlOpener.openUrl(REPO_URL)
+    fun openSourceCode(isFoxio: Boolean = false) {
+        urlOpener.openUrl(if (isFoxio) FOXIO_REPO_URL else REPO_URL)
+    }
+
+    fun openFoxioIssues() {
+        urlOpener.openUrl(FOXIO_ISSUES_URL)
     }
 
     fun openTranslationPage() {
@@ -44,6 +48,8 @@ class AboutViewModel(
     companion object {
         const val GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.apps.adrcotfas.goodtime"
         const val REPO_URL = "https://github.com/adrcotfas/goodtime"
+        const val FOXIO_REPO_URL = "https://github.com/Axion-Builds/foxio"
+        const val FOXIO_ISSUES_URL = "https://github.com/Axion-Builds/foxio/issues"
         const val TRANSLATE_URL = "https://crowdin.com/project/goodtime"
     }
 }

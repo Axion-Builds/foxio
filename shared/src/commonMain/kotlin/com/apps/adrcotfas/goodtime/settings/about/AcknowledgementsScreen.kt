@@ -28,6 +28,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
+import com.apps.adrcotfas.goodtime.platform.isFoxio
 import com.apps.adrcotfas.goodtime.ui.BetterListItem
 import com.apps.adrcotfas.goodtime.ui.TopBar
 import goodtime_productivity.shared.generated.resources.Res
@@ -69,6 +71,16 @@ fun AcknowledgementsScreen(onNavigateBack: () -> Boolean) {
                     viewModel.openThirdTime()
                 },
             )
+            if (isFoxio()) {
+                val uriHandler = LocalUriHandler.current
+                BetterListItem(
+                    title = "Goodtime Productivity (GPLv3 Engine)",
+                    subtitle = "Core timer & session engine foundation by Adrian Cotfas",
+                    onClick = {
+                        uriHandler.openUri("https://github.com/adrcotfas/goodtime")
+                    },
+                )
+            }
         }
     }
 }

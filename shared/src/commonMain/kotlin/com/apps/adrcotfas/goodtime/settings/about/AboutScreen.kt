@@ -34,6 +34,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.apps.adrcotfas.goodtime.main.MainViewModel
+import com.apps.adrcotfas.goodtime.platform.isFoxio
 import com.apps.adrcotfas.goodtime.ui.IconListItem
 import com.apps.adrcotfas.goodtime.ui.SubtleHorizontalDivider
 import com.apps.adrcotfas.goodtime.ui.TopBar
@@ -88,9 +89,10 @@ fun AboutScreen(
         ) {
             IconListItem(
                 title = stringResource(Res.string.about_source_code),
+                subtitle = if (isFoxio()) "github.com/Axion-Builds/foxio" else null,
                 icon = { Icon(EvaIcons.Outline.Github, contentDescription = "GitHub") },
                 onClick = {
-                    aboutViewModel.openSourceCode()
+                    aboutViewModel.openSourceCode(isFoxio = isFoxio())
                 },
             )
             IconListItem(
@@ -154,33 +156,39 @@ fun AboutScreen(
                     )
                 },
                 onClick = {
-                    aboutViewModel.sendFeedback()
+                    if (isFoxio()) {
+                        aboutViewModel.openFoxioIssues()
+                    } else {
+                        aboutViewModel.sendFeedback()
+                    }
                 },
             )
-            IconListItem(
-                title = stringResource(Res.string.about_translate_this_app),
-                icon = {
-                    Icon(
-                        EvaIcons.Outline.Globe,
-                        contentDescription = stringResource(Res.string.about_translate_this_app),
-                    )
-                },
-                onClick = {
-                    aboutViewModel.openTranslationPage()
-                },
-            )
-            IconListItem(
-                title = stringResource(Res.string.about_rate_this_app),
-                icon = {
-                    Icon(
-                        EvaIcons.Outline.Star,
-                        contentDescription = stringResource(Res.string.about_rate_this_app),
-                    )
-                },
-                onClick = {
-                    aboutViewModel.openGooglePlay()
-                },
-            )
+            if (!isFoxio()) {
+                IconListItem(
+                    title = stringResource(Res.string.about_translate_this_app),
+                    icon = {
+                        Icon(
+                            EvaIcons.Outline.Globe,
+                            contentDescription = stringResource(Res.string.about_translate_this_app),
+                        )
+                    },
+                    onClick = {
+                        aboutViewModel.openTranslationPage()
+                    },
+                )
+                IconListItem(
+                    title = stringResource(Res.string.about_rate_this_app),
+                    icon = {
+                        Icon(
+                            EvaIcons.Outline.Star,
+                            contentDescription = stringResource(Res.string.about_rate_this_app),
+                        )
+                    },
+                    onClick = {
+                        aboutViewModel.openGooglePlay()
+                    },
+                )
+            }
         }
     }
 }
