@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
@@ -40,6 +41,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
@@ -47,8 +49,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -57,14 +61,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.backhandler.BackHandler
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.apps.adrcotfas.goodtime.billing.ProScreen
 import com.apps.adrcotfas.goodtime.common.isPortrait
+import com.apps.adrcotfas.goodtime.data.foxio.FoxioBlockerSettings
 import com.apps.adrcotfas.goodtime.main.MainViewModel
+import com.apps.adrcotfas.goodtime.platform.BlockerBridge
+import com.apps.adrcotfas.goodtime.platform.InstalledAppInfo
 import com.apps.adrcotfas.goodtime.platform.isFDroid
+import com.apps.adrcotfas.goodtime.ui.LocalFoxioPalette
 import goodtime_productivity.shared.generated.resources.Res
 import goodtime_productivity.shared.generated.resources.intro1
 import goodtime_productivity.shared.generated.resources.intro1_desc1
@@ -73,18 +83,42 @@ import goodtime_productivity.shared.generated.resources.intro1_title
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
-fun OnboardingScreen(viewModel: MainViewModel = koinViewModel()) {
+fun OnboardingScreen(
+    viewModel: MainViewModel = koinViewModel(),
+    blockerBridge: BlockerBridge = koinInject(),
+) {
     val pages = OnboardingPage.pages
-    val pagerState = rememberPagerState(pageCount = { pages.size })
+    val totalPageCount = pages.size + 1
+    val pagerState = rememberPagerState(pageCount = { totalPageCount })
     val coroutineScope = rememberCoroutineScope()
 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var showPro by rememberSaveable { mutableStateOf(false) }
-    val finish = { viewModel.setShowOnboarding(false) }
+    var installedApps by remember { mutableStateOf<List<InstalledAppInfo>>(emptyList()) }
+    var selectedDistractions by remember { mutableStateOf(FoxioBlockerSettings.DEFAULT_DISTRACTING_PACKAGES) }
+
+    LaunchedEffect(Unit) {
+        val loaded = blockerBridge.getInstalledUserApps()
+        installedApps =
+            loaded.ifEmpty {
+                listOf(
+                    InstalledAppInfo("com.instagram.android", "Instagram"),
+                    InstalledAppInfo("com.google.android.youtube", "YouTube"),
+                    InstalledAppInfo("com.twitter.android", "X"),
+                    InstalledAppInfo("com.reddit.frontpage", "Reddit"),
+                )
+            }
+    }
+
+    val finish = {
+        viewModel.saveOnboardingDistractingPackages(selectedDistractions)
+        viewModel.setShowOnboarding(false)
+    }
 
     if (showPro) {
         BackHandler { finish() }
@@ -117,21 +151,36 @@ fun OnboardingScreen(viewModel: MainViewModel = koinViewModel()) {
                 HorizontalPager(
                     state = pagerState,
                 ) { page ->
-                    OnboardingPage(
-                        title = stringResource(pages[page].title),
-                        description1 = stringResource(pages[page].description1),
-                        description2 = stringResource(pages[page].description2),
-                        image = {
-                            Image(
-                                painter = painterResource(pages[page].image),
-                                contentDescription = stringResource(pages[page].title),
-                            )
-                        },
-                    )
+                    if (page < pages.size) {
+                        OnboardingPage(
+                            title = stringResource(pages[page].title),
+                            description1 = stringResource(pages[page].description1),
+                            description2 = stringResource(pages[page].description2),
+                            image = {
+                                Image(
+                                    painter = painterResource(pages[page].image),
+                                    contentDescription = stringResource(pages[page].title),
+                                )
+                            },
+                        )
+                    } else {
+                        DistractingAppsOnboardingPage(
+                            apps = installedApps,
+                            selectedPackages = selectedDistractions,
+                            onToggle = { pkg ->
+                                selectedDistractions =
+                                    if (pkg in selectedDistractions) {
+                                        selectedDistractions - pkg
+                                    } else {
+                                        selectedDistractions + pkg
+                                    }
+                            },
+                        )
+                    }
                 }
             }
 
-            val isLastPage = pagerState.currentPage == pages.lastIndex
+            val isLastPage = pagerState.currentPage == totalPageCount - 1
 
             FloatingActionButton(
                 modifier =
@@ -174,11 +223,55 @@ fun OnboardingScreen(viewModel: MainViewModel = koinViewModel()) {
                 Modifier
                     .align(Alignment.BottomCenter)
                     .padding(32.dp),
-                pageCount = pages.size,
+                pageCount = totalPageCount,
                 currentPage = pagerState.currentPage,
                 color = MaterialTheme.colorScheme.surfaceVariant,
                 selectionColor = MaterialTheme.colorScheme.onSurface,
             )
+        }
+    }
+}
+
+@Composable
+private fun DistractingAppsOnboardingPage(
+    apps: List<InstalledAppInfo>,
+    selectedPackages: Set<String>,
+    onToggle: (String) -> Unit,
+) {
+    val palette = LocalFoxioPalette.current
+    Column(
+        modifier = Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 20.dp),
+    ) {
+        Text(
+            text = "What distracts you most?",
+            fontSize = 22.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = palette.foreground,
+        )
+        Text(
+            text = "Foxio keeps these apps locked during active or paused Focus sessions.",
+            fontSize = 14.sp,
+            color = palette.muted,
+            modifier = Modifier.padding(top = 6.dp, bottom = 16.dp),
+        )
+        LazyColumn(modifier = Modifier.weight(1f).padding(bottom = 72.dp)) {
+            items(apps.size) { index ->
+                val app = apps[index]
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(app.appName, fontSize = 15.sp, fontWeight = FontWeight.Medium, color = palette.foreground)
+                        Text(app.packageName, fontSize = 11.5.sp, color = palette.muted)
+                    }
+                    Checkbox(
+                        checked = app.packageName in selectedPackages,
+                        onCheckedChange = { onToggle(app.packageName) },
+                    )
+                }
+            }
         }
     }
 }

@@ -55,6 +55,12 @@ data object UserInterfaceDest
 data object TimerDurationsDest
 
 @Serializable
+data object FoxioDisplayBehaviorDest
+
+@Serializable
+data object FoxioBlockerSettingsDest
+
+@Serializable
 data object NotificationSettingsDest
 
 @Serializable

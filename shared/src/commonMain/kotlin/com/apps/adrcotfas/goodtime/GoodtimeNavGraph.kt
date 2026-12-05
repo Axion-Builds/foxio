@@ -33,6 +33,8 @@ import com.apps.adrcotfas.goodtime.main.AddEditLabelDest
 import com.apps.adrcotfas.goodtime.main.ArchivedLabelsDest
 import com.apps.adrcotfas.goodtime.main.BackupDest
 import com.apps.adrcotfas.goodtime.main.BlockDest
+import com.apps.adrcotfas.goodtime.main.FoxioBlockerSettingsDest
+import com.apps.adrcotfas.goodtime.main.FoxioDisplayBehaviorDest
 import com.apps.adrcotfas.goodtime.main.FoxioNavTab
 import com.apps.adrcotfas.goodtime.main.LabelsDest
 import com.apps.adrcotfas.goodtime.main.LicensesDest
@@ -47,6 +49,8 @@ import com.apps.adrcotfas.goodtime.main.StatsDest
 import com.apps.adrcotfas.goodtime.main.TimerDurationsDest
 import com.apps.adrcotfas.goodtime.main.UserInterfaceDest
 import com.apps.adrcotfas.goodtime.onboarding.OnboardingScreen
+import com.apps.adrcotfas.goodtime.settings.FoxioBlockerSettingsSubScreen
+import com.apps.adrcotfas.goodtime.settings.FoxioDisplayBehaviorSubScreen
 import com.apps.adrcotfas.goodtime.settings.SettingsScreen
 import com.apps.adrcotfas.goodtime.settings.about.AboutScreen
 import com.apps.adrcotfas.goodtime.settings.about.AcknowledgementsScreen
@@ -149,6 +153,29 @@ fun NavGraphBuilder.goodtimeNavGraph(
             onNavigateToDefaultLabel = {
                 navController.navigate(TimerDurationsDest)
             },
+            onNavigateToDisplayBehavior = {
+                navController.navigate(FoxioDisplayBehaviorDest)
+            },
+            onNavigateToBlockerSettings = {
+                navController.navigate(FoxioBlockerSettingsDest)
+            },
+            onNavigateToBackup = {
+                navController.navigate(BackupDest)
+            },
+            onNavigateToAbout = {
+                navController.navigate(AboutDest)
+            },
+            onCheckUpdates = onUpdateClicked ?: {},
+            onNavigateBack = navController::popBackStack2,
+        )
+    }
+    composable<FoxioDisplayBehaviorDest> {
+        FoxioDisplayBehaviorSubScreen(
+            onNavigateBack = navController::popBackStack2,
+        )
+    }
+    composable<FoxioBlockerSettingsDest> {
+        FoxioBlockerSettingsSubScreen(
             onNavigateBack = navController::popBackStack2,
         )
     }

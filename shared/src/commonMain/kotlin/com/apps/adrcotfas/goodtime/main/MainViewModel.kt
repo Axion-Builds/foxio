@@ -119,6 +119,22 @@ class MainViewModel(
         }
     }
 
+    fun saveOnboardingDistractingPackages(packages: Set<String>) {
+        viewModelScope.launch {
+            val cleaned =
+                packages.asSequence().map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+            settingsRepository.update { current ->
+                current.copy(
+                    foxioBlocker =
+                    current.foxioBlocker.copy(
+                        distractingPackages = cleaned,
+                        onboardingPackagesSelected = true,
+                    ),
+                )
+            }
+        }
+    }
+
     fun setShowTutorial(show: Boolean) {
         viewModelScope.launch {
             settingsRepository.update { it.copy(showTutorial = show) }

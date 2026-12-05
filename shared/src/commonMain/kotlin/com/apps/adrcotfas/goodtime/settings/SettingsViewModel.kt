@@ -20,6 +20,8 @@ package com.apps.adrcotfas.goodtime.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.apps.adrcotfas.goodtime.common.TimeFormatProvider
+import com.apps.adrcotfas.goodtime.data.foxio.FoxioAppearanceSettings
+import com.apps.adrcotfas.goodtime.data.foxio.FoxioBlockerSettings
 import com.apps.adrcotfas.goodtime.data.local.LocalDataRepository
 import com.apps.adrcotfas.goodtime.data.model.Label
 import com.apps.adrcotfas.goodtime.data.settings.AppSettings
@@ -364,6 +366,20 @@ class SettingsViewModel(
                 _uiState.update {
                     it.copy(lockedTimerStyle = it.lockedTimerStyle.copy(showStreak = showStreak))
                 }
+            }
+        }
+    }
+
+    fun updateFoxioAppearance(transform: (FoxioAppearanceSettings) -> FoxioAppearanceSettings) {
+        viewModelScope.launch {
+            settingsRepository.update { it.copy(foxioAppearance = transform(it.foxioAppearance)) }
+        }
+    }
+
+    fun updateFoxioBlocker(transform: (FoxioBlockerSettings) -> FoxioBlockerSettings) {
+        viewModelScope.launch {
+            settingsRepository.update {
+                it.copy(foxioBlocker = FoxioSettingsRules.clampBlocker(transform(it.foxioBlocker)))
             }
         }
     }
