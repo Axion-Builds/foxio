@@ -22,11 +22,24 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.RoomDatabaseConstructor
 import androidx.sqlite.SQLiteDriver
+import com.apps.adrcotfas.goodtime.data.foxio.DailyAppUsageEntity
+import com.apps.adrcotfas.goodtime.data.foxio.FoxioDao
+import com.apps.adrcotfas.goodtime.data.foxio.ShieldEventEntity
+import com.apps.adrcotfas.goodtime.data.foxio.StudyChannelEntity
+import com.apps.adrcotfas.goodtime.data.foxio.TokenWalletEntity
 import com.apps.adrcotfas.goodtime.data.local.migrations.MIGRATIONS
 
 @Database(
-    entities = [LocalLabel::class, LocalSession::class, LocalTimerProfile::class],
-    version = 9,
+    entities = [
+        LocalLabel::class,
+        LocalSession::class,
+        LocalTimerProfile::class,
+        TokenWalletEntity::class,
+        DailyAppUsageEntity::class,
+        ShieldEventEntity::class,
+        StudyChannelEntity::class,
+    ],
+    version = 11,
     exportSchema = true,
 )
 @ConstructedBy(ProductivityDatabaseConstructor::class)
@@ -36,6 +49,8 @@ abstract class ProductivityDatabase : RoomDatabase() {
     abstract fun sessionsDao(): SessionDao
 
     abstract fun timerProfileDao(): TimerProfileDao
+
+    abstract fun foxioDao(): FoxioDao
 }
 
 // The Room compiler generates the `actual` implementations.

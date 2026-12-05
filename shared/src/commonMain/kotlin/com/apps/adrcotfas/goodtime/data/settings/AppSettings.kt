@@ -17,6 +17,8 @@
  */
 package com.apps.adrcotfas.goodtime.data.settings
 
+import com.apps.adrcotfas.goodtime.data.foxio.FoxioAppearanceSettings
+import com.apps.adrcotfas.goodtime.data.foxio.FoxioBlockerSettings
 import com.apps.adrcotfas.goodtime.data.model.Label
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalTime
@@ -64,6 +66,8 @@ data class AppSettings(
     val lastDismissedUpdateVersionCode: Long = 0,
     val persistedTimerState: PersistedTimerState? = null,
     val dndOwnedByApp: Boolean = false,
+    val foxioAppearance: FoxioAppearanceSettings = FoxioAppearanceSettings(),
+    val foxioBlocker: FoxioBlockerSettings = FoxioBlockerSettings(),
 )
 
 enum class NotificationPermissionState {

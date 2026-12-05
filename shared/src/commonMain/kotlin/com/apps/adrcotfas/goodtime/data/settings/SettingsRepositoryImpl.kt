@@ -28,6 +28,8 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import co.touchlab.kermit.Logger
+import com.apps.adrcotfas.goodtime.data.foxio.FoxioAppearanceSettings
+import com.apps.adrcotfas.goodtime.data.foxio.FoxioBlockerSettings
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -74,6 +76,8 @@ class SettingsRepositoryImpl(
         val backupSettingsKey = stringPreferencesKey("backupSettingsKey")
         val lastDismissedUpdateVersionCodeKey = longPreferencesKey("lastDismissedUpdateVersionCodeKey")
         val persistedTimerStateKey = stringPreferencesKey("persistedTimerStateKey")
+        val foxioAppearanceKey = stringPreferencesKey("foxioAppearanceKey")
+        val foxioBlockerKey = stringPreferencesKey("foxioBlockerKey")
     }
 
     override val settings: Flow<AppSettings> =
@@ -139,6 +143,8 @@ class SettingsRepositoryImpl(
             lastDismissedUpdateVersionCode =
             this[Keys.lastDismissedUpdateVersionCodeKey] ?: default.lastDismissedUpdateVersionCode,
             persistedTimerState = decode(Keys.persistedTimerStateKey),
+            foxioAppearance = decode(Keys.foxioAppearanceKey) ?: default.foxioAppearance,
+            foxioBlocker = (decode<FoxioBlockerSettings>(Keys.foxioBlockerKey) ?: default.foxioBlocker).validated(),
         )
     }
 
@@ -194,5 +200,7 @@ class SettingsRepositoryImpl(
         putJson(Keys.backupSettingsKey) { backupSettings }
         put(Keys.lastDismissedUpdateVersionCodeKey) { lastDismissedUpdateVersionCode }
         putJson(Keys.persistedTimerStateKey) { persistedTimerState }
+        putJson(Keys.foxioAppearanceKey) { foxioAppearance }
+        putJson(Keys.foxioBlockerKey) { foxioBlocker.validated() }
     }
 }

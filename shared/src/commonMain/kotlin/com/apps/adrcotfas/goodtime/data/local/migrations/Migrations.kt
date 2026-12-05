@@ -371,6 +371,62 @@ val MIGRATION_9_10: Migration =
             connection.execSQL("PRAGMA foreign_keys=on;")
         }
     }
+
+val MIGRATION_10_11: Migration =
+    object : Migration(10, 11) {
+        override fun migrate(connection: SQLiteConnection) {
+            connection.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `foxioTokenWallet` (
+                    `id` INTEGER NOT NULL,
+                    `balance` INTEGER NOT NULL DEFAULT 0,
+                    `remainderFocusSec` INTEGER NOT NULL DEFAULT 0,
+                    `unlockStartedElapsedMs` INTEGER NOT NULL DEFAULT 0,
+                    `unlockDurationMs` INTEGER NOT NULL DEFAULT 300000,
+                    PRIMARY KEY(`id`)
+                )
+                """.trimIndent(),
+            )
+            connection.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `foxioDailyAppUsage` (
+                    `dateIso` TEXT NOT NULL,
+                    `packageName` TEXT NOT NULL,
+                    `appName` TEXT NOT NULL,
+                    `wastedMinutes` INTEGER NOT NULL DEFAULT 0,
+                    `blockedCount` INTEGER NOT NULL DEFAULT 0,
+                    PRIMARY KEY(`dateIso`, `packageName`)
+                )
+                """.trimIndent(),
+            )
+            connection.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `foxioShieldEvent` (
+                    `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    `timestampMs` INTEGER NOT NULL,
+                    `packageName` TEXT NOT NULL,
+                    `appName` TEXT NOT NULL,
+                    `eventType` TEXT NOT NULL,
+                    `detail` TEXT NOT NULL DEFAULT ''
+                )
+                """.trimIndent(),
+            )
+            connection.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_foxioShieldEvent_timestampMs` ON `foxioShieldEvent` (`timestampMs`)",
+            )
+            connection.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `foxioStudyChannel` (
+                    `channelKey` TEXT NOT NULL,
+                    `displayName` TEXT NOT NULL,
+                    `addedAtMs` INTEGER NOT NULL,
+                    PRIMARY KEY(`channelKey`)
+                )
+                """.trimIndent(),
+            )
+        }
+    }
+
 val MIGRATIONS =
     arrayOf(
         MIGRATION_1_2,
@@ -382,4 +438,5 @@ val MIGRATIONS =
         MIGRATION_7_8,
         MIGRATION_8_9,
         MIGRATION_9_10,
+        MIGRATION_10_11,
     )

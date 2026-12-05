@@ -27,6 +27,9 @@ import co.touchlab.kermit.platformLogWriter
 import com.apps.adrcotfas.goodtime.bl.FinishedSessionsHandler
 import com.apps.adrcotfas.goodtime.bl.TimeProvider
 import com.apps.adrcotfas.goodtime.bl.createTimeProvider
+import com.apps.adrcotfas.goodtime.data.foxio.FoxioRepository
+import com.apps.adrcotfas.goodtime.data.foxio.FoxioRepositoryImpl
+import com.apps.adrcotfas.goodtime.data.local.DatabaseHolder
 import com.apps.adrcotfas.goodtime.data.local.LocalDataRepository
 import com.apps.adrcotfas.goodtime.data.local.LocalDataRepositoryImpl
 import com.apps.adrcotfas.goodtime.data.local.ProductivityDatabase
@@ -90,6 +93,12 @@ fun coreModule(isDebug: Boolean) = module {
     }
     single<TimeProvider> {
         createTimeProvider()
+    }
+    single<FoxioRepository> {
+        FoxioRepositoryImpl(
+            databaseHolder = get<DatabaseHolder>(),
+            timeProvider = get<TimeProvider>(),
+        )
     }
 
     single<FinishedSessionsHandler> {
