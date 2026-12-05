@@ -1,7 +1,7 @@
 [versions]
 
-app-version-name = "3.4.0"
-app-version-code = "368"
+app-version-name = "3.4.1"
+app-version-code = "369"
 kmp-app-version = "1.0.2"
 
 acra = "5.14.2"

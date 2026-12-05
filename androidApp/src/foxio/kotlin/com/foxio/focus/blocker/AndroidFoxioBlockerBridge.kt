@@ -41,6 +41,7 @@ import com.apps.adrcotfas.goodtime.platform.InstalledAppInfo
 import com.foxio.focus.overlay.FloatingTimerPillService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -58,6 +59,11 @@ class AndroidFoxioBlockerBridge(
     private val ioScope: CoroutineScope,
 ) : BlockerBridge {
     private var observerStarted = false
+    private val isAppForeground = MutableStateFlow(true)
+
+    override fun setAppForeground(inForeground: Boolean) {
+        isAppForeground.value = inForeground
+    }
 
     override fun syncMonitoringState() {
         if (!observerStarted) {
@@ -71,13 +77,15 @@ class AndroidFoxioBlockerBridge(
             combine(
                 timerManager.timerData,
                 settingsRepository.settings,
-            ) { data, settings -> data to settings }
-                .distinctUntilChanged { (aData, aSet), (bData, bSet) ->
-                    aData.runtime.state == bData.runtime.state &&
+                isAppForeground,
+            ) { data, settings, inForeground -> Triple(data, settings, inForeground) }
+                .distinctUntilChanged { (aData, aSet, aFg), (bData, bSet, bFg) ->
+                    aFg == bFg &&
+                        aData.runtime.state == bData.runtime.state &&
                         aData.runtime.type == bData.runtime.type &&
                         aSet.foxioBlocker == bSet.foxioBlocker &&
                         aSet.foxioAppearance.floatingPillEnabled == bSet.foxioAppearance.floatingPillEnabled
-                }.collectLatest { (data, settings) ->
+                }.collectLatest { (data, settings, inForeground) ->
                     val blockerSettings = settings.foxioBlocker
 
                     val shouldBlock =
@@ -98,7 +106,8 @@ class AndroidFoxioBlockerBridge(
                     }
 
                     val showPill =
-                        settings.foxioAppearance.floatingPillEnabled &&
+                        !inForeground &&
+                            settings.foxioAppearance.floatingPillEnabled &&
                             Settings.canDrawOverlays(context) &&
                             data.runtime.state.isActive
                     if (showPill) {

@@ -96,7 +96,7 @@ object HomeChromePolicy {
     ): HomeChromeState {
         val isRunning = isActive && !isPaused
         return HomeChromeState(
-            showCorners = !isRunning,
+            showCorners = !isRunning && !barHiddenByTap,
             showBottomNav = !isRunning && !barHiddenByTap,
             showTagAboveClock = isActive,
             aboveClockLabel = if (isBreak) "Break" else activeTagName,

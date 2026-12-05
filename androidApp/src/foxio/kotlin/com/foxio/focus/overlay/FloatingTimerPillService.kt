@@ -159,6 +159,14 @@ class FloatingTimerPillService :
         var touchX = 0f
         var touchY = 0f
         var moved = false
+        var dismissedByLongPress = false
+        val longPressHideRunnable =
+            Runnable {
+                if (!moved) {
+                    dismissedByLongPress = true
+                    stopSelf()
+                }
+            }
 
         container.setOnTouchListener { _, event ->
             when (event.action) {
@@ -168,13 +176,19 @@ class FloatingTimerPillService :
                     touchX = event.rawX
                     touchY = event.rawY
                     moved = false
+                    dismissedByLongPress = false
+                    handler.removeCallbacks(longPressHideRunnable)
+                    handler.postDelayed(longPressHideRunnable, 450L)
                     true
                 }
 
                 MotionEvent.ACTION_MOVE -> {
                     val dx = (event.rawX - touchX).toInt()
                     val dy = (event.rawY - touchY).toInt()
-                    if (abs(dx) > touchSlop || abs(dy) > touchSlop) moved = true
+                    if (abs(dx) > touchSlop || abs(dy) > touchSlop) {
+                        moved = true
+                        handler.removeCallbacks(longPressHideRunnable)
+                    }
                     val metrics = resources.displayMetrics
                     val maxX = (metrics.widthPixels - container.width).coerceAtLeast(0)
                     val maxY = (metrics.heightPixels - container.height).coerceAtLeast(0)
@@ -185,13 +199,19 @@ class FloatingTimerPillService :
                 }
 
                 MotionEvent.ACTION_UP -> {
-                    if (!moved) {
+                    handler.removeCallbacks(longPressHideRunnable)
+                    if (!moved && !dismissedByLongPress) {
                         startActivity(
                             Intent(this@FloatingTimerPillService, MainActivity::class.java).apply {
                                 this.flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_NEW_TASK
                             },
                         )
                     }
+                    true
+                }
+
+                MotionEvent.ACTION_CANCEL -> {
+                    handler.removeCallbacks(longPressHideRunnable)
                     true
                 }
 

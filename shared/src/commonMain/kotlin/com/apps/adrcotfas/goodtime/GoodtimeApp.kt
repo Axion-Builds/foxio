@@ -51,6 +51,7 @@ import com.apps.adrcotfas.goodtime.main.MainViewModel
 import com.apps.adrcotfas.goodtime.main.OnboardingDest
 import com.apps.adrcotfas.goodtime.main.route
 import com.apps.adrcotfas.goodtime.platform.AppUpdaterBridge
+import com.apps.adrcotfas.goodtime.platform.BlockerBridge
 import com.apps.adrcotfas.goodtime.platform.PlatformContext
 import com.apps.adrcotfas.goodtime.platform.configureSystemBars
 import com.apps.adrcotfas.goodtime.platform.isFoxio
@@ -86,6 +87,7 @@ fun GoodtimeApp(
     val coroutineScope = rememberCoroutineScope()
     val timerForegroundMonitor: TimerForegroundMonitor = koinInject()
     val appUpdaterBridge: AppUpdaterBridge = koinInject()
+    val blockerBridge: BlockerBridge = koinInject()
     val updateState by appUpdaterBridge.state.collectAsStateWithLifecycle()
 
     val uiState by mainViewModel.uiState.collectAsStateWithLifecycle()
@@ -137,8 +139,10 @@ fun GoodtimeApp(
 
     LifecycleResumeEffect(Unit) {
         timerForegroundMonitor.onBringToForeground(coroutineScope)
+        blockerBridge.setAppForeground(true)
         onPauseOrDispose {
             timerForegroundMonitor.onSendToBackground()
+            blockerBridge.setAppForeground(false)
         }
     }
 

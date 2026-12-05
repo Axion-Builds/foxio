@@ -83,6 +83,7 @@ class HomeUiVisibilityTest {
                 barHiddenByTap = true,
             )
         assertFalse(hiddenNav.showBottomNav)
+        assertFalse(hiddenNav.showCorners)
     }
 
     @Test
