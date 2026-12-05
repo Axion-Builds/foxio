@@ -1,57 +1,73 @@
-[![CircleCI](https://dl.circleci.com/status-badge/img/circleci/LewpXfTpi3aS6boHLDYQoZ/4tBEiBM7ZB48VxfWj2qfHi/tree/dev.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/circleci/LewpXfTpi3aS6boHLDYQoZ/4tBEiBM7ZB48VxfWj2qfHi/tree/dev) [![Crowdin](https://d322cqt584bo4o.cloudfront.net/goodtime/localized.svg)](https://crowdin.com/project/goodtime)
+# Foxio
 
-# [Goodtime](https://goodtime.tools/)
-**A minimalist but powerful productivity timer designed to keep you focused and free of distractions.**
+**Minimalist focus timer, hardened app blocker, and study tracker for Android.**
 
-[<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80">](https://play.google.com/store/apps/details?id=com.apps.adrcotfas.goodtime&utm_source=global_co&utm_medium=prtnr&utm_content=Mar2515&utm_campaign=PartBadge&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1)
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/com.apps.adrcotfas.goodtime)
-[<img src="docs/assets/store-badges/testflight_badge.png" alt="Get it on TestFlight" height="80">](https://testflight.apple.com/join/1sNBmwYc)
+> Forked from [adrcotfas/goodtime](https://github.com/adrcotfas/goodtime) (v3.3.0) under **GPLv3**.
 
-🧠 **Achieve Focus & Boost Productivity** - Simple, Private, Open-Source.
+---
 
-Goodtime is an indie open-source minimalist productivity timer - lightweight, ad-free and tracking-free.
+## Screenshots
 
-Perfect for students needing a study timer, professionals seeking deep work and time management, and anyone fighting distractions and procrastination.
-
+<!-- Add your screenshots into docs/screenshots/ and uncomment the <img> tags below -->
+| Home & Clock | Running Mode | Report (Focus vs Wasted) | App Blocker & Tokens |
+| :---: | :---: | :---: | :---: |
+| `[home.png]` | `[running.png]` | `[report.png]` | `[block.png]` |
+<!--
 <p align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.png" width="200">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_en-US.png" width="200">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_en-US.png" width="200">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6_en-US.png" width="200">
+  <img src="docs/screenshots/home.png" width="200" alt="Foxio Home" />
+  <img src="docs/screenshots/running.png" width="200" alt="Foxio Pure Running Mode" />
+  <img src="docs/screenshots/report.png" width="200" alt="Foxio Report & Subject Breakdown" />
+  <img src="docs/screenshots/block.png" width="200" alt="Foxio Blocker & Tokens" />
 </p>
+-->
 
-<p align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_en-US.png" width="200">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_en-US.png" width="200">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/7_en-US.png" width="200">
-</p>
+---
 
-## Features
+## Key Features
 
-### Productivity Modes
+- **5 Clock Faces & 10 Fonts**: `Minimal`, `Flip`, `Ring`, `Stacked`, and `Mono` clocks paired with 10 bundled variable/static OFL typefaces, 6 paper/obsidian surfaces (+ Follow System), and custom hour/minute/break colors.
+- **Pure Running Screen**: Top bar and bottom navigation hide while a session runs, leaving only the subtle tag above the clock; hold `280ms` or drag to reveal dial controls.
+- **Strict Focus & Pause Locking**: Distracting apps stay locked while **Focusing** or **Paused**, and unlock automatically during **Breaks**.
+- **Reels, Shorts & YouTube Study Filter**: Blocks Instagram Reels and YouTube Shorts; classifies watched YouTube titles against approved study channels and lecture keywords (all local, offline).
+- **Monotonic Focus Tokens**: Earn tokens from completed focus sessions to unlock a temporary all-apps pass tracked via `elapsedRealtime()` (immune to wall-clock manipulation).
+- **Anti-Tamper Guard**: Prevents force-stopping or disabling accessibility protections in System Settings while a focus session is active.
+- **Status Bar Timer & Floating Pill**: Android 16 promoted live timer notification + draggable floating pill overlay over fullscreen lectures + themed Picture-in-Picture.
+- **Report & Timeline**: `Today` / `7D` / `30D` Focus-vs-Wasted bar chart, **Studied by subject** breakdown right beneath the graph, **Wasted by app**, and chronological Timeline.
+- **Verified In-App Updater**: Checks GitHub Releases (`Axion-Builds/foxio`), picks the matching ABI APK, and enforces HTTPS + `github.com` host allowlist + SHA-256 checksum + signing certificate verification.
 
-- 🍅 **Pomodoro Timer**: Work in structured focus sessions followed by short breaks to keep your mind sharp. Boost study efficiency.
-- ☕ **Longer Breaks**: Take longer breaks after several pomodoro sessions to fully recharge and maintain a high level of productivity.
-- ⏳ **Count-up Flow Timer**: Track your uninterrupted time and accumulate a break budget as you reach a flow state. Take a break when ready.
+---
 
-### Control & Time Tracking
+## Permissions Explained
 
-- **Configurable Timer**: Match the timer to your preferred workflow. Pause, skip, or add extra time with intuitive swipe gestures.
-- **Minimalist Design**: Clean interface helps you focus without distractions.
-- **Detailed Statistics**: Track your accumulated focus time and quantify your productivity. Set a daily reminder and customize the start of the day/week.
-- **Focus Protection**: Use Do Not Disturb mode during study sessions.
+| Permission | Why Foxio Asks For It | Scope / Privacy |
+| :--- | :--- | :--- |
+| **Usage Access** (`PACKAGE_USAGE_STATS`) | Detects foreground distracting apps & builds daily wasted-time reports | 100% local Room DB; never leaves device |
+| **Accessibility Service** | Detects Reels/Shorts, YouTube video titles, and Settings tamper attempts | Scoped only to YouTube, Instagram & System Settings |
+| **Display Over Other Apps** | Draws the draggable floating timer pill above fullscreen lectures | Only active when toggled on during a session |
+| **Ignore Battery Optimizations** | Keeps focus alarms, blocker monitor, and pill alive reliably | Optional; recommended on aggressive OEMs |
 
-### Premium Features
+---
 
-- **Labels & Customization**: Assign colored labels, archive, and fully customize the timer display.
-- **Pro Statistics**: Label-based visualization, manual session editing, and notes.
-- **Backup & Export**: Keep your data safe and portable.
-- **Advanced Alerts**: Screen flash, torch, and persistent notifications.
+## Build & Verify
 
+```powershell
+# Format & lint check
+.\gradlew.bat spotlessCheck
 
-## Trouble with Goodtime getting killed by Android?
-Different phone [OEMs](https://en.wikipedia.org/wiki/Original_equipment_manufacturer) (phone vendors) have an aggressive take towards apps that rely on background work and alarms to save some battery life.
-It is recommended that you disable the battery optimization for this app in order to get accurate alarms.
-In the worst case, if you still have issues, try to keep the phone plugged in and/or the screen on while working.
+# Run unit tests (Foxio updater + core KMP domain/blocker/token suites)
+.\gradlew.bat :androidApp:testFoxioDebugUnitTest :shared:testAndroidHostTest --tests "*Foxio*" --tests "*FocusTokenCalculatorTest*" --tests "*FinishedSessionsHandlerTest*" --tests "*BlockerPolicyTest*" --tests "*YouTubeStudyClassifierTest*" --tests "*NotificationArchManagerTest*" --tests "*HomeUiVisibilityTest*" --tests "*TimerManagerTest*" --tests "*StatsViewModelTest*"
 
-Read more about this topic on [www.dontkillmyapp.com](https://dontkillmyapp.com/)
+# Build R8-shrunk release APKs (arm64-v8a, armeabi-v7a, universal)
+.\gradlew.bat :androidApp:assembleFoxioRelease
+```
+
+Release outputs are written to `androidApp/build/outputs/apk/foxio/release/`.
+
+> **Note for Release Maintainers**: When publishing a GitHub Release for in-app updates, attach ABI APKs and include their checksums in the release notes (`SHA-256: <64-hex>` or `<64-hex> <asset-filename>`).
+
+---
+
+## License
+
+Licensed under the **GNU General Public License v3.0** — see [COPYING.md](COPYING.md).  
+Based on [Goodtime](https://github.com/adrcotfas/goodtime) by Adrian Cotfas.

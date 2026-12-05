@@ -132,7 +132,7 @@ androidComponents {
         val isFoxio = variant.flavorName == "foxio"
         // Debug/test vs release/prod RevenueCat keys (same for now; replace as needed).
         val revenueCatKey = if (isFdroid || isFoxio) "" else "goog_WJACaArOgxIPytSUVHDOgwjTZjN"
-        val updateRepo = if (isFoxio) "Axi0n-dev/foxio" else ""
+        val updateRepo = if (isFoxio) "Axion-Builds/foxio" else ""
         variant.buildConfigFields?.apply {
             put("IS_FDROID", BuildConfigField("boolean", isFdroid.toString(), null))
             put("IS_FOXIO", BuildConfigField("boolean", isFoxio.toString(), null))
