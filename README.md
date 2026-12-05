@@ -4,15 +4,35 @@
 
 # Foxio
 
-Minimalist focus timer, app blocker, and study tracker for Android.
+Minimalist focus timer, surgical app &amp; Shorts blocker, and study tracker for Android.
 
-[Download APK](https://github.com/Axion-Builds/foxio/releases/latest) &nbsp;·&nbsp; `100% Free` &nbsp;·&nbsp; `Unlimited Labels` &nbsp;·&nbsp; `Android 8–16` &nbsp;·&nbsp; `GPLv3`
+[Download APK](https://github.com/Axion-Builds/foxio/releases/latest) &nbsp;·&nbsp; `100% Free` &nbsp;·&nbsp; `Shorts & Reels Shield` &nbsp;·&nbsp; `Focus Tokens` &nbsp;·&nbsp; `Unlimited Labels` &nbsp;·&nbsp; `GPLv3`
 
 <br />
 
 <img src="docs/screenshots/hero-showcase.jpg" width="100%" alt="Foxio Overview Showcase" />
 
 </div>
+
+---
+
+## Focus Shield &amp; Blocker
+
+> **Block distractions, not your study tools.** Foxio removes short-form feeds and distracting apps while leaving full-length lectures, DMs, and unlimited subject tags **100% free**.
+
+| Capability | How It Works |
+| :--- | :--- |
+| **YouTube Shorts &amp; Reels Shield** | Automatically exits **YouTube Shorts** and **Instagram Reels** without blocking regular videos, search, or Instagram DMs. |
+| **YouTube Study Filter** | Offline title/channel filter lets lectures play uninterrupted and subtracts study sessions from wasted YouTube time. |
+| **Focus Token Economy** | Complete focus sessions to earn timed unlock passes tracked monotonically (`elapsedRealtime()`), immune to clock edits. |
+| **Pause Lock &amp; Anti-Tamper** | Keeps apps locked when **Paused**, optionally blocks apps **Always**, and guards Settings against force-stop or shield disable attempts. |
+
+| Timer State | Blocker Behavior |
+| :--- | :--- |
+| **Focus** | Selected distracting apps stay locked; YouTube Shorts &amp; Instagram Reels blocked |
+| **Paused** | Apps remain locked so pausing never bypasses your focus rules |
+| **Break** | Blocked apps unlock automatically with a subtle break color shift |
+| **Token Pass** | Spends 1 earned Focus Token for a timed unlock pass (`5m` default) |
 
 ---
 
@@ -80,23 +100,6 @@ Minimalist focus timer, app blocker, and study tracker for Android.
     </td>
   </tr>
 </table>
-
----
-
-## App Blocker, Shorts Shield &amp; Free Labels
-
-> **Short-Form Shield &amp; Study Freedom** — Automatically blocks **YouTube Shorts** and **Instagram Reels** without locking out full-length lectures, DM chats, or feeds, while **unlimited subject labels/tags** and every theme are **100% free** with zero paywalls.
-
-| State | Behavior |
-| :--- | :--- |
-| **Focus** | Distracting apps stay locked; YouTube Shorts &amp; Instagram Reels blocked |
-| **Paused** | Apps remain locked so pausing never bypasses focus rules |
-| **Break** | Blocked apps unlock freely with automatic break color shift |
-| **Token Pass** | Earned from completed focus sessions; expires monotonically via `elapsedRealtime()` |
-
-- **YouTube Shorts &amp; Reels Blocker** — Exits short-form vertical video players automatically while letting regular study videos run uninterrupted.
-- **YouTube Study Filter** — Offline keyword and approved-channel classifier keeps lectures playable while catching distracting videos.
-- **Anti-Tamper Guard** — Blocks force-stop and accessibility deactivation attempts in System Settings during an active lock.
 
 ---
 
