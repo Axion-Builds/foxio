@@ -165,4 +165,6 @@ class BlockViewModel(
     fun openOverlaySettings() = blockerBridge.openOverlaySettings()
 
     fun openBatterySettings() = blockerBridge.openBatteryOptimizationSettings()
+
+    fun openAppInfoSettings() = blockerBridge.openAppInfoSettings()
 }

@@ -249,6 +249,15 @@ fun BlockScreen(
                         valueColor = if (state.permissions.accessibilityEnabled) palette.accentBreak else palette.accentWasted,
                         onClick = { viewModel.openAccessibilitySettings() },
                     )
+                    if (!state.permissions.accessibilityEnabled) {
+                        FoxioRow(
+                            title = "Unlock Restricted Settings",
+                            subtitle = "Sideloaded APK? Tap → ⋮ (top right) → Allow restricted settings",
+                            valueText = "App Info ›",
+                            valueColor = palette.muted,
+                            onClick = { viewModel.openAppInfoSettings() },
+                        )
+                    }
                     FoxioRow(
                         title = "Battery Optimization Exemption",
                         subtitle = "Keeps shield & timer active on MIUI / ColorOS / OneUI",

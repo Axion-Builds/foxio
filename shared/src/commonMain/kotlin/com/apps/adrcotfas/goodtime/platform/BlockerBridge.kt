@@ -48,6 +48,8 @@ interface BlockerBridge {
 
     fun openBatteryOptimizationSettings()
 
+    fun openAppInfoSettings()
+
     fun syncMonitoringState()
 }
 
@@ -65,6 +67,8 @@ object NoOpBlockerBridge : BlockerBridge {
     override fun openOverlaySettings() = Unit
 
     override fun openBatteryOptimizationSettings() = Unit
+
+    override fun openAppInfoSettings() = Unit
 
     override fun syncMonitoringState() = Unit
 }

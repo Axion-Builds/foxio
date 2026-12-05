@@ -183,6 +183,15 @@ class AndroidFoxioBlockerBridge(
         launchSettings(intent)
     }
 
+    override fun openAppInfoSettings() {
+        launchSettings(
+            Intent(
+                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                Uri.parse("package:${context.packageName}"),
+            ),
+        )
+    }
+
     private fun launchSettings(intent: Intent) {
         runCatching {
             context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
