@@ -6,7 +6,7 @@
 
 Minimalist focus timer, app blocker, and study tracker for Android.
 
-[Download APK](https://github.com/Axion-Builds/foxio/releases/latest) &nbsp;·&nbsp; `Android 8–16` &nbsp;·&nbsp; `Offline` &nbsp;·&nbsp; `GPLv3`
+[Download APK](https://github.com/Axion-Builds/foxio/releases/latest) &nbsp;·&nbsp; `100% Free` &nbsp;·&nbsp; `Unlimited Labels` &nbsp;·&nbsp; `Android 8–16` &nbsp;·&nbsp; `GPLv3`
 
 <br />
 
@@ -25,8 +25,8 @@ Minimalist focus timer, app blocker, and study tracker for Android.
     </td>
     <td valign="middle">
       <h3>Distraction-Free Running Mode</h3>
-      <p>All navigation and top chrome fade away the moment a session starts, leaving only your active subject tag and split-colored clock.</p>
-      <p><code>AMOLED</code> &nbsp;·&nbsp; <code>Hold 280ms or Drag for Dial</code> &nbsp;·&nbsp; <code>Zero Clutter</code></p>
+      <p>All navigation and top chrome fade away the moment a session starts, leaving only your free subject label and split-colored clock.</p>
+      <p><code>AMOLED</code> &nbsp;·&nbsp; <code>Free Subject Labels</code> &nbsp;·&nbsp; <code>Hold 280ms or Drag for Dial</code></p>
     </td>
   </tr>
   <tr>
@@ -83,15 +83,18 @@ Minimalist focus timer, app blocker, and study tracker for Android.
 
 ---
 
-## App Blocker & Token Rules
+## App Blocker, Shorts Shield &amp; Free Labels
+
+> **Short-Form Shield &amp; Study Freedom** — Automatically blocks **YouTube Shorts** and **Instagram Reels** without locking out full-length lectures, DM chats, or feeds, while **unlimited subject labels/tags** and every theme are **100% free** with zero paywalls.
 
 | State | Behavior |
 | :--- | :--- |
-| **Focus** | Distracting apps stay locked; Reels &amp; Shorts blocked automatically |
+| **Focus** | Distracting apps stay locked; YouTube Shorts &amp; Instagram Reels blocked |
 | **Paused** | Apps remain locked so pausing never bypasses focus rules |
 | **Break** | Blocked apps unlock freely with automatic break color shift |
 | **Token Pass** | Earned from completed focus sessions; expires monotonically via `elapsedRealtime()` |
 
+- **YouTube Shorts &amp; Reels Blocker** — Exits short-form vertical video players automatically while letting regular study videos run uninterrupted.
 - **YouTube Study Filter** — Offline keyword and approved-channel classifier keeps lectures playable while catching distracting videos.
 - **Anti-Tamper Guard** — Blocks force-stop and accessibility deactivation attempts in System Settings during an active lock.
 
