@@ -23,6 +23,10 @@ kotlin {
                 .get()
                 .toInt()
 
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
+        }
+
         androidResources.enable = true
 
         withHostTestBuilder {

@@ -64,6 +64,9 @@ expect fun getPlatformConfiguration(): PlatformConfiguration
  */
 object Distribution {
     var isFdroid: Boolean = false
+    var isFoxio: Boolean = false
 }
 
 fun isFDroid(): Boolean = Distribution.isFdroid
+
+fun isFoxio(): Boolean = Distribution.isFoxio

@@ -23,6 +23,7 @@ subprojects {
     apply(plugin = rootProject.libs.plugins.spotless.get().pluginId)
 
     configure<com.diffplug.gradle.spotless.SpotlessExtension> {
+        lineEndings = com.diffplug.spotless.LineEnding.UNIX
         kotlin {
             target("**/*.kt")
             targetExclude("${layout.buildDirectory}/**/*.kt")

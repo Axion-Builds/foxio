@@ -53,6 +53,19 @@ android {
             create("fdroid") {
                 dimension = "distribution"
             }
+            create("foxio") {
+                dimension = "distribution"
+                applicationId = "com.foxio.focus"
+            }
+        }
+    }
+
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a")
+            isUniversalApk = true
         }
     }
 
@@ -116,10 +129,14 @@ android {
 androidComponents {
     onVariants { variant ->
         val isFdroid = variant.flavorName == "fdroid"
+        val isFoxio = variant.flavorName == "foxio"
         // Debug/test vs release/prod RevenueCat keys (same for now; replace as needed).
-        val revenueCatKey = if (isFdroid) "" else "goog_WJACaArOgxIPytSUVHDOgwjTZjN"
+        val revenueCatKey = if (isFdroid || isFoxio) "" else "goog_WJACaArOgxIPytSUVHDOgwjTZjN"
+        val updateRepo = if (isFoxio) "Axi0n-dev/foxio" else ""
         variant.buildConfigFields?.apply {
             put("IS_FDROID", BuildConfigField("boolean", isFdroid.toString(), null))
+            put("IS_FOXIO", BuildConfigField("boolean", isFoxio.toString(), null))
+            put("UPDATE_REPO", BuildConfigField("String", "\"$updateRepo\"", null))
             put("REVENUECAT_API_KEY_DEBUG", BuildConfigField("String", "\"$revenueCatKey\"", null))
             put("REVENUECAT_API_KEY_RELEASE", BuildConfigField("String", "\"$revenueCatKey\"", null))
         }

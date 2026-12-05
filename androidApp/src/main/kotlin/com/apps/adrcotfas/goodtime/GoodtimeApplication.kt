@@ -73,6 +73,7 @@ class GoodtimeApplication :
         super.onCreate()
         if (ACRA.isACRASenderServiceProcess()) return
         Distribution.isFdroid = BuildConfig.IS_FDROID
+        Distribution.isFoxio = BuildConfig.IS_FOXIO
         configurePurchasesFromPlatform()
         startKoin {
             modules(
