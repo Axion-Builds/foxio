@@ -17,15 +17,12 @@
  */
 package com.apps.adrcotfas.goodtime
 
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -38,17 +35,23 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.apps.adrcotfas.goodtime.bl.TimerForegroundMonitor
+import com.apps.adrcotfas.goodtime.main.BlockDest
+import com.apps.adrcotfas.goodtime.main.FoxioBottomNavPill
+import com.apps.adrcotfas.goodtime.main.FoxioNavTab
 import com.apps.adrcotfas.goodtime.main.MainDest
 import com.apps.adrcotfas.goodtime.main.MainViewModel
 import com.apps.adrcotfas.goodtime.main.OnboardingDest
+import com.apps.adrcotfas.goodtime.main.StatsDest
 import com.apps.adrcotfas.goodtime.main.route
 import com.apps.adrcotfas.goodtime.platform.AppUpdaterBridge
 import com.apps.adrcotfas.goodtime.platform.BlockerBridge
@@ -60,6 +63,8 @@ import com.apps.adrcotfas.goodtime.platform.setKeepScreenOn
 import com.apps.adrcotfas.goodtime.platform.setShowWhenLocked
 import com.apps.adrcotfas.goodtime.ui.FoxioBackgroundCanvas
 import com.apps.adrcotfas.goodtime.ui.FoxioLaunchOverlay
+import com.apps.adrcotfas.goodtime.ui.FoxioMotionSpecs
+import com.apps.adrcotfas.goodtime.ui.FoxioNavTransitionPolicy
 import com.apps.adrcotfas.goodtime.ui.FoxioTheme
 import com.apps.adrcotfas.goodtime.ui.FoxioThemeResolver
 import com.apps.adrcotfas.goodtime.ui.FoxioUpdateDialog
@@ -125,16 +130,32 @@ fun GoodtimeApp(
         platformContext.setKeepScreenOn(keepScreenOn)
     }
 
-    // Handle fullscreen mode
+    // Handle fullscreen mode without snapping system bars mid-back-transition
     val fullscreenMode = isMainScreen && uiState.fullscreenMode
     var fullScreenJob by remember { mutableStateOf<Job?>(null) }
+    var previousIsMainScreen by remember { mutableStateOf(isMainScreen) }
 
     val hideBottomBar = remember { mutableStateOf(fullscreenMode) }
 
-    LaunchedEffect(fullscreenMode) {
-        platformContext.setFullscreen(fullscreenMode)
-        hideBottomBar.value = fullscreenMode
-        if (!fullscreenMode) fullScreenJob?.cancel()
+    LaunchedEffect(fullscreenMode, isMainScreen) {
+        val delayHide =
+            FoxioNavTransitionPolicy.shouldDelayFullscreenRestore(
+                wasMainScreen = previousIsMainScreen,
+                isMainScreen = isMainScreen,
+                fullscreenEnabled = fullscreenMode,
+            )
+        previousIsMainScreen = isMainScreen
+        if (!fullscreenMode) {
+            fullScreenJob?.cancel()
+            platformContext.setFullscreen(false)
+            hideBottomBar.value = false
+        } else {
+            if (delayHide) {
+                delay(FoxioMotionSpecs.screenDurationMs(uiState.foxioAppearance.motionFeel).milliseconds)
+            }
+            platformContext.setFullscreen(true)
+            hideBottomBar.value = true
+        }
     }
 
     LifecycleResumeEffect(Unit) {
@@ -210,32 +231,114 @@ fun GoodtimeApp(
                     )
                 },
             ) {
-                NavHost(
-                    navController = navController,
-                    startDestination = startDestination,
-                    enterTransition = {
-                        fadeIn(tween(240, easing = FastOutSlowInEasing)) +
-                            slideInHorizontally(tween(260, easing = FastOutSlowInEasing)) { it / 16 }
-                    },
-                    exitTransition = {
-                        fadeOut(tween(180, easing = FastOutSlowInEasing)) +
-                            slideOutHorizontally(tween(240, easing = FastOutSlowInEasing)) { -it / 24 }
-                    },
-                    popEnterTransition = {
-                        fadeIn(tween(240, easing = FastOutSlowInEasing)) +
-                            slideInHorizontally(tween(260, easing = FastOutSlowInEasing)) { -it / 16 }
-                    },
-                    popExitTransition = {
-                        fadeOut(tween(180, easing = FastOutSlowInEasing)) +
-                            slideOutHorizontally(tween(240, easing = FastOutSlowInEasing)) { it / 16 }
-                    },
-                ) {
-                    goodtimeNavGraph(
+                val navBackStackEntry by navController.currentBackStackEntryAsState()
+                val activeNavTab =
+                    FoxioNavTransitionPolicy.resolveTabForRoute(navBackStackEntry?.destination?.route)
+                var lastKnownTab by remember { mutableStateOf(FoxioNavTab.HOME) }
+                if (activeNavTab != null) {
+                    lastKnownTab = activeNavTab
+                }
+                val showBottomNavPill =
+                    when (activeNavTab) {
+                        FoxioNavTab.HOME -> !uiState.isActive && !hideBottomBar.value && !uiState.showTutorial
+                        FoxioNavTab.REPORT, FoxioNavTab.BLOCK -> true
+                        null -> false
+                    }
+                val motionFeel = uiState.foxioAppearance.motionFeel
+
+                Box(modifier = Modifier.fillMaxSize()) {
+                    NavHost(
                         navController = navController,
-                        mainViewModel = mainViewModel,
-                        onSurfaceClick = onSurfaceClick,
-                        hideBottomBar = { hideBottomBar.value },
-                        onUpdateClicked = onUpdateClicked,
+                        startDestination = startDestination,
+                        enterTransition = {
+                            FoxioNavTransitionPolicy.enterTransition(
+                                feel = motionFeel,
+                                fromRoute = initialState.destination.route,
+                                toRoute = targetState.destination.route,
+                            )
+                        },
+                        exitTransition = {
+                            FoxioNavTransitionPolicy.exitTransition(
+                                feel = motionFeel,
+                                fromRoute = initialState.destination.route,
+                                toRoute = targetState.destination.route,
+                            )
+                        },
+                        popEnterTransition = {
+                            FoxioNavTransitionPolicy.popEnterTransition(
+                                feel = motionFeel,
+                                fromRoute = initialState.destination.route,
+                                toRoute = targetState.destination.route,
+                            )
+                        },
+                        popExitTransition = {
+                            FoxioNavTransitionPolicy.popExitTransition(
+                                feel = motionFeel,
+                                fromRoute = initialState.destination.route,
+                                toRoute = targetState.destination.route,
+                            )
+                        },
+                        predictivePopEnterTransition = { swipeEdge ->
+                            FoxioNavTransitionPolicy.predictivePopEnterTransition(
+                                fromRoute = initialState.destination.route,
+                                toRoute = targetState.destination.route,
+                                swipeEdge = swipeEdge,
+                            )
+                        },
+                        predictivePopExitTransition = { swipeEdge ->
+                            FoxioNavTransitionPolicy.predictivePopExitTransition(
+                                fromRoute = initialState.destination.route,
+                                toRoute = targetState.destination.route,
+                                swipeEdge = swipeEdge,
+                            )
+                        },
+                    ) {
+                        goodtimeNavGraph(
+                            navController = navController,
+                            mainViewModel = mainViewModel,
+                            onSurfaceClick = onSurfaceClick,
+                            hideBottomBar = { hideBottomBar.value },
+                            onUpdateClicked = onUpdateClicked,
+                        )
+                    }
+
+                    FoxioBottomNavPill(
+                        visible = showBottomNavPill,
+                        selectedTab = activeNavTab ?: lastKnownTab,
+                        onSelectTab = { tab ->
+                            if (tab == activeNavTab) return@FoxioBottomNavPill
+                            when (tab) {
+                                FoxioNavTab.HOME -> {
+                                    navController.popBackStack(MainDest, inclusive = false)
+                                }
+
+                                FoxioNavTab.REPORT -> {
+                                    navController.navigate(StatsDest) {
+                                        popUpTo(MainDest) {
+                                            inclusive = false
+                                            saveState = true
+                                        }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                }
+
+                                FoxioNavTab.BLOCK -> {
+                                    navController.navigate(BlockDest) {
+                                        popUpTo(MainDest) {
+                                            inclusive = false
+                                            saveState = true
+                                        }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                }
+                            }
+                        },
+                        modifier =
+                        Modifier
+                            .align(Alignment.BottomCenter)
+                            .windowInsetsPadding(WindowInsets.safeDrawing),
                     )
                 }
             }

@@ -57,8 +57,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.apps.adrcotfas.goodtime.main.FoxioBottomNavPill
-import com.apps.adrcotfas.goodtime.main.FoxioNavTab
 import com.apps.adrcotfas.goodtime.ui.FoxioGroupedCard
 import com.apps.adrcotfas.goodtime.ui.FoxioRow
 import com.apps.adrcotfas.goodtime.ui.FoxioSectionHeader
@@ -67,7 +65,6 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun BlockScreen(
-    onSelectNavTab: (FoxioNavTab) -> Unit,
     viewModel: BlockViewModel = koinViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -269,12 +266,6 @@ fun BlockScreen(
                 }
             }
         }
-
-        FoxioBottomNavPill(
-            selectedTab = FoxioNavTab.BLOCK,
-            onSelectTab = onSelectNavTab,
-            modifier = Modifier.align(Alignment.BottomCenter),
-        )
     }
 
     if (showAppPicker) {

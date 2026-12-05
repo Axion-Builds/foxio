@@ -23,6 +23,7 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import com.apps.adrcotfas.goodtime.data.foxio.MotionFeel
 
@@ -39,21 +40,31 @@ object FoxioMotionSpecs {
         MotionFeel.BOUNCY -> spring(dampingRatio = 0.72f, stiffness = 420f)
     }
 
+    fun dpSpring(feel: MotionFeel): FiniteAnimationSpec<Dp> = when (feel) {
+        MotionFeel.CALM -> spring(dampingRatio = 0.94f, stiffness = 320f)
+        MotionFeel.NORMAL -> spring(dampingRatio = 0.86f, stiffness = 420f)
+        MotionFeel.BOUNCY -> spring(dampingRatio = 0.74f, stiffness = 460f)
+    }
+
     fun intOffsetSpring(feel: MotionFeel): FiniteAnimationSpec<IntOffset> = when (feel) {
         MotionFeel.CALM -> spring(dampingRatio = 0.94f, stiffness = 300f)
         MotionFeel.NORMAL -> spring(dampingRatio = Spring.DampingRatioLowBouncy, stiffness = 380f)
         MotionFeel.BOUNCY -> spring(dampingRatio = 0.72f, stiffness = 420f)
     }
 
-    fun <T> screenTween(feel: MotionFeel): FiniteAnimationSpec<T> {
-        val ms =
-            when (feel) {
-                MotionFeel.CALM -> 320
-                MotionFeel.NORMAL -> 260
-                MotionFeel.BOUNCY -> 220
-            }
-        return tween(durationMillis = ms, easing = appleEaseOut)
+    fun screenDurationMs(feel: MotionFeel): Int = when (feel) {
+        MotionFeel.CALM -> 320
+        MotionFeel.NORMAL -> 280
+        MotionFeel.BOUNCY -> 250
     }
+
+    fun tabDurationMs(feel: MotionFeel): Int = when (feel) {
+        MotionFeel.CALM -> 250
+        MotionFeel.NORMAL -> 210
+        MotionFeel.BOUNCY -> 185
+    }
+
+    fun <T> screenTween(feel: MotionFeel): FiniteAnimationSpec<T> = tween(durationMillis = screenDurationMs(feel), easing = appleEaseOut)
 }
 
 val LocalMotionFeel = staticCompositionLocalOf { MotionFeel.NORMAL }

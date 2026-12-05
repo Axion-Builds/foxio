@@ -42,8 +42,14 @@ data object ArchivedLabelsDest
 @Serializable
 data object StatsDest
 
+val StatsDest.route: String
+    get() = "com.apps.adrcotfas.goodtime.main.StatsDest"
+
 @Serializable
 data object BlockDest
+
+val BlockDest.route: String
+    get() = "com.apps.adrcotfas.goodtime.main.BlockDest"
 
 @Serializable
 data object SettingsDest

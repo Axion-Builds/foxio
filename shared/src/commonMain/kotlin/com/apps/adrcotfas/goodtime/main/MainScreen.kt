@@ -346,18 +346,6 @@ fun MainScreen(
                             onSettingsClick = { navController.navigate(SettingsDest) },
                             modifier = Modifier.align(Alignment.TopCenter),
                         )
-                        FoxioBottomNavPill(
-                            visible = chromeState.showBottomNav,
-                            selectedTab = FoxioNavTab.HOME,
-                            onSelectTab = { tab ->
-                                when (tab) {
-                                    FoxioNavTab.HOME -> Unit
-                                    FoxioNavTab.REPORT -> navController.navigate(StatsDest)
-                                    FoxioNavTab.BLOCK -> navController.navigate(BlockDest)
-                                }
-                            },
-                            modifier = Modifier.align(Alignment.BottomCenter),
-                        )
                     }
                 }
             }

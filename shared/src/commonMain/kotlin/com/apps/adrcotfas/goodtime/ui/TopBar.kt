@@ -73,7 +73,6 @@ fun TopBar(
         CenterAlignedTopAppBar(
             modifier =
             Modifier
-                .background(MaterialTheme.colorScheme.background)
                 .alpha(if (isVisible) 1f else 0f),
             title = title,
             navigationIcon = {

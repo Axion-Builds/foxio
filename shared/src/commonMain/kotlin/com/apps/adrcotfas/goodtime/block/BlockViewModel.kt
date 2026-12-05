@@ -28,14 +28,20 @@ import com.apps.adrcotfas.goodtime.data.settings.SettingsRepository
 import com.apps.adrcotfas.goodtime.platform.BlockerBridge
 import com.apps.adrcotfas.goodtime.platform.BlockerPermissionStatus
 import com.apps.adrcotfas.goodtime.platform.InstalledAppInfo
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 data class BlockUiState(
     val tokenBalance: Int = 0,
@@ -56,15 +62,24 @@ class BlockViewModel(
     private val timeProvider: TimeProvider,
 ) : ViewModel() {
     private val installedAppsFlow = MutableStateFlow<List<InstalledAppInfo>>(emptyList())
-    private val permissionFlow = MutableStateFlow(blockerBridge.getPermissionStatus())
+    private val permissionFlow = MutableStateFlow(BlockerPermissionStatus())
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     private val tickerFlow =
-        flow {
-            while (true) {
-                emit(Unit)
-                delay(1_000L)
+        foxioRepository.observeWallet()
+            .distinctUntilChanged { old, new -> old.unlockStartedElapsedMs == new.unlockStartedElapsedMs }
+            .flatMapLatest { wallet ->
+                if (wallet.unlockStartedElapsedMs == 0L) {
+                    flowOf(Unit)
+                } else {
+                    flow {
+                        while (true) {
+                            emit(Unit)
+                            delay(1_000L)
+                        }
+                    }
+                }
             }
-        }
 
     val uiState: StateFlow<BlockUiState> =
         combine(
@@ -112,8 +127,9 @@ class BlockViewModel(
     }
 
     fun refreshAppsAndPermissions() {
-        permissionFlow.value = blockerBridge.getPermissionStatus()
         viewModelScope.launch {
+            val perms = withContext(Dispatchers.IO) { blockerBridge.getPermissionStatus() }
+            permissionFlow.value = perms
             installedAppsFlow.value = blockerBridge.getInstalledUserApps()
         }
     }

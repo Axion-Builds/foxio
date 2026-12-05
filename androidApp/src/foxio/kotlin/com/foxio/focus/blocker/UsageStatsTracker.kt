@@ -28,7 +28,9 @@ import com.apps.adrcotfas.goodtime.blocker.UsageOverlapCalculator
 import com.apps.adrcotfas.goodtime.data.foxio.DailyAppUsageEntity
 import com.apps.adrcotfas.goodtime.data.foxio.FoxioRepository
 import com.apps.adrcotfas.goodtime.data.settings.SettingsRepository
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -88,9 +90,9 @@ object UsageStatsTracker {
         settingsRepository: SettingsRepository,
         foxioRepository: FoxioRepository,
         focusIntervals: List<TimeInterval> = emptyList(),
-    ) {
-        if (!hasUsageAccess(context)) return
-        val usm = context.getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager ?: return
+    ) = withContext(Dispatchers.IO) {
+        if (!hasUsageAccess(context)) return@withContext
+        val usm = context.getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager ?: return@withContext
         val cal =
             Calendar.getInstance().apply {
                 set(Calendar.HOUR_OF_DAY, 0)

@@ -17,8 +17,15 @@
  */
 package com.apps.adrcotfas.goodtime.stats
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -56,12 +63,12 @@ import com.apps.adrcotfas.goodtime.bl.LabelData
 import com.apps.adrcotfas.goodtime.bl.TimeProvider
 import com.apps.adrcotfas.goodtime.bl.isDefault
 import com.apps.adrcotfas.goodtime.data.model.Label
-import com.apps.adrcotfas.goodtime.main.FoxioBottomNavPill
-import com.apps.adrcotfas.goodtime.main.FoxioNavTab
 import com.apps.adrcotfas.goodtime.platform.isFoxio
 import com.apps.adrcotfas.goodtime.ui.ConfirmationDialog
 import com.apps.adrcotfas.goodtime.ui.DatePickerDialog
 import com.apps.adrcotfas.goodtime.ui.DragHandle
+import com.apps.adrcotfas.goodtime.ui.FoxioMotionSpecs
+import com.apps.adrcotfas.goodtime.ui.LocalMotionFeel
 import com.apps.adrcotfas.goodtime.ui.SelectLabelDialog
 import com.apps.adrcotfas.goodtime.ui.SubtleHorizontalDivider
 import com.apps.adrcotfas.goodtime.ui.TimePicker
@@ -101,7 +108,6 @@ private enum class TabType {
 @Composable
 fun StatisticsScreen(
     onNavigateBack: () -> Unit,
-    onSelectNavTab: (FoxioNavTab) -> Unit = {},
     viewModel: StatisticsViewModel = koinViewModel(),
     historyViewModel: StatisticsHistoryViewModel = koinViewModel(),
     foxioReportViewModel: FoxioReportViewModel = koinViewModel(),
@@ -196,6 +202,7 @@ fun StatisticsScreen(
                         AnimatedVisibility(!uiState.showSelectionUi) {
                             SecondaryTabRow(
                                 selectedTabIndex = type.ordinal,
+                                containerColor = Color.Transparent,
                                 modifier = Modifier.wrapContentSize(),
                                 divider = { SubtleHorizontalDivider() },
                             ) {
@@ -209,37 +216,49 @@ fun StatisticsScreen(
                             }
                         }
 
-                        when (type) {
-                            TabType.Overview ->
-                                FoxioReportTab(
-                                    summary = foxioReportState.summary,
-                                    range = foxioReportState.range,
-                                    streakDays = foxioReportState.streakDays,
-                                    hasUsageAccess = foxioReportState.hasUsageAccess,
-                                    onSelectRange = foxioReportViewModel::selectRange,
-                                    onRequestUsageAccess = foxioReportViewModel::openUsageAccessSettings,
-                                    modifier = Modifier.weight(1f),
+                        val motionFeel = LocalMotionFeel.current
+                        AnimatedContent(
+                            targetState = type,
+                            modifier = Modifier.weight(1f),
+                            transitionSpec = {
+                                val dir = if (targetState.ordinal > initialState.ordinal) 1 else -1
+                                val ms = FoxioMotionSpecs.tabDurationMs(motionFeel)
+                                (
+                                    slideInHorizontally(tween(ms, easing = FoxioMotionSpecs.appleEaseOut)) { dir * (it / 5) } +
+                                        fadeIn(tween(ms, easing = FoxioMotionSpecs.appleEaseOut))
+                                    ).togetherWith(
+                                    slideOutHorizontally(tween(ms, easing = FoxioMotionSpecs.appleEaseOut)) { -dir * (it / 8) } +
+                                        fadeOut(tween((ms * 0.5f).toInt(), easing = FoxioMotionSpecs.appleEaseOut)),
                                 )
+                            },
+                            label = "reportTabSwitch",
+                        ) { activeType ->
+                            when (activeType) {
+                                TabType.Overview ->
+                                    FoxioReportTab(
+                                        summary = foxioReportState.summary,
+                                        range = foxioReportState.range,
+                                        streakDays = foxioReportState.streakDays,
+                                        hasUsageAccess = foxioReportState.hasUsageAccess,
+                                        onSelectRange = foxioReportViewModel::selectRange,
+                                        onRequestUsageAccess = foxioReportViewModel::openUsageAccessSettings,
+                                        modifier = Modifier.fillMaxSize(),
+                                    )
 
-                            TabType.Timeline ->
-                                FoxioTimelineTab(
-                                    sessions = foxioReportState.sessions,
-                                    shieldEvents = foxioReportState.shieldEvents,
-                                    today =
-                                    Instant
-                                        .fromEpochMilliseconds(TimeProvider.now())
-                                        .toLocalDateTime(TimeZone.currentSystemDefault())
-                                        .date,
-                                    modifier = Modifier.weight(1f),
-                                )
+                                TabType.Timeline ->
+                                    FoxioTimelineTab(
+                                        sessions = foxioReportState.sessions,
+                                        shieldEvents = foxioReportState.shieldEvents,
+                                        today =
+                                        Instant
+                                            .fromEpochMilliseconds(TimeProvider.now())
+                                            .toLocalDateTime(TimeZone.currentSystemDefault())
+                                            .date,
+                                        modifier = Modifier.fillMaxSize(),
+                                    )
+                            }
                         }
                     }
-
-                    FoxioBottomNavPill(
-                        selectedTab = FoxioNavTab.REPORT,
-                        onSelectTab = onSelectNavTab,
-                        modifier = Modifier.align(Alignment.BottomCenter),
-                    )
                 }
 
                 val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)

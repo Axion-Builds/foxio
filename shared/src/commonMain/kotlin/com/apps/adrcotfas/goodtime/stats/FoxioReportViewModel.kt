@@ -26,7 +26,9 @@ import com.apps.adrcotfas.goodtime.data.local.LocalDataRepository
 import com.apps.adrcotfas.goodtime.data.model.Session
 import com.apps.adrcotfas.goodtime.data.settings.SettingsRepository
 import com.apps.adrcotfas.goodtime.platform.BlockerBridge
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -34,6 +36,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
@@ -71,7 +74,7 @@ class FoxioReportViewModel(
         get() = Instant.fromEpochMilliseconds(timeProvider.now()).toLocalDateTime(tz).date
 
     private val selectedRange = MutableStateFlow(FoxioReportRange.TODAY)
-    private val usageAccessGranted = MutableStateFlow(blockerBridge.getPermissionStatus().usageAccessGranted)
+    private val usageAccessGranted = MutableStateFlow(false)
     private val currentDateFlow = MutableStateFlow(today)
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -128,8 +131,11 @@ class FoxioReportViewModel(
 
     fun refreshUsageStats() {
         currentDateFlow.value = today
-        usageAccessGranted.value = blockerBridge.getPermissionStatus().usageAccessGranted
         viewModelScope.launch {
+            // Defer slightly so the navigation enter animation completes without IPC/DB contention
+            delay(180L)
+            val granted = withContext(Dispatchers.IO) { blockerBridge.getPermissionStatus().usageAccessGranted }
+            usageAccessGranted.value = granted
             blockerBridge.syncTodayUsageStats()
         }
     }

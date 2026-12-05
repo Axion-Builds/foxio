@@ -17,6 +17,8 @@
  */
 package com.apps.adrcotfas.goodtime
 
+import androidx.compose.runtime.Composable
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
@@ -35,7 +37,6 @@ import com.apps.adrcotfas.goodtime.main.BackupDest
 import com.apps.adrcotfas.goodtime.main.BlockDest
 import com.apps.adrcotfas.goodtime.main.FoxioBlockerSettingsDest
 import com.apps.adrcotfas.goodtime.main.FoxioDisplayBehaviorDest
-import com.apps.adrcotfas.goodtime.main.FoxioNavTab
 import com.apps.adrcotfas.goodtime.main.LabelsDest
 import com.apps.adrcotfas.goodtime.main.LicensesDest
 import com.apps.adrcotfas.goodtime.main.MainDest
@@ -59,7 +60,18 @@ import com.apps.adrcotfas.goodtime.settings.notifications.NotificationsScreen
 import com.apps.adrcotfas.goodtime.settings.timerdurations.TimerProfileScreen
 import com.apps.adrcotfas.goodtime.settings.timerstyle.UserInterfaceScreen
 import com.apps.adrcotfas.goodtime.stats.StatisticsScreen
+import com.apps.adrcotfas.goodtime.ui.FoxioBackgroundCanvas
 import com.apps.adrcotfas.goodtime.ui.popBackStack2
+
+private inline fun <reified T : Any> NavGraphBuilder.foxioComposable(
+    noinline content: @Composable (NavBackStackEntry) -> Unit,
+) {
+    composable<T> { entry ->
+        FoxioBackgroundCanvas {
+            content(entry)
+        }
+    }
+}
 
 /**
  * Registers every app destination on the [NavHost] graph.
@@ -72,8 +84,8 @@ fun NavGraphBuilder.goodtimeNavGraph(
     hideBottomBar: () -> Boolean,
     onUpdateClicked: (() -> Unit)?,
 ) {
-    composable<OnboardingDest> { OnboardingScreen() }
-    composable<MainDest> {
+    foxioComposable<OnboardingDest> { OnboardingScreen() }
+    foxioComposable<MainDest> {
         MainScreen(
             onSurfaceClick = onSurfaceClick,
             hideBottomBar = hideBottomBar,
@@ -82,7 +94,7 @@ fun NavGraphBuilder.goodtimeNavGraph(
             onUpdateClicked = onUpdateClicked ?: {},
         )
     }
-    composable<LabelsDest> {
+    foxioComposable<LabelsDest> {
         LabelsScreen(
             onNavigateToLabel = navController::navigate,
             onNavigateToArchivedLabels = {
@@ -92,7 +104,7 @@ fun NavGraphBuilder.goodtimeNavGraph(
             onNavigateBack = navController::popBackStack2,
         )
     }
-    composable<AddEditLabelDest> {
+    foxioComposable<AddEditLabelDest> {
         val addEditLabelDest = it.toRoute<AddEditLabelDest>()
         AddEditLabelScreen(
             labelName = addEditLabelDest.name,
@@ -100,49 +112,20 @@ fun NavGraphBuilder.goodtimeNavGraph(
             onNavigateBack = navController::popBackStack2,
         )
     }
-    composable<ArchivedLabelsDest> {
+    foxioComposable<ArchivedLabelsDest> {
         ArchivedLabelsScreen(
             onNavigateBack = navController::popBackStack2,
         )
     }
-    composable<StatsDest> {
+    foxioComposable<StatsDest> {
         StatisticsScreen(
             onNavigateBack = navController::popBackStack2,
-            onSelectNavTab = { tab ->
-                when (tab) {
-                    FoxioNavTab.HOME -> navController.popBackStack2()
-
-                    FoxioNavTab.REPORT -> Unit
-
-                    FoxioNavTab.BLOCK -> {
-                        navController.navigate(BlockDest) {
-                            popUpTo(MainDest) { inclusive = false }
-                            launchSingleTop = true
-                        }
-                    }
-                }
-            },
         )
     }
-    composable<BlockDest> {
-        BlockScreen(
-            onSelectNavTab = { tab ->
-                when (tab) {
-                    FoxioNavTab.HOME -> navController.popBackStack2()
-
-                    FoxioNavTab.REPORT -> {
-                        navController.navigate(StatsDest) {
-                            popUpTo(MainDest) { inclusive = false }
-                            launchSingleTop = true
-                        }
-                    }
-
-                    FoxioNavTab.BLOCK -> Unit
-                }
-            },
-        )
+    foxioComposable<BlockDest> {
+        BlockScreen()
     }
-    composable<SettingsDest> {
+    foxioComposable<SettingsDest> {
         SettingsScreen(
             onNavigateToUserInterface = {
                 navController.navigate(
@@ -173,34 +156,34 @@ fun NavGraphBuilder.goodtimeNavGraph(
             onNavigateBack = navController::popBackStack2,
         )
     }
-    composable<FoxioDisplayBehaviorDest> {
+    foxioComposable<FoxioDisplayBehaviorDest> {
         FoxioDisplayBehaviorSubScreen(
             onNavigateBack = navController::popBackStack2,
         )
     }
-    composable<FoxioBlockerSettingsDest> {
+    foxioComposable<FoxioBlockerSettingsDest> {
         FoxioBlockerSettingsSubScreen(
             onNavigateBack = navController::popBackStack2,
         )
     }
-    composable<TimerDurationsDest> {
+    foxioComposable<TimerDurationsDest> {
         TimerProfileScreen(
             onNavigateBack = navController::popBackStack2,
         )
     }
-    composable<UserInterfaceDest> {
+    foxioComposable<UserInterfaceDest> {
         UserInterfaceScreen(
             onNavigateToPro = { navController.navigate(ProDest) },
             onNavigateBack = navController::popBackStack2,
         )
     }
-    composable<NotificationSettingsDest> {
+    foxioComposable<NotificationSettingsDest> {
         NotificationsScreen(
             onNavigateBack = navController::popBackStack2,
         )
     }
 
-    composable<BackupDest> {
+    foxioComposable<BackupDest> {
         BackupScreen(
             onNavigateToPro = { navController.navigate(ProDest) },
             onNavigateBack = navController::popBackStack2,
@@ -212,7 +195,7 @@ fun NavGraphBuilder.goodtimeNavGraph(
             },
         )
     }
-    composable<AboutDest> {
+    foxioComposable<AboutDest> {
         AboutScreen(
             mainViewModel = mainViewModel,
             onNavigateToLicenses = {
@@ -235,13 +218,13 @@ fun NavGraphBuilder.goodtimeNavGraph(
             },
         )
     }
-    composable<LicensesDest> {
+    foxioComposable<LicensesDest> {
         LicensesScreen(onNavigateBack = navController::popBackStack2)
     }
-    composable<AcknowledgementsDest> {
+    foxioComposable<AcknowledgementsDest> {
         AcknowledgementsScreen(navController::popBackStack2)
     }
-    composable<ProDest> {
+    foxioComposable<ProDest> {
         ProScreen(onNavigateBack = { navController.popBackStack2() })
     }
 }

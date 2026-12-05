@@ -49,6 +49,7 @@ data class MainUiState(
     val isUpdateAvailable: Boolean = false,
     val wasNotificationPermissionDenied: Boolean = false,
     val lastDismissedUpdateVersionCode: Long = 0,
+    val showTutorial: Boolean = false,
     val foxioAppearance: FoxioAppearanceSettings = FoxioAppearanceSettings(),
 )
 
@@ -74,6 +75,7 @@ class MainViewModel(
                         old.shouldAskForReview == new.shouldAskForReview &&
                         old.notificationPermissionState == new.notificationPermissionState &&
                         old.lastDismissedUpdateVersionCode == new.lastDismissedUpdateVersionCode &&
+                        old.showTutorial == new.showTutorial &&
                         old.foxioAppearance == new.foxioAppearance
                 }.collect { settings ->
                     _uiState.update {
@@ -92,6 +94,7 @@ class MainViewModel(
                             settings.notificationPermissionState ==
                                 NotificationPermissionState.DENIED,
                             lastDismissedUpdateVersionCode = settings.lastDismissedUpdateVersionCode,
+                            showTutorial = settings.showTutorial,
                             foxioAppearance = settings.foxioAppearance,
                         )
                     }

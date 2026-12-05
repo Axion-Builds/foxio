@@ -21,6 +21,8 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -156,8 +158,12 @@ fun FoxioBottomNavPill(
     val feel = LocalMotionFeel.current
     AnimatedVisibility(
         visible = visible,
-        enter = fadeIn(FoxioMotionSpecs.screenTween(feel)),
-        exit = fadeOut(FoxioMotionSpecs.screenTween(feel)),
+        enter =
+        fadeIn(FoxioMotionSpecs.screenTween(feel)) +
+            slideInVertically(FoxioMotionSpecs.intOffsetSpring(feel)) { it / 2 },
+        exit =
+        fadeOut(FoxioMotionSpecs.screenTween(feel)) +
+            slideOutVertically(FoxioMotionSpecs.screenTween(feel)) { it / 2 },
         modifier = modifier,
     ) {
         BoxWithConstraints(
@@ -175,7 +181,7 @@ fun FoxioBottomNavPill(
             val selectedIndex = FoxioNavTab.entries.indexOf(selectedTab).coerceAtLeast(0)
             val indicatorOffset by animateDpAsState(
                 targetValue = tabWidth * selectedIndex,
-                animationSpec = FoxioMotionSpecs.screenTween(feel),
+                animationSpec = FoxioMotionSpecs.dpSpring(feel),
                 label = "navSlider",
             )
             Box(

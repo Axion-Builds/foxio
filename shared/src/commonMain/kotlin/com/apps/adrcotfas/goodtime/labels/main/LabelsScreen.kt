@@ -88,8 +88,7 @@ fun LabelsScreen(
     viewModel: LabelsViewModel = koinViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    if (uiState.isLoading) return
-    val labels = uiState.unarchivedLabels
+    val labels = if (uiState.isLoading) emptyList() else uiState.unarchivedLabels
     val activeLabelName = uiState.activeLabelName
     val defaultLabelName = stringResource(Res.string.labels_default_label_name)
 
@@ -180,7 +179,7 @@ fun LabelsScreen(
                     },
                 )
             }
-            if (labels.isEmpty()) {
+            if (!uiState.isLoading && labels.isEmpty()) {
                 Column(
                     modifier =
                     Modifier
