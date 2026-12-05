@@ -35,6 +35,8 @@ import com.apps.adrcotfas.goodtime.data.local.LocalDataRepositoryImpl
 import com.apps.adrcotfas.goodtime.data.local.ProductivityDatabase
 import com.apps.adrcotfas.goodtime.data.settings.SettingsRepository
 import com.apps.adrcotfas.goodtime.data.settings.SettingsRepositoryImpl
+import com.apps.adrcotfas.goodtime.platform.BlockerBridge
+import com.apps.adrcotfas.goodtime.platform.NoOpBlockerBridge
 import com.apps.adrcotfas.goodtime.settings.reminders.ReminderManager
 import com.apps.adrcotfas.goodtime.settings.reminders.ReminderScheduler
 import kotlinx.coroutines.CoroutineScope
@@ -100,6 +102,7 @@ fun coreModule(isDebug: Boolean) = module {
             timeProvider = get<TimeProvider>(),
         )
     }
+    single<BlockerBridge> { NoOpBlockerBridge }
 
     single<FinishedSessionsHandler> {
         FinishedSessionsHandler(

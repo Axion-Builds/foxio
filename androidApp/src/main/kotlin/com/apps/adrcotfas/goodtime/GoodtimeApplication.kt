@@ -44,6 +44,7 @@ import com.apps.adrcotfas.goodtime.di.mainModule
 import com.apps.adrcotfas.goodtime.di.platformModule
 import com.apps.adrcotfas.goodtime.di.timerManagerModule
 import com.apps.adrcotfas.goodtime.di.viewModelModule
+import com.apps.adrcotfas.goodtime.platform.BlockerBridge
 import com.apps.adrcotfas.goodtime.platform.Distribution
 import com.apps.adrcotfas.goodtime.settings.notifications.SoundsViewModel
 import com.apps.adrcotfas.goodtime.settings.reminders.ReminderManager
@@ -135,6 +136,9 @@ class GoodtimeApplication :
         }
 
         initBilling()
+        if (BuildConfig.IS_FOXIO) {
+            get<BlockerBridge>().syncMonitoringState()
+        }
 
         val reminderManager = get<ReminderManager>()
         applicationScope.launch {

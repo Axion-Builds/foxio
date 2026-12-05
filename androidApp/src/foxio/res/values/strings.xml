@@ -18,4 +18,5 @@
 -->
 <resources>
     <string name="default_launcher_name" translatable="false">Foxio</string>
+    <string name="foxio_accessibility_desc" translatable="false">Detects Instagram Reels, YouTube Shorts, non-study videos, and protects active Focus sessions from force-stop tampering.</string>
 </resources>
