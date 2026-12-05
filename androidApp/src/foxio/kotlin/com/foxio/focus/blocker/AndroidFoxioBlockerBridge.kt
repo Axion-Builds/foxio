@@ -28,9 +28,12 @@ import android.provider.Settings
 import androidx.core.content.ContextCompat
 import com.apps.adrcotfas.goodtime.bl.TimerManager
 import com.apps.adrcotfas.goodtime.bl.TimerState
+import com.apps.adrcotfas.goodtime.bl.TimerType
 import com.apps.adrcotfas.goodtime.bl.isActive
 import com.apps.adrcotfas.goodtime.blocker.BlockerPolicy
+import com.apps.adrcotfas.goodtime.blocker.TimeInterval
 import com.apps.adrcotfas.goodtime.data.foxio.FoxioRepository
+import com.apps.adrcotfas.goodtime.data.local.LocalDataRepository
 import com.apps.adrcotfas.goodtime.data.settings.SettingsRepository
 import com.apps.adrcotfas.goodtime.platform.BlockerBridge
 import com.apps.adrcotfas.goodtime.platform.BlockerPermissionStatus
@@ -41,14 +44,17 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.Calendar
 
 class AndroidFoxioBlockerBridge(
     private val context: Context,
     private val timerManager: TimerManager,
     private val settingsRepository: SettingsRepository,
     private val foxioRepository: FoxioRepository,
+    private val localDataRepository: LocalDataRepository,
     private val ioScope: CoroutineScope,
 ) : BlockerBridge {
     private var observerStarted = false
@@ -150,7 +156,32 @@ class AndroidFoxioBlockerBridge(
     }
 
     override suspend fun syncTodayUsageStats() {
-        UsageStatsTracker.syncTodayUsage(context, settingsRepository, foxioRepository)
+        val startOfDay =
+            Calendar.getInstance().apply {
+                set(Calendar.HOUR_OF_DAY, 0)
+                set(Calendar.MINUTE, 0)
+                set(Calendar.SECOND, 0)
+                set(Calendar.MILLISECOND, 0)
+            }.timeInMillis
+        val now = System.currentTimeMillis()
+        val savedFocus =
+            localDataRepository.selectSessionsAfter(startOfDay).first()
+                .filter { it.isWork && it.duration > 0L }
+                .map { s -> TimeInterval(startMs = s.timestamp - s.duration * 60_000L, endMs = s.timestamp) }
+        val activeData = timerManager.timerData.value
+        val activeFocus =
+            if (activeData.runtime.state.isActive && activeData.runtime.type == TimerType.FOCUS && activeData.runtime.startTime > 0L) {
+                val elapsedSinceStart = (android.os.SystemClock.elapsedRealtime() - activeData.runtime.startTime).coerceAtLeast(0L)
+                listOf(TimeInterval(startMs = now - elapsedSinceStart, endMs = now))
+            } else {
+                emptyList()
+            }
+        UsageStatsTracker.syncTodayUsage(
+            context = context,
+            settingsRepository = settingsRepository,
+            foxioRepository = foxioRepository,
+            focusIntervals = savedFocus + activeFocus,
+        )
     }
 
     override fun openUsageAccessSettings() {

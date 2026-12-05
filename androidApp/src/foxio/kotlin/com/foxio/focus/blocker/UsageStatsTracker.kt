@@ -23,6 +23,8 @@ import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.os.Build
 import android.os.Process
+import com.apps.adrcotfas.goodtime.blocker.TimeInterval
+import com.apps.adrcotfas.goodtime.blocker.UsageOverlapCalculator
 import com.apps.adrcotfas.goodtime.data.foxio.DailyAppUsageEntity
 import com.apps.adrcotfas.goodtime.data.foxio.FoxioRepository
 import com.apps.adrcotfas.goodtime.data.settings.SettingsRepository
@@ -85,6 +87,7 @@ object UsageStatsTracker {
         context: Context,
         settingsRepository: SettingsRepository,
         foxioRepository: FoxioRepository,
+        focusIntervals: List<TimeInterval> = emptyList(),
     ) {
         if (!hasUsageAccess(context)) return
         val usm = context.getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager ?: return
@@ -99,6 +102,12 @@ object UsageStatsTracker {
         val now = System.currentTimeMillis()
         val stats = usm.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, startOfDay, now).orEmpty()
         val settings = settingsRepository.settings.first().foxioBlocker
+        val youtubeIntervals =
+            if (settings.youtubeStudyFilterEnabled && focusIntervals.isNotEmpty()) {
+                queryPackageIntervals(usm, YOUTUBE_PKG, startOfDay, now)
+            } else {
+                emptyList()
+            }
         val dateIso = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(now))
         val existingByPkg =
             foxioRepository.observeUsageSince(dateIso).first()
@@ -111,15 +120,26 @@ object UsageStatsTracker {
             .filter { it.packageName in settings.distractingPackages && it.lastTimeUsed >= startOfDay }
             .groupBy { it.packageName }
             .forEach { (pkg, pkgStats) ->
-                val totalFgMs = pkgStats.maxOfOrNull { it.totalTimeInForeground } ?: 0L
-                val minutes = (totalFgMs / 60_000L).toInt()
-                if (minutes <= 0) return@forEach
+                val rawFgMs = pkgStats.maxOfOrNull { it.totalTimeInForeground } ?: 0L
+                val adjustedFgMs =
+                    if (pkg == YOUTUBE_PKG) {
+                        UsageOverlapCalculator.wastedMsExcludingFocus(
+                            appForegroundMsFromStats = rawFgMs,
+                            appIntervals = youtubeIntervals,
+                            focusIntervals = focusIntervals,
+                            excludeFocusOverlap = settings.youtubeStudyFilterEnabled,
+                        )
+                    } else {
+                        rawFgMs
+                    }
+                val minutes = (adjustedFgMs / 60_000L).toInt()
+                val prevBlocked = existingByPkg[pkg]?.blockedCount ?: 0
+                if (minutes <= 0 && prevBlocked == 0) return@forEach
                 val label =
                     runCatching {
                         val appInfo = pm.getApplicationInfo(pkg, 0)
                         pm.getApplicationLabel(appInfo).toString()
                     }.getOrElse { pkg }
-                val prevBlocked = existingByPkg[pkg]?.blockedCount ?: 0
                 foxioRepository.upsertDailyUsage(
                     DailyAppUsageEntity(
                         dateIso = dateIso,
@@ -131,4 +151,46 @@ object UsageStatsTracker {
                 )
             }
     }
+
+    @Suppress("DEPRECATION")
+    private fun queryPackageIntervals(
+        usm: UsageStatsManager,
+        targetPkg: String,
+        startMs: Long,
+        endMs: Long,
+    ): List<TimeInterval> {
+        val events = usm.queryEvents(startMs, endMs) ?: return emptyList()
+        val event = UsageEvents.Event()
+        val intervals = ArrayList<TimeInterval>()
+        var openStart: Long? = null
+        while (events.hasNextEvent()) {
+            events.getNextEvent(event)
+            if (event.packageName != targetPkg) continue
+            val isResume =
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    event.eventType == UsageEvents.Event.ACTIVITY_RESUMED
+                } else {
+                    event.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND
+                }
+            val isStop =
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    event.eventType == UsageEvents.Event.ACTIVITY_PAUSED ||
+                        event.eventType == UsageEvents.Event.ACTIVITY_STOPPED
+                } else {
+                    event.eventType == UsageEvents.Event.MOVE_TO_BACKGROUND
+                }
+            if (isResume && openStart == null) {
+                openStart = event.timeStamp
+            } else if (isStop && openStart != null) {
+                if (event.timeStamp > openStart) {
+                    intervals.add(TimeInterval(openStart, event.timeStamp))
+                }
+                openStart = null
+            }
+        }
+        openStart?.let { if (endMs > it) intervals.add(TimeInterval(it, endMs)) }
+        return intervals
+    }
+
+    private const val YOUTUBE_PKG = "com.google.android.youtube"
 }

@@ -322,7 +322,7 @@ class AndroidFoxioUpdaterBridge(
 
                         val hasExpectedSha = !expectedSha.isNullOrBlank()
                         if (hasExpectedSha) {
-                            val shaOk = FoxioUpdateVerifier.verifyAndCleanupOnMismatch(targetApk, expectedSha!!)
+                            val shaOk = FoxioUpdateVerifier.verifyAndCleanupOnMismatch(targetApk, expectedSha)
                             if (!shaOk) {
                                 return@runCatching FoxioUpdateState.Failed("SHA-256 verification failed. Deleted file.")
                             }

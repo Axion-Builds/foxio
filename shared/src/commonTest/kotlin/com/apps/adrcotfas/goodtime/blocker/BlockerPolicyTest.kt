@@ -131,6 +131,16 @@ class BlockerPolicyTest {
             ),
         )
         assertEquals(
+            BlockDecision.BLOCK_SETTINGS_TAMPER,
+            BlockerPolicy.evaluateSettingsScreen(
+                screenText = "Foxio Use Foxio Stop service Clear data",
+                timerState = TimerState.RUNNING,
+                timerType = TimerType.FOCUS,
+                unlockPassRemainingMs = 0L,
+                settings = defaultSettings,
+            ),
+        )
+        assertEquals(
             BlockDecision.ALLOWED,
             BlockerPolicy.evaluateSettingsScreen(
                 screenText = "Wi-Fi Network & internet",

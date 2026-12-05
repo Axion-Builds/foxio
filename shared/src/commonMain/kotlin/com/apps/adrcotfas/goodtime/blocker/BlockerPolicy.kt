@@ -32,7 +32,19 @@ object BlockerPolicy {
     private const val INSTAGRAM_PKG = "com.instagram.android"
     private const val YOUTUBE_PKG = "com.google.android.youtube"
 
-    private val tamperMarkers = listOf("force stop", "uninstall", "accessibility", "deactivate", "clear storage")
+    private val tamperMarkers =
+        listOf(
+            "force stop",
+            "uninstall",
+            "accessibility",
+            "deactivate",
+            "clear storage",
+            "clear data",
+            "use foxio",
+            "stop service",
+            "turn off",
+            "restricted settings",
+        )
 
     fun evaluateApp(
         packageName: String,

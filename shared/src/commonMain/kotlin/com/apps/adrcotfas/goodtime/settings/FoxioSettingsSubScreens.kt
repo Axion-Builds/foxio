@@ -231,7 +231,7 @@ fun FoxioAppearanceSubScreen(
                     )
                     FoxioRow(
                         title = "Status Bar Live Timer",
-                        subtitle = "Show live ticking countdown in status bar & island",
+                        subtitle = "Android 16 live status chip; notification timer on 8–15",
                         trailing = {
                             Switch(
                                 checked = appearance.statusBarLiveTimerEnabled,
@@ -458,7 +458,7 @@ private fun ColorSwatchDot(color: Color) {
             .size(22.dp)
             .clip(CircleShape)
             .background(color)
-            .border(1.dp, palette.hairline, CircleShape),
+            .border(1.25.dp, palette.foreground.copy(alpha = 0.30f), CircleShape),
     )
 }
 

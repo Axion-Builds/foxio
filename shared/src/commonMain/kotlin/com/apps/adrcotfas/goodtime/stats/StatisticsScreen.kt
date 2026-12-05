@@ -28,6 +28,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SecondaryTabRow
@@ -57,16 +58,19 @@ import com.apps.adrcotfas.goodtime.bl.isDefault
 import com.apps.adrcotfas.goodtime.data.model.Label
 import com.apps.adrcotfas.goodtime.main.FoxioBottomNavPill
 import com.apps.adrcotfas.goodtime.main.FoxioNavTab
+import com.apps.adrcotfas.goodtime.platform.isFoxio
 import com.apps.adrcotfas.goodtime.ui.ConfirmationDialog
 import com.apps.adrcotfas.goodtime.ui.DatePickerDialog
 import com.apps.adrcotfas.goodtime.ui.DragHandle
 import com.apps.adrcotfas.goodtime.ui.SelectLabelDialog
 import com.apps.adrcotfas.goodtime.ui.SubtleHorizontalDivider
 import com.apps.adrcotfas.goodtime.ui.TimePicker
+import com.apps.adrcotfas.goodtime.ui.TopBar
 import com.apps.adrcotfas.goodtime.ui.toLocalTime
 import compose.icons.EvaIcons
 import compose.icons.evaicons.Outline
 import compose.icons.evaicons.outline.Lock
+import compose.icons.evaicons.outline.Plus
 import goodtime_productivity.shared.generated.resources.Res
 import goodtime_productivity.shared.generated.resources.labels_edit_label
 import goodtime_productivity.shared.generated.resources.labels_select_label
@@ -136,27 +140,42 @@ fun StatisticsScreen(
     Scaffold(
         containerColor = Color.Transparent,
         topBar = {
-            StatisticsScreenTopBar(
-                onNavigateBack = onNavigateBack,
-                onAddButtonClick = { viewModel.onAddEditSession() },
-                onLabelButtonClick = {
-                    if (uiState.showSelectionUi) {
-                        showEditBulkLabelDialog = true
-                    } else {
-                        showSelectVisibleLabelsDialog = true
-                    }
-                },
-                onCancel = { viewModel.clearShowSelectionUi() },
-                onDeleteClick = { showDeleteConfirmationDialog = true },
-                onSelectAll = { viewModel.selectAllSessions(sessionsPagingItems.itemCount) },
-                showSelectionUi = uiState.showSelectionUi,
-                selectionCount = uiState.selection.count,
-                showSeparator = uiState.showSelectionUi && historyListState.canScrollBackward,
-                showBreaks = uiState.statisticsSettings.showBreaks,
-                onSetShowBreaks = viewModel::setShowBreaks,
-                showArchived = uiState.statisticsSettings.showArchived,
-                onSetShowArchived = viewModel::setShowArchived,
-            )
+            if (isFoxio() && !uiState.showSelectionUi) {
+                TopBar(
+                    title = "Report",
+                    showSeparator = false,
+                    actions = {
+                        IconButton(onClick = { viewModel.onAddEditSession() }) {
+                            Icon(
+                                imageVector = EvaIcons.Outline.Plus,
+                                contentDescription = "Log Focus Session",
+                            )
+                        }
+                    },
+                )
+            } else {
+                StatisticsScreenTopBar(
+                    onNavigateBack = onNavigateBack,
+                    onAddButtonClick = { viewModel.onAddEditSession() },
+                    onLabelButtonClick = {
+                        if (uiState.showSelectionUi) {
+                            showEditBulkLabelDialog = true
+                        } else {
+                            showSelectVisibleLabelsDialog = true
+                        }
+                    },
+                    onCancel = { viewModel.clearShowSelectionUi() },
+                    onDeleteClick = { showDeleteConfirmationDialog = true },
+                    onSelectAll = { viewModel.selectAllSessions(sessionsPagingItems.itemCount) },
+                    showSelectionUi = uiState.showSelectionUi,
+                    selectionCount = uiState.selection.count,
+                    showSeparator = uiState.showSelectionUi && historyListState.canScrollBackward,
+                    showBreaks = uiState.statisticsSettings.showBreaks,
+                    onSetShowBreaks = viewModel::setShowBreaks,
+                    showArchived = uiState.statisticsSettings.showArchived,
+                    onSetShowArchived = viewModel::setShowArchived,
+                )
+            }
         },
     ) { paddingValues ->
         var type by rememberSaveable { mutableStateOf(TabType.Overview) }

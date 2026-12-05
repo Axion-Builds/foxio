@@ -377,6 +377,13 @@ class FoxioAccessibilityService :
                 if (node.isSelected) {
                     if (text.isNotEmpty()) selectedTabs.add(text)
                     if (desc.isNotEmpty()) selectedTabs.add(desc)
+                    val selChildCount = node.childCount.coerceAtMost(4)
+                    for (i in 0 until selChildCount) {
+                        node.getChild(i)?.let { child ->
+                            child.text?.toString()?.trim()?.takeIf { it.isNotEmpty() }?.let { selectedTabs.add(it) }
+                            child.contentDescription?.toString()?.trim()?.takeIf { it.isNotEmpty() }?.let { selectedTabs.add(it) }
+                        }
+                    }
                 }
                 if (viewId.isNotEmpty()) {
                     viewIds.add(viewId)
@@ -384,6 +391,11 @@ class FoxioAccessibilityService :
                         ytTitle = text
                     } else if ((viewId.contains("channel_name") || viewId.contains("owner_text")) && text.isNotEmpty() && ytChannel == null) {
                         ytChannel = text
+                    }
+                } else if (ytTitle == null && text.length in 14..180 && desc.isEmpty() && !node.isClickable) {
+                    val lower = text.lowercase()
+                    if (lower !in UI_CHROME_LABELS && !lower.endsWith("views") && !lower.endsWith("ago")) {
+                        ytTitle = text
                     }
                 }
                 if (depth < MAX_BFS_DEPTH) {
@@ -407,6 +419,8 @@ class FoxioAccessibilityService :
     companion object {
         private const val YOUTUBE_PKG = "com.google.android.youtube"
         private const val INSTAGRAM_PKG = "com.instagram.android"
+        private val UI_CHROME_LABELS =
+            setOf("subscribe", "subscribed", "share", "remix", "download", "save", "comments", "shorts", "home", "subscriptions", "you")
         private val SETTINGS_PACKAGES =
             setOf(
                 "com.android.settings",

@@ -45,6 +45,13 @@ class ShortFormDetectorTest {
                 selectedTabLabels = emptyList(),
             ),
         )
+        assertTrue(
+            ShortFormDetector.isYouTubeShortsVisible(
+                viewIds = listOf("com.google.android.youtube:id/reel_player_page_container"),
+                contentDescriptions = emptyList(),
+                selectedTabLabels = emptyList(),
+            ),
+        )
     }
 
     @Test

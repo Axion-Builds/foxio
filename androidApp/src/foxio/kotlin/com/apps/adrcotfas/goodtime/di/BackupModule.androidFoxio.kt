@@ -49,6 +49,7 @@ val distributionModule: Module =
                 timerManager = get(),
                 settingsRepository = get(),
                 foxioRepository = get(),
+                localDataRepository = get(),
                 ioScope = get(named(IO_SCOPE)),
             )
         }
