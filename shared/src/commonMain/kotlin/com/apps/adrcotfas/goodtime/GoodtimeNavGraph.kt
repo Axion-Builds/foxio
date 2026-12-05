@@ -17,20 +17,13 @@
  */
 package com.apps.adrcotfas.goodtime
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material3.Text
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import com.apps.adrcotfas.goodtime.backup.BackupScreen
 import com.apps.adrcotfas.goodtime.billing.ProScreen
+import com.apps.adrcotfas.goodtime.block.BlockScreen
 import com.apps.adrcotfas.goodtime.labels.addedit.AddEditLabelScreen
 import com.apps.adrcotfas.goodtime.labels.archived.ArchivedLabelsScreen
 import com.apps.adrcotfas.goodtime.labels.main.LabelsScreen
@@ -40,7 +33,6 @@ import com.apps.adrcotfas.goodtime.main.AddEditLabelDest
 import com.apps.adrcotfas.goodtime.main.ArchivedLabelsDest
 import com.apps.adrcotfas.goodtime.main.BackupDest
 import com.apps.adrcotfas.goodtime.main.BlockDest
-import com.apps.adrcotfas.goodtime.main.FoxioBottomNavPill
 import com.apps.adrcotfas.goodtime.main.FoxioNavTab
 import com.apps.adrcotfas.goodtime.main.LabelsDest
 import com.apps.adrcotfas.goodtime.main.LicensesDest
@@ -112,33 +104,35 @@ fun NavGraphBuilder.goodtimeNavGraph(
     composable<StatsDest> {
         StatisticsScreen(
             onNavigateBack = navController::popBackStack2,
+            onSelectNavTab = { tab ->
+                when (tab) {
+                    FoxioNavTab.HOME -> navController.popBackStack2()
+
+                    FoxioNavTab.REPORT -> Unit
+
+                    FoxioNavTab.BLOCK -> {
+                        navController.popBackStack()
+                        navController.navigate(BlockDest)
+                    }
+                }
+            },
         )
     }
     composable<BlockDest> {
-        Box(
-            modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing),
-        ) {
-            Text(
-                text = "App Blocker & Tokens",
-                modifier = Modifier.align(Alignment.Center),
-            )
-            FoxioBottomNavPill(
-                selectedTab = FoxioNavTab.BLOCK,
-                onSelectTab = { tab ->
-                    when (tab) {
-                        FoxioNavTab.HOME -> navController.popBackStack2()
+        BlockScreen(
+            onSelectNavTab = { tab ->
+                when (tab) {
+                    FoxioNavTab.HOME -> navController.popBackStack2()
 
-                        FoxioNavTab.REPORT -> {
-                            navController.popBackStack()
-                            navController.navigate(StatsDest)
-                        }
-
-                        FoxioNavTab.BLOCK -> Unit
+                    FoxioNavTab.REPORT -> {
+                        navController.popBackStack()
+                        navController.navigate(StatsDest)
                     }
-                },
-                modifier = Modifier.align(Alignment.BottomCenter),
-            )
-        }
+
+                    FoxioNavTab.BLOCK -> Unit
+                }
+            },
+        )
     }
     composable<SettingsDest> {
         SettingsScreen(

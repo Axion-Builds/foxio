@@ -17,6 +17,7 @@
  */
 package com.apps.adrcotfas.goodtime.di
 
+import com.apps.adrcotfas.goodtime.block.BlockViewModel
 import com.apps.adrcotfas.goodtime.labels.addedit.AddEditLabelViewModel
 import com.apps.adrcotfas.goodtime.labels.main.LabelsViewModel
 import com.apps.adrcotfas.goodtime.main.MainViewModel
@@ -26,6 +27,7 @@ import com.apps.adrcotfas.goodtime.settings.SettingsViewModel
 import com.apps.adrcotfas.goodtime.settings.TimerProfileViewModel
 import com.apps.adrcotfas.goodtime.settings.about.AboutViewModel
 import com.apps.adrcotfas.goodtime.settings.about.AcknowledgementsViewModel
+import com.apps.adrcotfas.goodtime.stats.FoxioReportViewModel
 import com.apps.adrcotfas.goodtime.stats.StatisticsHistoryViewModel
 import com.apps.adrcotfas.goodtime.stats.StatisticsViewModel
 import org.koin.core.module.Module
@@ -45,6 +47,8 @@ val viewModelModule: Module =
         viewModelOf(::AcknowledgementsViewModel)
         viewModel { StatisticsViewModel(get(), get(), get(), get()) }
         viewModel { StatisticsHistoryViewModel(get(), get()) }
+        viewModelOf(::BlockViewModel)
+        viewModel { FoxioReportViewModel(get(), get(), get(), get(), get()) }
     }
 
 val mainModule: Module =

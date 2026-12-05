@@ -47,11 +47,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.backhandler.BackHandler
+import androidx.compose.ui.graphics.Color
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.apps.adrcotfas.goodtime.bl.LabelData
+import com.apps.adrcotfas.goodtime.bl.TimeProvider
 import com.apps.adrcotfas.goodtime.bl.isDefault
 import com.apps.adrcotfas.goodtime.data.model.Label
+import com.apps.adrcotfas.goodtime.main.FoxioBottomNavPill
+import com.apps.adrcotfas.goodtime.main.FoxioNavTab
 import com.apps.adrcotfas.goodtime.ui.ConfirmationDialog
 import com.apps.adrcotfas.goodtime.ui.DatePickerDialog
 import com.apps.adrcotfas.goodtime.ui.DragHandle
@@ -92,12 +97,19 @@ private enum class TabType {
 @Composable
 fun StatisticsScreen(
     onNavigateBack: () -> Unit,
+    onSelectNavTab: (FoxioNavTab) -> Unit = {},
     viewModel: StatisticsViewModel = koinViewModel(),
     historyViewModel: StatisticsHistoryViewModel = koinViewModel(),
+    foxioReportViewModel: FoxioReportViewModel = koinViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val historyUiState by historyViewModel.uiState.collectAsStateWithLifecycle()
+    val foxioReportState by foxioReportViewModel.uiState.collectAsStateWithLifecycle()
     val isLoadingHistoryChartData = historyUiState.isLoading
+    LifecycleResumeEffect(Unit) {
+        foxioReportViewModel.refreshUsageStats()
+        onPauseOrDispose { }
+    }
     val sessionsPagingItems = viewModel.pagedSessions.collectAsLazyPagingItems()
     val historyListState = rememberLazyListState()
 
@@ -122,6 +134,7 @@ fun StatisticsScreen(
     }
 
     Scaffold(
+        containerColor = Color.Transparent,
         topBar = {
             StatisticsScreenTopBar(
                 onNavigateBack = onNavigateBack,
@@ -159,64 +172,55 @@ fun StatisticsScreen(
                     CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
                 }
             } else {
-                Column(
-                    modifier = Modifier.padding(paddingValues),
-                ) {
-                    AnimatedVisibility(!uiState.showSelectionUi) {
-                        SecondaryTabRow(
-                            selectedTabIndex = type.ordinal,
-                            modifier = Modifier.wrapContentSize(),
-                            divider = { SubtleHorizontalDivider() },
-                        ) {
-                            titles.forEachIndexed { index, title ->
-                                Tab(
-                                    selected = type == TabType.entries[index],
-                                    onClick = { type = TabType.entries[index] },
-                                    text = { Text(title) },
-                                )
+                Box(modifier = Modifier.fillMaxSize().padding(paddingValues)) {
+                    Column(modifier = Modifier.fillMaxSize()) {
+                        AnimatedVisibility(!uiState.showSelectionUi) {
+                            SecondaryTabRow(
+                                selectedTabIndex = type.ordinal,
+                                modifier = Modifier.wrapContentSize(),
+                                divider = { SubtleHorizontalDivider() },
+                            ) {
+                                titles.forEachIndexed { index, title ->
+                                    Tab(
+                                        selected = type == TabType.entries[index],
+                                        onClick = { type = TabType.entries[index] },
+                                        text = { Text(title) },
+                                    )
+                                }
                             }
                         }
-                    }
 
-                    when (type) {
-                        TabType.Overview ->
-                            OverviewTab(
-                                firstDayOfWeek = uiState.firstDayOfWeek,
-                                workDayStart = uiState.workDayStart,
-                                is24HourFormat = uiState.is24HourFormat,
-                                statisticsSettings = uiState.statisticsSettings,
-                                statisticsData = uiState.statisticsData,
-                                onChangeOverviewType = {
-                                    viewModel.setOverviewType(it)
-                                },
-                                onChangeOverviewDurationType = {
-                                    viewModel.setOverviewDurationType(it)
-                                },
-                                onChangePieChartOverviewType = {
-                                    viewModel.setPieChartViewType(it)
-                                },
-                                historyChartViewModel = historyViewModel,
-                            )
+                        when (type) {
+                            TabType.Overview ->
+                                FoxioReportTab(
+                                    summary = foxioReportState.summary,
+                                    range = foxioReportState.range,
+                                    streakDays = foxioReportState.streakDays,
+                                    hasUsageAccess = foxioReportState.hasUsageAccess,
+                                    onSelectRange = foxioReportViewModel::selectRange,
+                                    onRequestUsageAccess = foxioReportViewModel::openUsageAccessSettings,
+                                    modifier = Modifier.weight(1f),
+                                )
 
-                        TabType.Timeline -> {
-                            TimelineTab(
-                                listState = historyListState,
-                                sessions = sessionsPagingItems,
-                                selection = uiState.selection,
-                                labels = uiState.labels,
-                                onClick = { session ->
-                                    if (uiState.showSelectionUi) {
-                                        viewModel.toggleSessionIsSelected(session.id)
-                                    } else {
-                                        viewModel.onAddEditSession(session)
-                                    }
-                                },
-                                onLongClick = {
-                                    viewModel.toggleSessionIsSelected(it.id)
-                                },
-                            )
+                            TabType.Timeline ->
+                                FoxioTimelineTab(
+                                    sessions = foxioReportState.sessions,
+                                    shieldEvents = foxioReportState.shieldEvents,
+                                    today =
+                                    Instant
+                                        .fromEpochMilliseconds(TimeProvider.now())
+                                        .toLocalDateTime(TimeZone.currentSystemDefault())
+                                        .date,
+                                    modifier = Modifier.weight(1f),
+                                )
                         }
                     }
+
+                    FoxioBottomNavPill(
+                        selectedTab = FoxioNavTab.REPORT,
+                        onSelectTab = onSelectNavTab,
+                        modifier = Modifier.align(Alignment.BottomCenter),
+                    )
                 }
 
                 val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
