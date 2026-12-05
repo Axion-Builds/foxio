@@ -19,7 +19,6 @@ package com.apps.adrcotfas.goodtime.main
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColor
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -35,7 +34,6 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -73,7 +71,6 @@ import com.apps.adrcotfas.goodtime.bl.TimerManager
 import com.apps.adrcotfas.goodtime.bl.getLabelData
 import com.apps.adrcotfas.goodtime.common.isPortrait
 import com.apps.adrcotfas.goodtime.data.model.Label
-import com.apps.adrcotfas.goodtime.data.settings.isDarkTheme
 import com.apps.adrcotfas.goodtime.main.dialcontrol.DialConfig
 import com.apps.adrcotfas.goodtime.main.dialcontrol.DialControl
 import com.apps.adrcotfas.goodtime.main.dialcontrol.DialControlButton
@@ -86,6 +83,7 @@ import com.apps.adrcotfas.goodtime.settings.permissions.getPermissionsState
 import com.apps.adrcotfas.goodtime.settings.permissions.rememberAlarmPermissionRequester
 import com.apps.adrcotfas.goodtime.settings.timerstyle.InitTimerStyle
 import com.apps.adrcotfas.goodtime.ui.ConfirmationDialog
+import com.apps.adrcotfas.goodtime.ui.LocalFoxioPalette
 import goodtime_productivity.shared.generated.resources.Res
 import goodtime_productivity.shared.generated.resources.main_reset_break_budget
 import kotlinx.coroutines.delay
@@ -147,27 +145,52 @@ fun MainScreen(
         )
 
     dialControlState.updateEnabledOptions(timerUiState)
+    val activeTagName =
+        label.label.name.let { if (it == Label.DEFAULT_LABEL_NAME) "Focus" else it }
+    val chromeState =
+        HomeChromePolicy.resolve(
+            isActive = timerUiState.isActive,
+            isPaused = timerUiState.isPaused,
+            isBreak = timerUiState.isBreak,
+            activeTagName = activeTagName,
+            barHiddenByTap = hideBottomBar(),
+        )
+
     val gestureModifier =
         dialControlState.let {
             Modifier
-                .pointerInput(it) {
+                .pointerInput(it, chromeState.dialControlEnabled) {
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false)
                         it.onDown(position = down.position)
                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        var change =
-                            awaitTouchSlopOrCancellation(pointerId = down.id) { change, _ ->
-                                change.consume()
-                            }
-                        while (change != null && change.pressed) {
-                            change =
-                                awaitDragOrCancellation(change.id)?.also { inputChange ->
-                                    if (inputChange.pressed && timerUiState.isActive) {
-                                        dialControlState.onDrag(dragAmount = inputChange.positionChange())
-                                    }
+                        val holdJob =
+                            if (chromeState.dialControlEnabled) {
+                                coroutineScope.launch {
+                                    delay(280.milliseconds)
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    it.revealDial()
                                 }
+                            } else {
+                                null
+                            }
+                        try {
+                            var change =
+                                awaitTouchSlopOrCancellation(pointerId = down.id) { change, _ ->
+                                    change.consume()
+                                }
+                            while (change != null && change.pressed) {
+                                change =
+                                    awaitDragOrCancellation(change.id)?.also { inputChange ->
+                                        if (inputChange.pressed && chromeState.dialControlEnabled) {
+                                            dialControlState.onDrag(dragAmount = inputChange.positionChange())
+                                        }
+                                    }
+                            }
+                        } finally {
+                            holdJob?.cancel()
+                            it.onRelease()
                         }
-                        it.onRelease()
                     }
                 }
         }
@@ -179,18 +202,8 @@ fun MainScreen(
         yOffset = yOffset,
     )
 
-    val isDarkTheme = uiState.darkThemePreference.isDarkTheme(isSystemInDarkTheme())
-    val backgroundColor by animateColorAsState(
-        if (isDarkTheme &&
-            uiState.trueBlackMode &&
-            timerUiState.isActive
-        ) {
-            Color.Black
-        } else {
-            MaterialTheme.colorScheme.surface
-        },
-        label = "main background color",
-    )
+    val foxioPalette = LocalFoxioPalette.current
+    val backgroundColor = foxioPalette.background
 
     val flashScreenBackgroundColor by
         if (timerUiState.isFinished && uiState.flashScreen) {
@@ -224,8 +237,12 @@ fun MainScreen(
         enter = fadeIn(),
         exit = fadeOut(),
     ) {
-        Scaffold(modifier = Modifier.fillMaxSize()) { _ ->
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            containerColor = Color.Transparent,
+        ) { _ ->
             Surface(
+                color = Color.Transparent,
                 modifier =
                 Modifier
                     .fillMaxSize()
@@ -240,8 +257,13 @@ fun MainScreen(
                     modifier =
                     Modifier
                         .fillMaxSize()
-                        .background(flashScreenBackgroundColor)
-                        .windowInsetsPadding(WindowInsets.safeDrawing),
+                        .background(
+                            if (timerUiState.isFinished && uiState.flashScreen) {
+                                flashScreenBackgroundColor
+                            } else {
+                                Color.Transparent
+                            },
+                        ).windowInsetsPadding(WindowInsets.safeDrawing),
                     contentAlignment = Alignment.Center,
                 ) {
                     val tutorialModifier =
@@ -262,13 +284,14 @@ fun MainScreen(
                         Modifier.graphicsLayer {
                             alpha = if (dialControlState.isDragging) 0.38f else 1f
                         }
-                    MainTimerView(
+                    FoxioMainTimerView(
                         modifier = alphaModifier.then(modifier),
                         state = dialControlState,
+                        chromeState = chromeState,
                         gestureModifier = gestureModifier.then(tutorialModifier),
                         timerUiState = timerUiState,
                         displayTime = { displayTimeState.value },
-                        timerStyle = timerStyle,
+                        appearance = uiState.foxioAppearance,
                         domainLabel = label,
                         onStart = {
                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -286,8 +309,6 @@ fun MainScreen(
                                 }
                             }
                         },
-                        onLongClick = { navController.navigate(SettingsDest) },
-                        onBreakBudgetClick = { showResetBreakBudgetDialog = true },
                     )
                     DialControl(
                         modifier = modifier,
@@ -305,15 +326,25 @@ fun MainScreen(
                             onClose = { viewModel.setShowTutorial(false) },
                         )
                     } else {
-                        BottomAppBar(
+                        FoxioHomeTopBar(
+                            visible = chromeState.showCorners,
+                            tagName = activeTagName,
+                            badgeCount = actionBadgeItemCount,
+                            onTagClick = { showSelectLabelDialog = true },
+                            onSettingsClick = { navController.navigate(SettingsDest) },
+                            modifier = Modifier.align(Alignment.TopCenter),
+                        )
+                        FoxioBottomNavPill(
+                            visible = chromeState.showBottomNav,
+                            selectedTab = FoxioNavTab.HOME,
+                            onSelectTab = { tab ->
+                                when (tab) {
+                                    FoxioNavTab.HOME -> Unit
+                                    FoxioNavTab.REPORT -> navController.navigate(StatsDest)
+                                    FoxioNavTab.BLOCK -> navController.navigate(BlockDest)
+                                }
+                            },
                             modifier = Modifier.align(Alignment.BottomCenter),
-                            hide = hideBottomBar(),
-                            onShowSheet = { showNavigationSheet = true },
-                            onLabelClick = { showSelectLabelDialog = true },
-                            labelData = label.getLabelData(),
-                            sessionCountToday = uiState.sessionCountToday,
-                            badgeItemCount = actionBadgeItemCount,
-                            navController = navController,
                         )
                     }
                 }

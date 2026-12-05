@@ -86,6 +86,12 @@ class DialControlState<T>(
         containerOffset = position
     }
 
+    fun revealDial() {
+        if (!isDragging) {
+            isDragging = true
+        }
+    }
+
     fun onRelease() {
         isDragging = false
         isPressed = false

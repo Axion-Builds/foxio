@@ -17,6 +17,14 @@
  */
 package com.apps.adrcotfas.goodtime
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
@@ -31,6 +39,9 @@ import com.apps.adrcotfas.goodtime.main.AcknowledgementsDest
 import com.apps.adrcotfas.goodtime.main.AddEditLabelDest
 import com.apps.adrcotfas.goodtime.main.ArchivedLabelsDest
 import com.apps.adrcotfas.goodtime.main.BackupDest
+import com.apps.adrcotfas.goodtime.main.BlockDest
+import com.apps.adrcotfas.goodtime.main.FoxioBottomNavPill
+import com.apps.adrcotfas.goodtime.main.FoxioNavTab
 import com.apps.adrcotfas.goodtime.main.LabelsDest
 import com.apps.adrcotfas.goodtime.main.LicensesDest
 import com.apps.adrcotfas.goodtime.main.MainDest
@@ -102,6 +113,32 @@ fun NavGraphBuilder.goodtimeNavGraph(
         StatisticsScreen(
             onNavigateBack = navController::popBackStack2,
         )
+    }
+    composable<BlockDest> {
+        Box(
+            modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing),
+        ) {
+            Text(
+                text = "App Blocker & Tokens",
+                modifier = Modifier.align(Alignment.Center),
+            )
+            FoxioBottomNavPill(
+                selectedTab = FoxioNavTab.BLOCK,
+                onSelectTab = { tab ->
+                    when (tab) {
+                        FoxioNavTab.HOME -> navController.popBackStack2()
+
+                        FoxioNavTab.REPORT -> {
+                            navController.popBackStack()
+                            navController.navigate(StatsDest)
+                        }
+
+                        FoxioNavTab.BLOCK -> Unit
+                    }
+                },
+                modifier = Modifier.align(Alignment.BottomCenter),
+            )
+        }
     }
     composable<SettingsDest> {
         SettingsScreen(

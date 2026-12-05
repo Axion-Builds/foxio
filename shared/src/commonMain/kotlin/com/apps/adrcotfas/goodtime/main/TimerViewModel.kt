@@ -32,6 +32,7 @@ import com.apps.adrcotfas.goodtime.bl.isBreak
 import com.apps.adrcotfas.goodtime.bl.isPaused
 import com.apps.adrcotfas.goodtime.common.InstallDateProvider
 import com.apps.adrcotfas.goodtime.common.Time
+import com.apps.adrcotfas.goodtime.data.foxio.FoxioAppearanceSettings
 import com.apps.adrcotfas.goodtime.data.local.LocalDataRepository
 import com.apps.adrcotfas.goodtime.data.settings.LongBreakData
 import com.apps.adrcotfas.goodtime.data.settings.SettingsRepository
@@ -96,6 +97,7 @@ data class TimerMainUiState(
     val showTutorial: Boolean = false,
     val isPro: Boolean = false,
     val pipMode: Boolean = true,
+    val foxioAppearance: FoxioAppearanceSettings = FoxioAppearanceSettings(),
 )
 
 private data class TimerScreenSettings(
@@ -104,6 +106,7 @@ private data class TimerScreenSettings(
     val isPro: Boolean,
     val showTutorial: Boolean,
     val flashScreen: Boolean,
+    val foxioAppearance: FoxioAppearanceSettings,
 )
 
 class TimerViewModel(
@@ -180,6 +183,7 @@ class TimerViewModel(
                         isPro = it.isPro,
                         showTutorial = it.showTutorial,
                         flashScreen = it.flashScreen,
+                        foxioAppearance = it.foxioAppearance,
                     )
                 }.collect { settings ->
                     val uiSettings = settings.uiSettings
@@ -197,6 +201,7 @@ class TimerViewModel(
                             isPro = settings.isPro,
                             showTutorial = settings.showTutorial,
                             pipMode = uiSettings.pipMode,
+                            foxioAppearance = settings.foxioAppearance,
                         )
                     }
                 }
