@@ -45,6 +45,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.first
 import okio.FileSystem
 import okio.Path.Companion.toPath
 import org.koin.core.component.KoinComponent
@@ -113,6 +114,15 @@ fun coreModule(isDebug: Boolean) = module {
             get<LocalDataRepository>(),
             get<SettingsRepository>(),
             getWith("FinishedSessionsHandler"),
+            onFocusSessionSaved = { durationMinutes ->
+                val settingsRepo = get<SettingsRepository>()
+                val foxioRepo = get<FoxioRepository>()
+                val minsPerToken = settingsRepo.settings.first().foxioBlocker.minutesPerToken
+                foxioRepo.recordFocusSeconds(
+                    addedFocusSec = durationMinutes * 60L,
+                    minutesPerToken = minsPerToken,
+                )
+            },
         )
     }
 

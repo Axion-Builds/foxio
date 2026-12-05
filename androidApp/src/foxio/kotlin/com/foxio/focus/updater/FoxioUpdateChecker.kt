@@ -29,15 +29,18 @@ import com.apps.adrcotfas.goodtime.platform.AppUpdaterBridge
 import com.apps.adrcotfas.goodtime.platform.FoxioUpdateState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.io.File
 import java.io.FileInputStream
 import java.net.HttpURLConnection
+import java.net.URI
 import java.net.URL
 import java.security.MessageDigest
 
@@ -126,11 +129,19 @@ object FoxioUpdateVerifier {
         archiveSignerDigests: Set<String>,
     ): String? {
         if (archivePackage != expectedPackage) return null
-        if (installedSignerDigests.isNotEmpty() && archiveSignerDigests.none { it in installedSignerDigests }) {
+        if (installedSignerDigests.isEmpty() || archiveSignerDigests.isEmpty()) return null
+        if (archiveSignerDigests.none { it in installedSignerDigests }) {
             return null
         }
         return archivePackage
     }
+
+    fun isAllowedDownloadUrl(url: String): Boolean = runCatching {
+        val uri = URI(url.trim())
+        val scheme = uri.scheme?.lowercase()
+        val host = uri.host?.lowercase() ?: return false
+        scheme == "https" && (host == "github.com" || host.endsWith(".githubusercontent.com"))
+    }.getOrDefault(false)
 
     fun extractSha256ForAsset(
         releaseBody: String,
@@ -149,8 +160,11 @@ class AndroidFoxioUpdaterBridge(
 ) : AppUpdaterBridge {
     private val _state = MutableStateFlow<FoxioUpdateState>(FoxioUpdateState.Idle)
     override val state: StateFlow<FoxioUpdateState> = _state.asStateFlow()
+    private var downloadJob: Job? = null
 
     override fun checkForUpdates() {
+        downloadJob?.cancel()
+        deleteCachedUpdates()
         if (BuildConfig.UPDATE_REPO.isBlank()) {
             _state.value = FoxioUpdateState.Failed("Update repository is not configured.")
             return
@@ -207,7 +221,13 @@ class AndroidFoxioUpdaterBridge(
             val picked =
                 FoxioUpdateVerifier.selectBestAsset(assets, Build.SUPPORTED_ABIS.toList())
                     ?: return FoxioUpdateState.Failed("No compatible APK asset found in release $tag.")
+            if (!FoxioUpdateVerifier.isAllowedDownloadUrl(picked.downloadUrl)) {
+                return FoxioUpdateState.Failed("Untrusted download host for ${picked.name}.")
+            }
             val expectedSha = FoxioUpdateVerifier.extractSha256ForAsset(notes, picked.name)
+            if (expectedSha.isNullOrBlank()) {
+                return FoxioUpdateState.Failed("Release $tag is missing required SHA-256 checksum for ${picked.name}.")
+            }
             FoxioUpdateState.UpdateAvailable(
                 latestVersion = tag,
                 notes = notes,
@@ -222,64 +242,100 @@ class AndroidFoxioUpdaterBridge(
 
     override fun downloadAndVerify() {
         val current = _state.value as? FoxioUpdateState.UpdateAvailable ?: return
+        val expectedSha = current.expectedSha256
+        if (expectedSha.isNullOrBlank() || !FoxioUpdateVerifier.isAllowedDownloadUrl(current.downloadUrl)) {
+            _state.value = FoxioUpdateState.Failed("Missing checksum or untrusted download URL.")
+            return
+        }
+        downloadJob?.cancel()
         _state.value = FoxioUpdateState.Downloading(0f)
-        ioScope.launch {
-            val updatesDir = File(context.cacheDir, "updates").apply { mkdirs() }
-            val targetApk = File(updatesDir, "foxio-update.apk")
-            if (targetApk.exists()) targetApk.delete()
+        downloadJob =
+            ioScope.launch {
+                val updatesDir = File(context.cacheDir, "updates").apply { mkdirs() }
+                val targetApk = File(updatesDir, "foxio-update.apk")
+                if (targetApk.exists()) targetApk.delete()
 
-            val outcome =
-                runCatching {
-                    val conn =
-                        (URL(current.downloadUrl).openConnection() as HttpURLConnection).apply {
-                            connectTimeout = 15_000
-                            readTimeout = 20_000
-                            setRequestProperty("User-Agent", "Foxio-Android")
-                        }
-                    try {
-                        val total = conn.contentLengthLong.coerceAtLeast(current.sizeBytes).coerceAtLeast(1L)
-                        var copied = 0L
-                        conn.inputStream.use { input ->
-                            targetApk.outputStream().use { out ->
-                                val buf = ByteArray(16_384)
-                                while (true) {
-                                    val n = input.read(buf)
-                                    if (n <= 0) break
-                                    out.write(buf, 0, n)
-                                    copied += n
-                                    _state.value = FoxioUpdateState.Downloading((copied.toFloat() / total.toFloat()).coerceIn(0f, 1f))
+                val outcome =
+                    runCatching {
+                        val conn = openSafeHttpsConnection(current.downloadUrl)
+                        try {
+                            val total = conn.contentLengthLong.coerceAtLeast(current.sizeBytes).coerceAtLeast(1L)
+                            var copied = 0L
+                            conn.inputStream.use { input ->
+                                targetApk.outputStream().use { out ->
+                                    val buf = ByteArray(16_384)
+                                    while (isActive) {
+                                        val n = input.read(buf)
+                                        if (n <= 0) break
+                                        out.write(buf, 0, n)
+                                        copied += n
+                                        _state.value = FoxioUpdateState.Downloading((copied.toFloat() / total.toFloat()).coerceIn(0f, 1f))
+                                    }
                                 }
                             }
+                        } finally {
+                            conn.disconnect()
                         }
-                    } finally {
-                        conn.disconnect()
-                    }
 
-                    val expectedSha = current.expectedSha256
-                    if (!expectedSha.isNullOrBlank()) {
+                        if (!isActive) {
+                            targetApk.delete()
+                            return@launch
+                        }
+
                         val shaOk = FoxioUpdateVerifier.verifyAndCleanupOnMismatch(targetApk, expectedSha)
                         if (!shaOk) {
                             return@runCatching FoxioUpdateState.Failed("SHA-256 verification failed. Deleted file.")
                         }
+
+                        if (!verifyApkIdentity(targetApk)) {
+                            targetApk.delete()
+                            return@runCatching FoxioUpdateState.Failed("APK package ID or signing certificate mismatch.")
+                        }
+
+                        FoxioUpdateState.ReadyToInstall(
+                            apkPath = targetApk.absolutePath,
+                            version = current.latestVersion,
+                        )
+                    }.getOrElse { err ->
+                        if (targetApk.exists()) targetApk.delete()
+                        FoxioUpdateState.Failed(err.message ?: "Download failed.")
                     }
 
-                    if (!verifyApkIdentity(targetApk)) {
-                        targetApk.delete()
-                        return@runCatching FoxioUpdateState.Failed("APK package ID or signing certificate mismatch.")
+                withContext(Dispatchers.Main.immediate) {
+                    if (isActive && _state.value !is FoxioUpdateState.Idle) {
+                        _state.value = outcome
                     }
-
-                    FoxioUpdateState.ReadyToInstall(
-                        apkPath = targetApk.absolutePath,
-                        version = current.latestVersion,
-                    )
-                }.getOrElse { err ->
-                    if (targetApk.exists()) targetApk.delete()
-                    FoxioUpdateState.Failed(err.message ?: "Download failed.")
                 }
-
-            withContext(Dispatchers.Main.immediate) {
-                _state.value = outcome
             }
+    }
+
+    private fun openSafeHttpsConnection(initialUrl: String): HttpURLConnection {
+        var currentUrl = initialUrl
+        repeat(4) {
+            require(FoxioUpdateVerifier.isAllowedDownloadUrl(currentUrl)) { "Untrusted redirect target." }
+            val conn =
+                (URL(currentUrl).openConnection() as HttpURLConnection).apply {
+                    instanceFollowRedirects = false
+                    connectTimeout = 15_000
+                    readTimeout = 20_000
+                    setRequestProperty("User-Agent", "Foxio-Android")
+                }
+            val code = conn.responseCode
+            if (code in 300..399) {
+                val location = conn.getHeaderField("Location").orEmpty()
+                conn.disconnect()
+                currentUrl = location
+            } else {
+                require(code in 200..299) { "Download server returned HTTP $code" }
+                return conn
+            }
+        }
+        error("Too many redirects downloading update.")
+    }
+
+    private fun deleteCachedUpdates() {
+        runCatching {
+            File(context.cacheDir, "updates").takeIf { it.exists() }?.listFiles()?.forEach { it.delete() }
         }
     }
 
@@ -352,6 +408,9 @@ class AndroidFoxioUpdaterBridge(
     }
 
     override fun dismiss() {
+        downloadJob?.cancel()
+        downloadJob = null
+        deleteCachedUpdates()
         _state.value = FoxioUpdateState.Idle
     }
 }

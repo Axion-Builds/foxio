@@ -90,8 +90,11 @@ fun GoodtimeApp(
             isSystemDark = isSystemInDarkTheme(),
         )
     val isDarkTheme = resolvedPalette.isDark
-    var showLaunchSplash by rememberSaveable {
-        mutableStateOf(isFoxio() && uiState.foxioAppearance.launchAnimationEnabled)
+    var launchSplashDismissed by rememberSaveable { mutableStateOf(!isFoxio()) }
+    LaunchedEffect(uiState.loading, uiState.foxioAppearance.launchAnimationEnabled) {
+        if (!uiState.loading && !uiState.foxioAppearance.launchAnimationEnabled) {
+            launchSplashDismissed = true
+        }
     }
     LaunchedEffect(isDarkTheme) {
         platformContext.configureSystemBars(
@@ -210,10 +213,15 @@ fun GoodtimeApp(
                     )
                 }
             }
-            if (showLaunchSplash) {
+            val shouldShowLaunchSplash =
+                isFoxio() &&
+                    !launchSplashDismissed &&
+                    (uiState.loading || uiState.foxioAppearance.launchAnimationEnabled)
+            if (shouldShowLaunchSplash) {
                 FoxioLaunchOverlay(
                     feel = uiState.foxioAppearance.motionFeel,
-                    onFinished = { showLaunchSplash = false },
+                    readyToAnimate = !uiState.loading,
+                    onFinished = { launchSplashDismissed = true },
                 )
             }
             FoxioUpdateDialog(

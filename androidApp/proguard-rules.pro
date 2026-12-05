@@ -31,3 +31,7 @@
 -dontwarn javax.naming.**
 -dontwarn org.ietf.jgss.**
 -dontwarn org.apache.http.**
+
+# ===== Foxio serialized models & navigation routes =====
+-keep class com.apps.adrcotfas.goodtime.data.foxio.** { *; }
+-keep class com.apps.adrcotfas.goodtime.*Dest* { *; }

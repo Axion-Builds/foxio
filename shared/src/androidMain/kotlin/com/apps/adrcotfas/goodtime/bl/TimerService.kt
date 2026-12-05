@@ -23,11 +23,13 @@ import android.content.Intent
 import android.widget.Toast
 import co.touchlab.kermit.Logger
 import com.apps.adrcotfas.goodtime.bl.notifications.NotificationArchManager
+import com.apps.adrcotfas.goodtime.data.settings.SettingsRepository
 import com.apps.adrcotfas.goodtime.di.MAIN_SCOPE
 import com.apps.adrcotfas.goodtime.di.injectLogger
 import goodtime_productivity.shared.generated.resources.Res
 import goodtime_productivity.shared.generated.resources.main_no_break_budget
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.getString
@@ -41,6 +43,7 @@ class TimerService :
     private val notificationManager: NotificationArchManager by inject()
     private val timerManager: TimerManager by inject()
     private val timeProvider: TimeProvider by inject()
+    private val settingsRepository: SettingsRepository by inject()
 
     private val coroutineScope: CoroutineScope by inject((named(MAIN_SCOPE)))
     private val log: Logger by injectLogger("TimerService")
@@ -112,9 +115,12 @@ class TimerService :
 
     private suspend fun startInProgressForeground(data: DomainTimerData) {
         try {
+            val statusBarEnabled =
+                runCatching { settingsRepository.settings.first().foxioAppearance.statusBarLiveTimerEnabled }
+                    .getOrDefault(true)
             startForeground(
                 NotificationArchManager.IN_PROGRESS_NOTIFICATION_ID,
-                notificationManager.buildInProgressNotification(data),
+                notificationManager.buildInProgressNotification(data, statusBarEnabled),
             )
         } catch (e: IllegalStateException) {
             log.w(e) { "Could not start the service in foreground" }

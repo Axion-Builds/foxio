@@ -117,4 +117,21 @@ class FinishedSessionsHandlerTest {
         assertEquals(session.duration, stored.duration)
         assertEquals("", stored.notes)
     }
+
+    @Test
+    fun `saveSession invokes onFocusSessionSaved only for positive work sessions`() = runTest(testDispatcher) {
+        val awardedDurations = mutableListOf<Long>()
+        val hookHandler =
+            FinishedSessionsHandler(
+                coroutineScope = testScope,
+                repo = repo,
+                settingsRepo = settingsRepo,
+                log = Logger(StaticConfig()),
+                onFocusSessionSaved = { duration -> awardedDurations.add(duration) },
+            )
+        hookHandler.saveSession(session)
+        hookHandler.saveSession(session.copy(isWork = false, duration = 10))
+
+        assertEquals(listOf(25L), awardedDurations)
+    }
 }

@@ -56,7 +56,12 @@
 
         <service
             android:name="com.foxio.focus.overlay.FloatingTimerPillService"
-            android:exported="false" />
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Floating focus timer pill overlay during active sessions" />
+        </service>
 
         <service
             android:name="com.foxio.focus.blocker.FoxioAccessibilityService"

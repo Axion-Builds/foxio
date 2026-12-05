@@ -72,7 +72,10 @@ class NotificationArchManager(
         }
     }
 
-    suspend fun buildInProgressNotification(data: DomainTimerData): Notification {
+    suspend fun buildInProgressNotification(
+        data: DomainTimerData,
+        statusBarLiveTimerEnabled: Boolean = true,
+    ): Notification {
         val isFocus = data.runtime.type.isFocus
         val stateText = getString(if (isFocus) Res.string.stats_focus else Res.string.stats_break)
         return NotificationCompat
@@ -83,14 +86,14 @@ class NotificationArchManager(
                 setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 setContentIntent(createOpenActivityIntent(activityClass))
                 setOngoing(true)
-                setRequestPromotedOngoing(true)
+                setRequestPromotedOngoing(statusBarLiveTimerEnabled)
                 setOnlyAlertOnce(true)
                 setSilent(true)
                 setAutoCancel(false)
                 when {
                     Build.VERSION.SDK_INT >= 37 -> setMetricTimer(data, stateText)
                     Build.VERSION.SDK_INT < 36 -> setCustomViewTimer(data, stateText)
-                    else -> setChronometerTimer(data, stateText)
+                    else -> setChronometerTimer(data, stateText, statusBarLiveTimerEnabled)
                 }
                 inProgressActions(data).forEach { addAction(it) }
             }.build()
@@ -141,6 +144,7 @@ class NotificationArchManager(
     private fun NotificationCompat.Builder.setChronometerTimer(
         data: DomainTimerData,
         stateText: String,
+        statusBarLiveTimerEnabled: Boolean,
     ) {
         val spec =
             LiveTimerNotificationSpec.build(
@@ -148,6 +152,7 @@ class NotificationArchManager(
                 sdkInt = Build.VERSION.SDK_INT,
                 nowSystemMs = System.currentTimeMillis(),
                 nowElapsedMs = SystemClock.elapsedRealtime(),
+                statusBarLiveTimerEnabled = statusBarLiveTimerEnabled,
             )
         setContentTitle(stateText)
         setSubText(data.labelSubText())
@@ -322,15 +327,16 @@ data class LiveTimerNotificationSpec(
             sdkInt: Int,
             nowSystemMs: Long,
             nowElapsedMs: Long,
+            statusBarLiveTimerEnabled: Boolean = true,
         ): LiveTimerNotificationSpec {
             val isRunning = data.runtime.state != TimerState.PAUSED
             val countdown = data.isCurrentSessionCountdown()
             val chronoBase =
                 if (countdown) data.runtime.endTime else data.runtime.startTime + data.runtime.timeSpentPaused
-            val showChrono = isRunning && sdkInt >= 36
-            val shortText = if (!isRunning) formatMillisToTime(data.runtime.timeAtPause) else null
+            val showChrono = statusBarLiveTimerEnabled && isRunning && sdkInt >= 36
+            val shortText = if (statusBarLiveTimerEnabled && !isRunning) formatMillisToTime(data.runtime.timeAtPause) else null
             return LiveTimerNotificationSpec(
-                requestPromotedOngoing = true,
+                requestPromotedOngoing = statusBarLiveTimerEnabled,
                 usesChronometer = showChrono,
                 showWhen = showChrono,
                 countdown = countdown,

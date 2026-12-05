@@ -74,6 +74,7 @@ import com.apps.adrcotfas.goodtime.main.MainViewModel
 import com.apps.adrcotfas.goodtime.platform.BlockerBridge
 import com.apps.adrcotfas.goodtime.platform.InstalledAppInfo
 import com.apps.adrcotfas.goodtime.platform.isFDroid
+import com.apps.adrcotfas.goodtime.platform.isFoxio
 import com.apps.adrcotfas.goodtime.ui.LocalFoxioPalette
 import goodtime_productivity.shared.generated.resources.Res
 import goodtime_productivity.shared.generated.resources.intro1
@@ -194,7 +195,7 @@ fun OnboardingScreen(
                 shape = CircleShape,
                 onClick = {
                     if (isLastPage) {
-                        if (!isFDroid() && !uiState.isPro) {
+                        if (!isFDroid() && !isFoxio() && !uiState.isPro) {
                             showPro = true
                         } else {
                             finish()

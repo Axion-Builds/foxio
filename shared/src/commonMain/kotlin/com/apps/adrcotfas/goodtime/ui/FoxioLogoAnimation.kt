@@ -21,6 +21,8 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -54,17 +56,19 @@ import kotlinx.coroutines.delay
 @Composable
 fun FoxioLaunchOverlay(
     feel: MotionFeel,
+    readyToAnimate: Boolean = true,
     onFinished: () -> Unit,
 ) {
-    val logoScale = remember { Animatable(0.76f) }
+    val logoScale = remember { Animatable(0.78f) }
     val overlayAlpha = remember { Animatable(1f) }
     val textAlpha = remember { Animatable(0f) }
 
-    LaunchedEffect(Unit) {
+    LaunchedEffect(readyToAnimate) {
+        if (!readyToAnimate) return@LaunchedEffect
         logoScale.animateTo(1f, animationSpec = FoxioMotionSpecs.floatSpring(feel))
-        textAlpha.animateTo(1f, animationSpec = tween(180))
-        delay(220)
-        overlayAlpha.animateTo(0f, animationSpec = tween(220, easing = FoxioMotionSpecs.appleEaseOut))
+        textAlpha.animateTo(1f, animationSpec = tween(140))
+        delay(120)
+        overlayAlpha.animateTo(0f, animationSpec = tween(160, easing = FoxioMotionSpecs.appleEaseOut))
         onFinished()
     }
 
@@ -73,7 +77,12 @@ fun FoxioLaunchOverlay(
         Modifier
             .fillMaxSize()
             .graphicsLayer { alpha = overlayAlpha.value }
-            .background(Color(0xFF09090B)),
+            .background(Color(0xFF09090B))
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = {},
+            ),
         contentAlignment = Alignment.Center,
     ) {
         Column(

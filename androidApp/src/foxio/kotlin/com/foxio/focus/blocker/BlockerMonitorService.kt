@@ -26,6 +26,7 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import com.apps.adrcotfas.goodtime.MainActivity
 import com.apps.adrcotfas.goodtime.app.R
@@ -59,7 +60,8 @@ class BlockerMonitorService :
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var monitorJob: Job? = null
-    private var lastShieldTimestampMs: Long = 0L
+    private var lastShieldElapsedMs: Long = 0L
+    private var cachedForegroundPkg: String? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -88,8 +90,14 @@ class BlockerMonitorService :
                     }
 
                     val unlockRemainingMs = foxioRepository.currentUnlockRemainingMs()
-                    val fgPkg = UsageStatsTracker.queryForegroundPackage(this@BlockerMonitorService)
-                    if (fgPkg != null && fgPkg != packageName && fgPkg !in ACCESSIBILITY_SCOPED_PACKAGES) {
+                    val queriedPkg = UsageStatsTracker.queryForegroundPackage(this@BlockerMonitorService)
+                    if (queriedPkg != null) {
+                        cachedForegroundPkg = queriedPkg
+                    }
+                    val fgPkg = cachedForegroundPkg
+                    val accessibilityActive = AndroidFoxioBlockerBridge.isAccessibilityServiceEnabled(this@BlockerMonitorService)
+                    val skipScopedPkg = accessibilityActive && fgPkg in ACCESSIBILITY_SCOPED_PACKAGES
+                    if (fgPkg != null && fgPkg != packageName && !skipScopedPkg) {
                         val decision =
                             BlockerPolicy.evaluateApp(
                                 packageName = fgPkg,
@@ -108,9 +116,10 @@ class BlockerMonitorService :
     }
 
     private suspend fun launchShieldForApp(pkg: String, rawLabel: String) {
-        val now = System.currentTimeMillis()
-        if (now - lastShieldTimestampMs < SHIELD_DEBOUNCE_MS) return
-        lastShieldTimestampMs = now
+        val nowElapsed = SystemClock.elapsedRealtime()
+        if (nowElapsed - lastShieldElapsedMs < SHIELD_DEBOUNCE_MS) return
+        lastShieldElapsedMs = nowElapsed
+        val nowWall = System.currentTimeMillis()
 
         val appName =
             runCatching {
@@ -118,7 +127,7 @@ class BlockerMonitorService :
                 packageManager.getApplicationLabel(info).toString()
             }.getOrElse { pkg }
         val activeTag = if (rawLabel == Label.DEFAULT_LABEL_NAME) "Focus" else rawLabel
-        val dateIso = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(now))
+        val dateIso = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(nowWall))
         foxioRepository.incrementBlockedAttempt(dateIso, pkg, appName)
         foxioRepository.logShieldEvent(
             packageName = pkg,

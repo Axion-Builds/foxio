@@ -153,8 +153,9 @@ object FoxioReportAggregator {
                     )
                 }.sortedByDescending { it.wastedMinutes }
 
+        val chartBarCount = if (range == FoxioReportRange.THIRTY_DAYS) 30 else 7
         val chartBars =
-            (6 downTo 0).map { offset ->
+            (chartBarCount - 1 downTo 0).map { offset ->
                 val day = today.minus(DatePeriod(days = offset))
                 val dayIso = day.toString()
                 val dayFocus =
@@ -163,7 +164,12 @@ object FoxioReportAggregator {
                         .filter { Instant.fromEpochMilliseconds(it.timestamp).toLocalDateTime(timeZone).date == day }
                         .sumOf { it.duration.toInt() }
                 val dayWaste = usages.filter { it.dateIso == dayIso }.sumOf { it.wastedMinutes }
-                val letter = day.dayOfWeek.name.first().toString()
+                val letter =
+                    if (chartBarCount == 30) {
+                        if (offset % 5 == 0) "${day.dayOfMonth}" else ""
+                    } else {
+                        day.dayOfWeek.name.first().toString()
+                    }
                 DailyFocusWasteBar(letter, dayFocus, dayWaste)
             }
 
@@ -420,9 +426,9 @@ private fun FocusWastedBarChartCard(
         Spacer(Modifier.height(12.dp))
         Canvas(modifier = Modifier.fillMaxWidth().height(88.dp)) {
             val colWidth = size.width / bars.size.coerceAtLeast(1)
-            val barWidth = (colWidth * 0.28f).coerceAtLeast(6.dp.toPx())
-            val gap = 3.dp.toPx()
-            val radius = CornerRadius(4.dp.toPx(), 4.dp.toPx())
+            val barWidth = (colWidth * 0.28f).coerceIn(2.dp.toPx(), 10.dp.toPx())
+            val gap = (barWidth * 0.35f).coerceIn(1.dp.toPx(), 3.dp.toPx())
+            val radius = CornerRadius(3.dp.toPx(), 3.dp.toPx())
             bars.forEachIndexed { idx, bar ->
                 val center = colWidth * idx + colWidth / 2f
                 val focusH = (bar.focusedMinutes.toFloat() / maxVal.toFloat()) * size.height

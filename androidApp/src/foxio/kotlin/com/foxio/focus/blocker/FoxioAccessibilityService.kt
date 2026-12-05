@@ -54,11 +54,17 @@ class FoxioAccessibilityService :
 
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var ytDebounceJob: Job? = null
-    private var lastYoutubeTitle: String = ""
+    private var lastYoutubeTitle: String? = null
+    private var currentForegroundPkg: String? = null
     private var lastShieldLaunchedElapsedMs: Long = 0L
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         val pkg = event?.packageName?.toString() ?: return
+        currentForegroundPkg = pkg
+        if (pkg != YOUTUBE_PKG) {
+            lastYoutubeTitle = null
+            ytDebounceJob?.cancel()
+        }
         val timerData = timerManager.timerData.value
         val activeTag =
             timerData.getLabelName().let {
@@ -80,13 +86,13 @@ class FoxioAccessibilityService :
                         settings = blockerSettings,
                     )
                 if (decision == BlockDecision.BLOCK_SETTINGS_TAMPER) {
-                    performGlobalAction(GLOBAL_ACTION_BACK)
                     launchShield(
                         pkg = pkg,
                         appName = "Settings",
                         activeTag = activeTag,
                         mode = FocusShieldActivity.MODE_TAMPER,
                         eventType = "TAMPER_BLOCKED",
+                        globalAction = GLOBAL_ACTION_BACK,
                     )
                 }
                 return@launch
@@ -102,13 +108,13 @@ class FoxioAccessibilityService :
                         settings = blockerSettings,
                     )
                 if (appDecision == BlockDecision.BLOCK_APP) {
-                    performGlobalAction(GLOBAL_ACTION_HOME)
                     launchShield(
                         pkg = pkg,
                         appName = "Instagram",
                         activeTag = activeTag,
                         mode = FocusShieldActivity.MODE_APP,
                         eventType = "APP_BLOCKED",
+                        globalAction = GLOBAL_ACTION_HOME,
                     )
                     return@launch
                 }
@@ -128,13 +134,13 @@ class FoxioAccessibilityService :
                         settings = blockerSettings,
                     )
                 if (reelsDecision == BlockDecision.BLOCK_SHORTS_REELS) {
-                    performGlobalAction(GLOBAL_ACTION_BACK)
                     launchShield(
                         pkg = pkg,
                         appName = "Instagram Reels",
                         activeTag = activeTag,
                         mode = FocusShieldActivity.MODE_SHORTS,
                         eventType = "REELS_BLOCKED",
+                        globalAction = GLOBAL_ACTION_BACK,
                     )
                 }
                 return@launch
@@ -156,13 +162,14 @@ class FoxioAccessibilityService :
                         settings = blockerSettings,
                     )
                 if (shortsDecision == BlockDecision.BLOCK_SHORTS_REELS) {
-                    performGlobalAction(GLOBAL_ACTION_BACK)
+                    lastYoutubeTitle = null
                     launchShield(
                         pkg = pkg,
                         appName = "YouTube Shorts",
                         activeTag = activeTag,
                         mode = FocusShieldActivity.MODE_SHORTS,
                         eventType = "SHORTS_BLOCKED",
+                        globalAction = GLOBAL_ACTION_BACK,
                     )
                     return@launch
                 }
@@ -173,16 +180,20 @@ class FoxioAccessibilityService :
                         timerType = timerData.runtime.type,
                         settings = blockerSettings,
                     )
-                if (!focusBlockingActive || unlockRemainingMs > 0L) return@launch
+                if (!focusBlockingActive || unlockRemainingMs > 0L) {
+                    lastYoutubeTitle = null
+                    return@launch
+                }
 
                 if (!blockerSettings.youtubeStudyFilterEnabled && pkg in blockerSettings.distractingPackages) {
-                    performGlobalAction(GLOBAL_ACTION_HOME)
+                    lastYoutubeTitle = null
                     launchShield(
                         pkg = pkg,
                         appName = "YouTube",
                         activeTag = activeTag,
                         mode = FocusShieldActivity.MODE_APP,
                         eventType = "APP_BLOCKED",
+                        globalAction = GLOBAL_ACTION_HOME,
                     )
                     return@launch
                 }
@@ -195,6 +206,18 @@ class FoxioAccessibilityService :
                     ytDebounceJob =
                         serviceScope.launch {
                             delay(YOUTUBE_DEBOUNCE_MS)
+                            if (currentForegroundPkg != YOUTUBE_PKG) return@launch
+                            val latestTimer = timerManager.timerData.value
+                            val latestBlocker = settingsRepository.settings.first().foxioBlocker
+                            val latestRemaining = foxioRepository.currentUnlockRemainingMs()
+                            val stillBlocking =
+                                BlockerPolicy.isFocusBlockingActive(
+                                    timerState = latestTimer.runtime.state,
+                                    timerType = latestTimer.runtime.type,
+                                    settings = latestBlocker,
+                                )
+                            if (!stillBlocking || latestRemaining > 0L) return@launch
+
                             val approved =
                                 foxioRepository
                                     .observeStudyChannels()
@@ -207,11 +230,12 @@ class FoxioAccessibilityService :
                                     channelName = channelName,
                                     isShortsVisible = false,
                                     whitelistedChannels = approved,
-                                    filterEnabled = blockerSettings.youtubeStudyFilterEnabled,
+                                    filterEnabled = latestBlocker.youtubeStudyFilterEnabled,
                                 )
                             if (verdict == YouTubeVerdict.DISTRACTING ||
-                                (verdict == YouTubeVerdict.NEUTRAL && pkg in blockerSettings.distractingPackages && timerData.runtime.type == TimerType.FOCUS)
+                                (verdict == YouTubeVerdict.NEUTRAL && pkg in latestBlocker.distractingPackages)
                             ) {
+                                lastYoutubeTitle = null
                                 launchShield(
                                     pkg = pkg,
                                     appName = "YouTube",
@@ -220,6 +244,7 @@ class FoxioAccessibilityService :
                                     eventType = "YOUTUBE_DISTRACTION_CHECK",
                                     channelName = channelName.orEmpty(),
                                     videoTitle = videoTitle,
+                                    globalAction = GLOBAL_ACTION_BACK,
                                 )
                             }
                         }
@@ -236,10 +261,13 @@ class FoxioAccessibilityService :
         eventType: String,
         channelName: String = "",
         videoTitle: String = "",
+        globalAction: Int? = null,
     ) {
         val now = SystemClock.elapsedRealtime()
         if (now - lastShieldLaunchedElapsedMs < SHIELD_COOLDOWN_MS) return
         lastShieldLaunchedElapsedMs = now
+
+        globalAction?.let { performGlobalAction(it) }
 
         val dateIso = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
         foxioRepository.incrementBlockedAttempt(dateIso, pkg, appName)

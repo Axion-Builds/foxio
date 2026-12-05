@@ -55,7 +55,7 @@ object UsageStatsTracker {
 
     fun queryForegroundPackage(
         context: Context,
-        lookbackMs: Long = 10_000L,
+        lookbackMs: Long = 120_000L,
     ): String? {
         if (!hasUsageAccess(context)) return null
         val usm = context.getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager ?: return null
@@ -107,19 +107,23 @@ object UsageStatsTracker {
         val pm = context.packageManager
 
         stats
-            .filter { it.packageName in settings.distractingPackages && it.totalTimeInForeground >= 60_000L }
-            .forEach { stat ->
-                val minutes = (stat.totalTimeInForeground / 60_000L).toInt()
+            .asSequence()
+            .filter { it.packageName in settings.distractingPackages && it.lastTimeUsed >= startOfDay }
+            .groupBy { it.packageName }
+            .forEach { (pkg, pkgStats) ->
+                val totalFgMs = pkgStats.maxOfOrNull { it.totalTimeInForeground } ?: 0L
+                val minutes = (totalFgMs / 60_000L).toInt()
+                if (minutes <= 0) return@forEach
                 val label =
                     runCatching {
-                        val appInfo = pm.getApplicationInfo(stat.packageName, 0)
+                        val appInfo = pm.getApplicationInfo(pkg, 0)
                         pm.getApplicationLabel(appInfo).toString()
-                    }.getOrElse { stat.packageName }
-                val prevBlocked = existingByPkg[stat.packageName]?.blockedCount ?: 0
+                    }.getOrElse { pkg }
+                val prevBlocked = existingByPkg[pkg]?.blockedCount ?: 0
                 foxioRepository.upsertDailyUsage(
                     DailyAppUsageEntity(
                         dateIso = dateIso,
-                        packageName = stat.packageName,
+                        packageName = pkg,
                         appName = label,
                         wastedMinutes = minutes,
                         blockedCount = prevBlocked,

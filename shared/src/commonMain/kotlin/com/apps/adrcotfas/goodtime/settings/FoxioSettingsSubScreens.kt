@@ -230,6 +230,18 @@ fun FoxioAppearanceSubScreen(
                         },
                     )
                     FoxioRow(
+                        title = "Status Bar Live Timer",
+                        subtitle = "Show live ticking countdown in status bar & island",
+                        trailing = {
+                            Switch(
+                                checked = appearance.statusBarLiveTimerEnabled,
+                                onCheckedChange = { v ->
+                                    viewModel.updateFoxioAppearance { it.copy(statusBarLiveTimerEnabled = v) }
+                                },
+                            )
+                        },
+                    )
+                    FoxioRow(
                         title = "Floating Window Timer Pill",
                         subtitle = "Draggable pill visible over fullscreen lectures",
                         showDivider = false,

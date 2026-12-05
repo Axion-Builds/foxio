@@ -28,7 +28,6 @@ import android.provider.Settings
 import androidx.core.content.ContextCompat
 import com.apps.adrcotfas.goodtime.bl.TimerManager
 import com.apps.adrcotfas.goodtime.bl.TimerState
-import com.apps.adrcotfas.goodtime.bl.TimerType
 import com.apps.adrcotfas.goodtime.bl.isActive
 import com.apps.adrcotfas.goodtime.blocker.BlockerPolicy
 import com.apps.adrcotfas.goodtime.data.foxio.FoxioRepository
@@ -53,8 +52,6 @@ class AndroidFoxioBlockerBridge(
     private val ioScope: CoroutineScope,
 ) : BlockerBridge {
     private var observerStarted = false
-    private var lastAwardedStartTime: Long = -1L
-    private var lastAwardedMinutes: Long = 0L
 
     override fun syncMonitoringState() {
         if (!observerStarted) {
@@ -72,27 +69,10 @@ class AndroidFoxioBlockerBridge(
                 .distinctUntilChanged { (aData, aSet), (bData, bSet) ->
                     aData.runtime.state == bData.runtime.state &&
                         aData.runtime.type == bData.runtime.type &&
-                        aData.runtime.startTime == bData.runtime.startTime &&
-                        aData.completedMinutes == bData.completedMinutes &&
                         aSet.foxioBlocker == bSet.foxioBlocker &&
                         aSet.foxioAppearance.floatingPillEnabled == bSet.foxioAppearance.floatingPillEnabled
                 }.collectLatest { (data, settings) ->
                     val blockerSettings = settings.foxioBlocker
-
-                    if (data.runtime.type == TimerType.FOCUS) {
-                        if (data.runtime.startTime != lastAwardedStartTime) {
-                            lastAwardedStartTime = data.runtime.startTime
-                            lastAwardedMinutes = 0L
-                        }
-                        val deltaMin = (data.completedMinutes - lastAwardedMinutes).coerceAtLeast(0L)
-                        if (deltaMin > 0L) {
-                            lastAwardedMinutes += deltaMin
-                            foxioRepository.recordFocusSeconds(
-                                addedFocusSec = deltaMin * 60L,
-                                minutesPerToken = blockerSettings.minutesPerToken,
-                            )
-                        }
-                    }
 
                     val shouldBlock =
                         BlockerPolicy.isFocusBlockingActive(
@@ -116,7 +96,12 @@ class AndroidFoxioBlockerBridge(
                             Settings.canDrawOverlays(context) &&
                             data.runtime.state.isActive
                     if (showPill) {
-                        runCatching { context.startService(Intent(context, FloatingTimerPillService::class.java)) }
+                        runCatching {
+                            ContextCompat.startForegroundService(
+                                context,
+                                Intent(context, FloatingTimerPillService::class.java),
+                            )
+                        }
                     } else {
                         context.stopService(Intent(context, FloatingTimerPillService::class.java))
                     }
@@ -204,13 +189,17 @@ class AndroidFoxioBlockerBridge(
         }
     }
 
-    private fun isAccessibilityServiceEnabled(): Boolean {
-        val expected = ComponentName(context, FoxioAccessibilityService::class.java).flattenToString()
-        val enabled =
-            Settings.Secure.getString(
-                context.contentResolver,
-                Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
-            ).orEmpty()
-        return enabled.split(':').any { it.equals(expected, ignoreCase = true) }
+    private fun isAccessibilityServiceEnabled(): Boolean = isAccessibilityServiceEnabled(context)
+
+    companion object {
+        fun isAccessibilityServiceEnabled(context: Context): Boolean {
+            val expected = ComponentName(context, FoxioAccessibilityService::class.java).flattenToString()
+            val enabled =
+                Settings.Secure.getString(
+                    context.contentResolver,
+                    Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
+                ).orEmpty()
+            return enabled.split(':').any { it.equals(expected, ignoreCase = true) }
+        }
     }
 }

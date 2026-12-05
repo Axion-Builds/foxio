@@ -20,6 +20,7 @@ package com.foxio.focus.blocker
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -38,7 +39,10 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -55,54 +59,74 @@ import com.apps.adrcotfas.goodtime.ui.FoxioTheme
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 
+private data class ShieldArgs(
+    val blockedApp: String,
+    val activeTag: String,
+    val mode: String,
+    val channelName: String,
+    val videoTitle: String,
+)
+
 class FocusShieldActivity : ComponentActivity() {
     private val foxioRepository: FoxioRepository by inject()
     private val settingsRepository: SettingsRepository by inject()
+    private var shieldArgs by mutableStateOf(ShieldArgs("Distraction", "Focus", "", "", ""))
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val blockedApp = intent.getStringExtra(EXTRA_APP_NAME).orEmpty().ifBlank { "Distraction" }
-        val activeTag = intent.getStringExtra(EXTRA_TAG_NAME).orEmpty().ifBlank { "Focus" }
-        val mode = intent.getStringExtra(EXTRA_MODE).orEmpty()
-        val channelName = intent.getStringExtra(EXTRA_CHANNEL_NAME).orEmpty()
-        val videoTitle = intent.getStringExtra(EXTRA_VIDEO_TITLE).orEmpty()
+        shieldArgs = parseIntent(intent)
 
         setContent {
             val appSettings by settingsRepository.settings.collectAsStateWithLifecycle(initialValue = null)
             val wallet by foxioRepository.observeWallet().collectAsStateWithLifecycle(initialValue = null)
             val scope = rememberCoroutineScope()
+            var isSpendingToken by remember { mutableStateOf(false) }
 
             val appearance = appSettings?.foxioAppearance ?: com.apps.adrcotfas.goodtime.data.foxio.FoxioAppearanceSettings()
             val unlockMins = appSettings?.foxioBlocker?.unlockMinutesPerToken ?: 5
             val tokens = wallet?.balance ?: 0
+            val args = shieldArgs
+
+            val returnToFocus = {
+                startActivity(
+                    Intent(this@FocusShieldActivity, MainActivity::class.java).apply {
+                        flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_NEW_TASK
+                    },
+                )
+                finish()
+            }
+
+            BackHandler(enabled = true) {
+                returnToFocus()
+            }
 
             FoxioTheme(appearance = appearance) {
                 ShieldScreenContent(
-                    activeTag = activeTag,
-                    blockedApp = blockedApp,
-                    mode = mode,
-                    channelName = channelName,
-                    videoTitle = videoTitle,
+                    activeTag = args.activeTag,
+                    blockedApp = args.blockedApp,
+                    mode = args.mode,
+                    channelName = args.channelName,
+                    videoTitle = args.videoTitle,
                     tokenBalance = tokens,
                     unlockMinutes = unlockMins,
-                    onBackToFocus = {
-                        startActivity(
-                            Intent(this@FocusShieldActivity, MainActivity::class.java).apply {
-                                flags = Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_NEW_TASK
-                            },
-                        )
-                        finish()
-                    },
+                    isSpendingToken = isSpendingToken,
+                    onBackToFocus = returnToFocus,
                     onSpendToken = {
+                        if (isSpendingToken) return@ShieldScreenContent
+                        isSpendingToken = true
                         scope.launch {
-                            val result = foxioRepository.spendToken(unlockMins)
-                            if (result.granted) finish()
+                            try {
+                                val result = foxioRepository.spendToken(unlockMins)
+                                if (result.granted) finish()
+                            } finally {
+                                isSpendingToken = false
+                            }
                         }
                     },
                     onApproveStudyChannel = {
                         scope.launch {
-                            if (channelName.isNotBlank()) {
-                                foxioRepository.approveStudyChannel(channelName)
+                            if (args.channelName.isNotBlank()) {
+                                foxioRepository.approveStudyChannel(args.channelName)
                             }
                             finish()
                         }
@@ -111,6 +135,20 @@ class FocusShieldActivity : ComponentActivity() {
             }
         }
     }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        shieldArgs = parseIntent(intent)
+    }
+
+    private fun parseIntent(source: Intent?): ShieldArgs = ShieldArgs(
+        blockedApp = source?.getStringExtra(EXTRA_APP_NAME).orEmpty().ifBlank { "Distraction" },
+        activeTag = source?.getStringExtra(EXTRA_TAG_NAME).orEmpty().ifBlank { "Focus" },
+        mode = source?.getStringExtra(EXTRA_MODE).orEmpty(),
+        channelName = source?.getStringExtra(EXTRA_CHANNEL_NAME).orEmpty(),
+        videoTitle = source?.getStringExtra(EXTRA_VIDEO_TITLE).orEmpty(),
+    )
 
     companion object {
         const val EXTRA_APP_NAME = "extra_app_name"
@@ -134,6 +172,7 @@ private fun ShieldScreenContent(
     videoTitle: String,
     tokenBalance: Int,
     unlockMinutes: Int,
+    isSpendingToken: Boolean,
     onBackToFocus: () -> Unit,
     onSpendToken: () -> Unit,
     onApproveStudyChannel: () -> Unit,
@@ -206,6 +245,7 @@ private fun ShieldScreenContent(
             if (mode != FocusShieldActivity.MODE_TAMPER && tokenBalance > 0) {
                 OutlinedButton(
                     onClick = onSpendToken,
+                    enabled = !isSpendingToken,
                     modifier = Modifier.fillMaxWidth().height(48.dp),
                     shape = RoundedCornerShape(14.dp),
                 ) {

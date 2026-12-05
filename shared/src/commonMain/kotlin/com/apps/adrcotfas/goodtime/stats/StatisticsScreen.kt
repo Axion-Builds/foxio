@@ -121,7 +121,7 @@ fun StatisticsScreen(
     var showEditBulkLabelDialog by rememberSaveable { mutableStateOf(false) }
     var showEditLabelConfirmationDialog by rememberSaveable { mutableStateOf(false) }
 
-    val isLoading = uiState.isLoading || isLoadingHistoryChartData
+    val isLoading = uiState.isLoading && isLoadingHistoryChartData && false
 
     LaunchedEffect(uiState.labels, uiState.selectedLabels) {
         historyViewModel.setSelectedLabels(uiState.labels.filter { it.name in uiState.selectedLabels })

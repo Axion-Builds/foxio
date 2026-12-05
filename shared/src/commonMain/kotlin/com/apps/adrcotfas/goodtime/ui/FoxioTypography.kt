@@ -44,14 +44,16 @@ fun foxioFontFamily(
     weight: Int = 300,
 ): FontFamily {
     val (res, isVariable) = foxioFontResource(font)
-    val clampedWeight = weight.coerceIn(100, 900)
     return if (isVariable) {
+        val supportedWeights = listOf(200, 300, 400, 500, 600, 700, weight.coerceIn(100, 900)).distinct()
         FontFamily(
-            Font(
-                resource = res,
-                weight = FontWeight(clampedWeight),
-                variationSettings = FontVariation.Settings(FontVariation.weight(clampedWeight)),
-            ),
+            supportedWeights.map { w ->
+                Font(
+                    resource = res,
+                    weight = FontWeight(w),
+                    variationSettings = FontVariation.Settings(FontVariation.weight(w)),
+                )
+            },
         )
     } else {
         FontFamily(Font(resource = res, weight = FontWeight.Normal))

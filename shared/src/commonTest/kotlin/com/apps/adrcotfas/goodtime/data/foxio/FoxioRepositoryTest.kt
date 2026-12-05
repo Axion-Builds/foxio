@@ -18,6 +18,10 @@
 package com.apps.adrcotfas.goodtime.data.foxio
 
 import com.apps.adrcotfas.goodtime.bl.TimeProvider
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -140,5 +144,35 @@ class FoxioRepositoryTest {
         repo.incrementBlockedAttempt("2026-12-05", "com.instagram.android", "Instagram")
         repo.incrementBlockedAttempt("2026-12-05", "com.instagram.android", "Instagram")
         assertEquals(2, repo.observeUsageSince("2026-12-01").first().first().blockedCount)
+    }
+
+    @Test
+    fun `concurrent spendToken calls with 1 token balance grant only one unlock pass`() = runTest {
+        val fakeDao =
+            object : FoxioDao by FakeFoxioDao() {
+                private var walletState: TokenWalletEntity? = null
+
+                override suspend fun getWallet(): TokenWalletEntity? {
+                    delay(10)
+                    return walletState
+                }
+
+                override suspend fun upsertWallet(wallet: TokenWalletEntity) {
+                    walletState = wallet
+                }
+            }
+        val time = FakeTimeProvider()
+        val repo = FoxioRepositoryFromDao(daoProvider = { fakeDao }, timeProvider = time)
+        repo.recordFocusSeconds(addedFocusSec = 3_600L, minutesPerToken = 60)
+
+        val results =
+            (1..2).map {
+                async(Dispatchers.Default) {
+                    repo.spendToken(unlockMinutesPerToken = 5)
+                }
+            }.awaitAll()
+
+        assertEquals(1, results.count { it.granted })
+        assertEquals(0, repo.getWallet().balance)
     }
 }

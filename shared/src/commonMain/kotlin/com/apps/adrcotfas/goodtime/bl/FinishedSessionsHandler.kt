@@ -30,6 +30,7 @@ class FinishedSessionsHandler(
     private val repo: LocalDataRepository,
     private val settingsRepo: SettingsRepository,
     private val log: Logger,
+    private val onFocusSessionSaved: (suspend (durationMinutes: Long) -> Unit)? = null,
 ) {
     fun updateLastFinishedSessionNotes(notes: String) {
         log.v { "Updating the notes" }
@@ -73,6 +74,9 @@ class FinishedSessionsHandler(
             val id = repo.insertSession(session)
             log.v { "Inserted session with id: $id" }
             settingsRepo.update { it.copy(lastInsertedSessionId = id) }
+            if (session.isWork && session.duration > 0L) {
+                onFocusSessionSaved?.invoke(session.duration)
+            }
         }
     }
 

@@ -47,13 +47,19 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.apps.adrcotfas.goodtime.R
 import com.apps.adrcotfas.goodtime.bl.TimerService
+import com.apps.adrcotfas.goodtime.data.model.Label
 import com.apps.adrcotfas.goodtime.data.settings.isDarkTheme
+import com.apps.adrcotfas.goodtime.main.FoxioMainTimerView
+import com.apps.adrcotfas.goodtime.main.HomeChromePolicy
 import com.apps.adrcotfas.goodtime.main.MainTimerView
 import com.apps.adrcotfas.goodtime.main.TimerMainUiState
 import com.apps.adrcotfas.goodtime.main.TimerUiState
 import com.apps.adrcotfas.goodtime.main.TimerViewModel
 import com.apps.adrcotfas.goodtime.main.finishedsession.PipFinishedSessionContent
+import com.apps.adrcotfas.goodtime.platform.isFoxio
 import com.apps.adrcotfas.goodtime.ui.ApplicationTheme
+import com.apps.adrcotfas.goodtime.ui.FoxioTheme
+import com.apps.adrcotfas.goodtime.ui.LocalFoxioPalette
 import goodtime_productivity.shared.generated.resources.Res
 import goodtime_productivity.shared.generated.resources.main_pause
 import goodtime_productivity.shared.generated.resources.main_resume
@@ -230,6 +236,66 @@ fun PipTimerScreen(viewModel: TimerViewModel) {
     val displayTime by viewModel.displayTime.collectAsStateWithLifecycle()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val idleTime by viewModel.idleTime.collectAsStateWithLifecycle()
+
+    if (isFoxio()) {
+        FoxioTheme(appearance = uiState.foxioAppearance) {
+            val palette = LocalFoxioPalette.current
+            Surface(
+                modifier = Modifier.fillMaxSize(),
+                color = palette.background,
+                contentColor = palette.foreground,
+            ) {
+                BoxWithConstraints(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (timerUiState.isFinished) {
+                        PipFinishedSessionContent(
+                            timerUiState = timerUiState,
+                            idleTime = { idleTime },
+                        )
+                    } else {
+                        val timerStyle = uiState.timerStyle
+                        val scale =
+                            if (timerStyle.currentScreenWidth > 0f) {
+                                maxWidth.value / timerStyle.currentScreenWidth
+                            } else {
+                                1f
+                            }
+                        val activeTagName =
+                            timerUiState.label.label.name.let {
+                                if (it == Label.DEFAULT_LABEL_NAME) "Focus" else it
+                            }
+                        val chromeState =
+                            HomeChromePolicy.resolve(
+                                isActive = timerUiState.isActive,
+                                isPaused = timerUiState.isPaused,
+                                isBreak = timerUiState.isBreak,
+                                activeTagName = activeTagName,
+                                barHiddenByTap = false,
+                            )
+                        FoxioMainTimerView(
+                            modifier =
+                            Modifier
+                                .graphicsLayer(scaleX = scale, scaleY = scale)
+                                .wrapContentHeight(unbounded = true)
+                                .requiredWidth(timerStyle.currentScreenWidth.dp),
+                            gestureModifier = Modifier,
+                            state = null,
+                            chromeState = chromeState,
+                            timerUiState = timerUiState,
+                            displayTime = { displayTime },
+                            appearance = uiState.foxioAppearance,
+                            domainLabel = timerUiState.label,
+                            onStart = {},
+                            onToggle = {},
+                        )
+                    }
+                }
+            }
+        }
+        return
+    }
 
     val isDarkTheme = uiState.darkThemePreference.isDarkTheme(isSystemInDarkTheme())
     ApplicationTheme(darkTheme = isDarkTheme, dynamicColor = uiState.dynamicColor) {

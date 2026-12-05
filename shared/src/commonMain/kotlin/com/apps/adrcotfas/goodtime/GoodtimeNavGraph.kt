@@ -115,8 +115,10 @@ fun NavGraphBuilder.goodtimeNavGraph(
                     FoxioNavTab.REPORT -> Unit
 
                     FoxioNavTab.BLOCK -> {
-                        navController.popBackStack()
-                        navController.navigate(BlockDest)
+                        navController.navigate(BlockDest) {
+                            popUpTo(MainDest) { inclusive = false }
+                            launchSingleTop = true
+                        }
                     }
                 }
             },
@@ -129,8 +131,10 @@ fun NavGraphBuilder.goodtimeNavGraph(
                     FoxioNavTab.HOME -> navController.popBackStack2()
 
                     FoxioNavTab.REPORT -> {
-                        navController.popBackStack()
-                        navController.navigate(StatsDest)
+                        navController.navigate(StatsDest) {
+                            popUpTo(MainDest) { inclusive = false }
+                            launchSingleTop = true
+                        }
                     }
 
                     FoxioNavTab.BLOCK -> Unit

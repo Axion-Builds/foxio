@@ -80,5 +80,16 @@ class FoxioReportAggregationTest {
         assertEquals(126, sevenDayReport.totalWastedMinutes)
         assertEquals(3, sevenDayReport.subjectBreakdowns.size)
         assertEquals(92, sevenDayReport.wastedApps.first().wastedMinutes)
+
+        val thirtyDayReport =
+            FoxioReportAggregator.aggregate(
+                range = FoxioReportRange.THIRTY_DAYS,
+                today = today,
+                sessions = sessions,
+                usages = usages,
+                dailyGoalMinutes = 240,
+                timeZone = TimeZone.UTC,
+            )
+        assertEquals(30, thirtyDayReport.chartBars.size)
     }
 }

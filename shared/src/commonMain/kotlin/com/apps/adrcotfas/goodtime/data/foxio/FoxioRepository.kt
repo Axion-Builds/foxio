@@ -21,6 +21,8 @@ import com.apps.adrcotfas.goodtime.bl.TimeProvider
 import com.apps.adrcotfas.goodtime.data.local.DatabaseHolder
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 interface FoxioRepository {
     fun observeWallet(): Flow<TokenWalletEntity>
@@ -80,6 +82,7 @@ open class FoxioRepositoryFromDao(
 ) : FoxioRepository {
     private val dao: FoxioDao
         get() = daoProvider()
+    private val walletMutex = Mutex()
 
     override fun observeWallet(): Flow<TokenWalletEntity> = dao.observeWallet().map { it ?: TokenWalletEntity() }
 
@@ -88,7 +91,7 @@ open class FoxioRepositoryFromDao(
     override suspend fun recordFocusSeconds(
         addedFocusSec: Long,
         minutesPerToken: Int,
-    ): TokenWalletEntity {
+    ): TokenWalletEntity = walletMutex.withLock {
         val current = getWallet()
         val thresholdSec = minutesPerToken.coerceIn(10, 240) * 60L
         val next =
@@ -104,10 +107,10 @@ open class FoxioRepositoryFromDao(
                 remainderFocusSec = next.remainderSec,
             )
         dao.upsertWallet(updated)
-        return updated
+        updated
     }
 
-    override suspend fun spendToken(unlockMinutesPerToken: Int): FocusTokenCalculator.TokenSpendResult {
+    override suspend fun spendToken(unlockMinutesPerToken: Int): FocusTokenCalculator.TokenSpendResult = walletMutex.withLock {
         val current = getWallet()
         val passMs = unlockMinutesPerToken.coerceIn(1, 30) * 60_000L
         val result =
@@ -125,21 +128,21 @@ open class FoxioRepositoryFromDao(
                 ),
             )
         }
-        return result
+        result
     }
 
-    override suspend fun currentUnlockRemainingMs(): Long {
+    override suspend fun currentUnlockRemainingMs(): Long = walletMutex.withLock {
         val wallet = getWallet()
-        return FocusTokenCalculator.unlockRemainingMs(
+        FocusTokenCalculator.unlockRemainingMs(
             unlockStartedElapsedMs = wallet.unlockStartedElapsedMs,
             nowElapsedMs = timeProvider.elapsedRealtime(),
             passDurationMs = wallet.unlockDurationMs,
         )
     }
 
-    override suspend fun clearExpiredUnlock() {
+    override suspend fun clearExpiredUnlock() = walletMutex.withLock {
         val wallet = getWallet()
-        if (wallet.unlockStartedElapsedMs == 0L) return
+        if (wallet.unlockStartedElapsedMs == 0L) return@withLock
         val remaining =
             FocusTokenCalculator.unlockRemainingMs(
                 unlockStartedElapsedMs = wallet.unlockStartedElapsedMs,

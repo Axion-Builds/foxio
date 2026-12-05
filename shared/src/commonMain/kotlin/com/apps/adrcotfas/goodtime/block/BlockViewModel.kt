@@ -28,10 +28,12 @@ import com.apps.adrcotfas.goodtime.data.settings.SettingsRepository
 import com.apps.adrcotfas.goodtime.platform.BlockerBridge
 import com.apps.adrcotfas.goodtime.platform.BlockerPermissionStatus
 import com.apps.adrcotfas.goodtime.platform.InstalledAppInfo
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -56,6 +58,14 @@ class BlockViewModel(
     private val installedAppsFlow = MutableStateFlow<List<InstalledAppInfo>>(emptyList())
     private val permissionFlow = MutableStateFlow(blockerBridge.getPermissionStatus())
 
+    private val tickerFlow =
+        flow {
+            while (true) {
+                emit(Unit)
+                delay(1_000L)
+            }
+        }
+
     val uiState: StateFlow<BlockUiState> =
         combine(
             foxioRepository.observeWallet(),
@@ -63,7 +73,17 @@ class BlockViewModel(
             foxioRepository.observeStudyChannels(),
             installedAppsFlow,
             permissionFlow,
-        ) { wallet, appSettings, channels, apps, perms ->
+            tickerFlow,
+        ) { values ->
+            val wallet = values[0] as com.apps.adrcotfas.goodtime.data.foxio.TokenWalletEntity
+            val appSettings = values[1] as com.apps.adrcotfas.goodtime.data.settings.AppSettings
+
+            @Suppress("UNCHECKED_CAST")
+            val channels = values[2] as List<StudyChannelEntity>
+
+            @Suppress("UNCHECKED_CAST")
+            val apps = values[3] as List<InstalledAppInfo>
+            val perms = values[4] as BlockerPermissionStatus
             val blocker = appSettings.foxioBlocker
             val remaining =
                 FocusTokenCalculator.unlockRemainingMs(
@@ -71,6 +91,9 @@ class BlockViewModel(
                     nowElapsedMs = timeProvider.elapsedRealtime(),
                     passDurationMs = wallet.unlockDurationMs,
                 )
+            if (wallet.unlockStartedElapsedMs != 0L && remaining == 0L) {
+                foxioRepository.clearExpiredUnlock()
+            }
             BlockUiState(
                 tokenBalance = wallet.balance,
                 progressMinutes = (wallet.remainderFocusSec / 60L).toInt(),

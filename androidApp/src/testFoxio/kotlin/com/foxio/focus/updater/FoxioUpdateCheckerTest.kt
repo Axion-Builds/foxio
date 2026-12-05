@@ -87,5 +87,29 @@ class FoxioUpdateCheckerTest {
                 archiveSignerDigests = setOf("abc"),
             ),
         )
+        assertNull(
+            FoxioUpdateVerifier.validateArchiveIdentity(
+                expectedPackage = "com.foxio.focus",
+                archivePackage = "com.foxio.focus",
+                installedSignerDigests = emptySet(),
+                archiveSignerDigests = setOf("abc"),
+            ),
+        )
+        assertNull(
+            FoxioUpdateVerifier.validateArchiveIdentity(
+                expectedPackage = "com.foxio.focus",
+                archivePackage = "com.foxio.focus",
+                installedSignerDigests = setOf("abc"),
+                archiveSignerDigests = emptySet(),
+            ),
+        )
+    }
+
+    @Test
+    fun `isAllowedDownloadUrl requires https and trusted github hosts`() {
+        assertTrue(FoxioUpdateVerifier.isAllowedDownloadUrl("https://github.com/Axi0n-dev/foxio/releases/download/v1.0/foxio.apk"))
+        assertTrue(FoxioUpdateVerifier.isAllowedDownloadUrl("https://objects.githubusercontent.com/github-production-release-asset/foxio.apk"))
+        assertFalse(FoxioUpdateVerifier.isAllowedDownloadUrl("http://github.com/Axi0n-dev/foxio/releases/download/v1.0/foxio.apk"))
+        assertFalse(FoxioUpdateVerifier.isAllowedDownloadUrl("https://evil.example.com/foxio.apk"))
     }
 }

@@ -28,11 +28,14 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -332,15 +335,19 @@ fun BlockScreen(
                             Text("Add")
                         }
                     }
-                    state.studyChannels.forEach { ch ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(ch.displayName, fontSize = 14.sp, color = palette.foreground)
-                            TextButton(onClick = { viewModel.removeStudyChannel(ch.channelKey) }) {
-                                Text("Remove", color = palette.accentWasted)
+                    Column(
+                        modifier = Modifier.fillMaxWidth().heightIn(max = 220.dp).verticalScroll(rememberScrollState()),
+                    ) {
+                        state.studyChannels.forEach { ch ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(ch.displayName, fontSize = 14.sp, color = palette.foreground)
+                                TextButton(onClick = { viewModel.removeStudyChannel(ch.channelKey) }) {
+                                    Text("Remove", color = palette.accentWasted)
+                                }
                             }
                         }
                     }

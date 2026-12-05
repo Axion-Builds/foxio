@@ -26,10 +26,12 @@ import com.apps.adrcotfas.goodtime.data.local.LocalDataRepository
 import com.apps.adrcotfas.goodtime.data.model.Session
 import com.apps.adrcotfas.goodtime.data.settings.SettingsRepository
 import com.apps.adrcotfas.goodtime.platform.BlockerBridge
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.datetime.DatePeriod
@@ -70,58 +72,62 @@ class FoxioReportViewModel(
 
     private val selectedRange = MutableStateFlow(FoxioReportRange.TODAY)
     private val usageAccessGranted = MutableStateFlow(blockerBridge.getPermissionStatus().usageAccessGranted)
+    private val currentDateFlow = MutableStateFlow(today)
 
-    private val thirtyDaysAgoIso = today.minus(DatePeriod(days = 30)).toString()
-    private val thirtyDaysAgoMs = timeProvider.now() - (30L * 24L * 3600L * 1000L)
-
+    @OptIn(ExperimentalCoroutinesApi::class)
     val uiState: StateFlow<FoxioReportUiState> =
-        combine(
-            selectedRange,
-            localDataRepo.selectAllSessions(),
-            foxioRepository.observeUsageSince(thirtyDaysAgoIso),
-            foxioRepository.observeShieldEventsSince(thirtyDaysAgoMs),
-            settingsRepository.settings,
-            usageAccessGranted,
-        ) { values ->
-            @Suppress("UNCHECKED_CAST")
-            val range = values[0] as FoxioReportRange
+        currentDateFlow
+            .flatMapLatest { currentToday ->
+                val thirtyDaysAgoIso = currentToday.minus(DatePeriod(days = 30)).toString()
+                val thirtyDaysAgoMs = timeProvider.now() - (30L * 24L * 3600L * 1000L)
+                combine(
+                    selectedRange,
+                    localDataRepo.selectAllSessions(),
+                    foxioRepository.observeUsageSince(thirtyDaysAgoIso),
+                    foxioRepository.observeShieldEventsSince(thirtyDaysAgoMs),
+                    settingsRepository.settings,
+                    usageAccessGranted,
+                ) { values ->
+                    @Suppress("UNCHECKED_CAST")
+                    val range = values[0] as FoxioReportRange
 
-            @Suppress("UNCHECKED_CAST")
-            val sessions = values[1] as List<Session>
+                    @Suppress("UNCHECKED_CAST")
+                    val sessions = values[1] as List<Session>
 
-            @Suppress("UNCHECKED_CAST")
-            val usages = values[2] as List<com.apps.adrcotfas.goodtime.data.foxio.DailyAppUsageEntity>
+                    @Suppress("UNCHECKED_CAST")
+                    val usages = values[2] as List<com.apps.adrcotfas.goodtime.data.foxio.DailyAppUsageEntity>
 
-            @Suppress("UNCHECKED_CAST")
-            val events = values[3] as List<ShieldEventEntity>
-            val appSettings = values[4] as com.apps.adrcotfas.goodtime.data.settings.AppSettings
-            val hasUsage = values[5] as Boolean
+                    @Suppress("UNCHECKED_CAST")
+                    val events = values[3] as List<ShieldEventEntity>
+                    val appSettings = values[4] as com.apps.adrcotfas.goodtime.data.settings.AppSettings
+                    val hasUsage = values[5] as Boolean
 
-            val currentToday = today
-            val summary =
-                FoxioReportAggregator.aggregate(
-                    range = range,
-                    today = currentToday,
-                    sessions = sessions,
-                    usages = usages,
-                    dailyGoalMinutes = appSettings.foxioBlocker.dailyFocusGoalMinutes,
-                    timeZone = tz,
-                )
-            FoxioReportUiState(
-                range = range,
-                summary = summary,
-                streakDays = computeStreakDays(currentToday, sessions),
-                sessions = sessions.take(150),
-                shieldEvents = events.take(100),
-                hasUsageAccess = hasUsage,
-            )
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), FoxioReportUiState())
+                    val summary =
+                        FoxioReportAggregator.aggregate(
+                            range = range,
+                            today = currentToday,
+                            sessions = sessions,
+                            usages = usages,
+                            dailyGoalMinutes = appSettings.foxioBlocker.dailyFocusGoalMinutes,
+                            timeZone = tz,
+                        )
+                    FoxioReportUiState(
+                        range = range,
+                        summary = summary,
+                        streakDays = computeStreakDays(currentToday, sessions),
+                        sessions = sessions.take(150),
+                        shieldEvents = events.take(100),
+                        hasUsageAccess = hasUsage,
+                    )
+                }
+            }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), FoxioReportUiState())
 
     fun selectRange(range: FoxioReportRange) {
         selectedRange.value = range
     }
 
     fun refreshUsageStats() {
+        currentDateFlow.value = today
         usageAccessGranted.value = blockerBridge.getPermissionStatus().usageAccessGranted
         viewModelScope.launch {
             blockerBridge.syncTodayUsageStats()

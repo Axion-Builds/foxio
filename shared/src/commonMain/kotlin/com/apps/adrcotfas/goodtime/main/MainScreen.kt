@@ -156,18 +156,22 @@ fun MainScreen(
             barHiddenByTap = hideBottomBar(),
         )
 
+    var suppressNextClockClick by remember { mutableStateOf(false) }
+
     val gestureModifier =
         dialControlState.let {
             Modifier
                 .pointerInput(it, chromeState.dialControlEnabled) {
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false)
+                        suppressNextClockClick = false
                         it.onDown(position = down.position)
                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         val holdJob =
                             if (chromeState.dialControlEnabled) {
                                 coroutineScope.launch {
                                     delay(280.milliseconds)
+                                    suppressNextClockClick = true
                                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                     it.revealDial()
                                 }
@@ -294,18 +298,26 @@ fun MainScreen(
                         appearance = uiState.foxioAppearance,
                         domainLabel = label,
                         onStart = {
-                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            coroutineScope.launch {
-                                if (!requestAlarmPermission()) {
-                                    viewModel.startTimer()
+                            if (suppressNextClockClick) {
+                                suppressNextClockClick = false
+                            } else {
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                coroutineScope.launch {
+                                    if (!requestAlarmPermission()) {
+                                        viewModel.startTimer()
+                                    }
                                 }
                             }
                         },
                         onToggle = {
-                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            coroutineScope.launch {
-                                if (!requestAlarmPermission()) {
-                                    viewModel.toggleTimer()
+                            if (suppressNextClockClick) {
+                                suppressNextClockClick = false
+                            } else {
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                coroutineScope.launch {
+                                    if (!requestAlarmPermission()) {
+                                        viewModel.toggleTimer()
+                                    }
                                 }
                             }
                         },
