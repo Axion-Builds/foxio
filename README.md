@@ -1,91 +1,86 @@
 <div align="center">
 
-<img src="docs/assets/foxio-logo.gif" width="116" alt="Foxio Logo" />
+<img src="docs/assets/foxio-logo.png" width="88" alt="Foxio" />
 
 # Foxio
 
-**A quiet, hard-to-bypass focus timer, app blocker, and study tracker for Android.**
+Minimalist focus timer, app blocker, and study tracker for Android.
 
-<br />
+[Download APK](https://github.com/Axion-Builds/foxio/releases/latest) &nbsp;·&nbsp; `Android 8–16` &nbsp;·&nbsp; `Offline` &nbsp;·&nbsp; `GPLv3`
 
-<img src="docs/assets/foxio-pill-preview.svg" alt="Foxio Live Floating Pill and Compact Footprint" />
-
-<br />
-
-`Android 8–16` &nbsp;·&nbsp; `Kotlin Multiplatform & Compose` &nbsp;·&nbsp; `Zero Ads / Zero Tracking` &nbsp;·&nbsp; `GPLv3`
-
-</div>
-
----
-
-<div align="center">
-  <img src="docs/assets/foxio-states.svg" alt="Foxio Focus, Pause, Break, and Monotonic Token States" />
 </div>
 
 ---
 
 ## Screenshots
 
-<!-- Drop your PNGs into docs/screenshots/ and uncomment the <img> grid below -->
-| Home & Clock | Pure Running Mode | Focus vs Wasted Report | Blocker & Tokens |
-| :---: | :---: | :---: | :---: |
-| `docs/screenshots/home.png` | `docs/screenshots/running.png` | `docs/screenshots/report.png` | `docs/screenshots/block.png` |
+<!-- Drop your screenshots into docs/screenshots/ and replace the table below -->
+<p align="center">
+  <em>Screenshots coming soon — waiting for uploads in <code>docs/screenshots/</code></em>
+</p>
 
 <!--
 <p align="center">
-  <img src="docs/screenshots/home.png" width="195" alt="Foxio Home" />
-  <img src="docs/screenshots/running.png" width="195" alt="Foxio Running Mode" />
-  <img src="docs/screenshots/report.png" width="195" alt="Foxio Report" />
-  <img src="docs/screenshots/block.png" width="195" alt="Foxio Blocker & Tokens" />
+  <img src="docs/screenshots/1.png" width="195" alt="Home" />
+  <img src="docs/screenshots/2.png" width="195" alt="Focus Mode" />
+  <img src="docs/screenshots/3.png" width="195" alt="Report" />
+  <img src="docs/screenshots/4.png" width="195" alt="Blocker" />
 </p>
 -->
 
 ---
 
-## Why Foxio
+## Overview
 
-Most timers stop blocking the moment you hit **Pause**, let Reels/Shorts slip through, or lock out YouTube even when you are watching a lecture. Foxio closes those loopholes while keeping the interface calm and minimal.
+Foxio is built for deep focus without clutter or loopholes: a quiet full-screen timer paired with system-level app locking, short-form feed blocking, and local study analytics.
 
-- **5 Custom Clocks & 10 Fonts** — `Minimal`, `Flip`, `Ring`, `Stacked`, and `Mono` clocks with 10 bundled OFL typefaces, 6 Paper/Obsidian themes (+ Follow System), and automatic break color shifts.
-- **Pure Running Screen** — All chrome fades away when the timer starts, leaving only your subject tag; hold `280ms` or drag to bring up dial controls.
-- **Zero Pause-Bypass Locking** — Blocked apps stay locked during both **Focus** and **Pause**, and open freely only during **Breaks**.
-- **Reels, Shorts & YouTube Study Filter** — Instant short-form feed block plus offline lecture vs. distraction classification with your own approved study channels.
-- **Monotonic Focus Tokens** — Earn unlock minutes through saved Focus time (`elapsedRealtime()`-backed so system clock changes cannot cheat a pass).
-- **Always-Visible Overlays** — Android 16 promoted status-bar live countdown, draggable floating lecture pill, and Foxio-themed Picture-in-Picture.
-- **Honest Analytics** — `Today` / `7D` / `30D` Focus vs. Wasted chart, **Studied by subject** directly below the graph, **Wasted by app**, and chronological Timeline.
-- **Verified In-App Updater** — Checks GitHub Releases (`Axion-Builds/foxio`), picks your ABI APK (`~5.5 MB`), and requires HTTPS + SHA-256 + signing certificate match before installing.
+### Focus & Design
+- **5 Clock Styles** — `Minimal`, `Flip`, `Ring`, `Stacked`, and `Mono`
+- **Typography & Surfaces** — 10 bundled Open Font License typefaces, 6 Paper & Obsidian themes (+ Follow System), and custom hour, minute, and break colors
+- **Pure Running Mode** — Navigation and chrome hide while active, leaving only your subject tag; hold `280ms` or drag to reveal timer controls
+- **Always-Visible Timer** — Android 16 live status-bar countdown, optional draggable floating pill for fullscreen lectures, and Picture-in-Picture support
+
+### Blocker & Tokens
+| State | Behavior |
+| :--- | :--- |
+| **Focus** | Selected distracting apps stay locked; Reels & Shorts blocked |
+| **Paused** | Apps remain locked to prevent pause-cheating |
+| **Break** | Apps unlock automatically with break accent shift |
+| **Token Pass** | Earned from completed focus time; tracked monotonically via `elapsedRealtime()` |
+
+- **YouTube Study Filter** — Offline keyword & channel classification keeps lectures playable while catching distracting videos
+- **Anti-Tamper Guard** — Blocks force-stop and accessibility deactivation in Settings while a session is locked
+
+### Reports & Updates
+- **Analytics** — `Today` / `7D` / `30D` Focus-vs-Wasted bar chart, **Studied by subject** breakdown directly below the chart, **Wasted by app**, and chronological Timeline
+- **In-App Updates** — Verifies GitHub Releases over HTTPS with package ID, signing certificate, and SHA-256 digest checks
 
 ---
 
-## Permissions & Privacy
+## Permissions
 
 | Permission | Purpose | Scope |
 | :--- | :--- | :--- |
-| **Usage Access** | Foreground app locking & daily wasted-time totals | Local Room database only |
-| **Accessibility Service** | Reels/Shorts shield, YouTube lecture filter & Settings anti-tamper | Scoped to Instagram, YouTube & Settings |
-| **Display Over Other Apps** | Draggable floating timer pill during fullscreen study | Active only when toggled on during a session |
-| **Battery Optimization** *(Optional)* | Keeps alarms, blocker monitor, and overlay reliable | Local device execution only |
+| **Usage Access** | Foreground app lock & daily wasted-time stats | Local device only |
+| **Accessibility Service** | Reels/Shorts shield, YouTube filter & Settings guard | Scoped to YouTube, Instagram & Settings |
+| **Display Over Other Apps** | Draggable floating timer pill | Active only when enabled during a session |
+| **Ignore Battery Optimizations** | Reliable alarms, blocker monitor & overlays | Optional |
 
 ---
 
-## Build & Verify
+## Build
 
 ```powershell
-# Style & lint
 .\gradlew.bat spotlessCheck
-
-# Unit tests (updater + KMP domain/blocker/tokens)
-.\gradlew.bat :androidApp:testFoxioDebugUnitTest :shared:testAndroidHostTest --tests "*Foxio*" --tests "*FocusTokenCalculatorTest*" --tests "*FinishedSessionsHandlerTest*" --tests "*BlockerPolicyTest*" --tests "*YouTubeStudyClassifierTest*" --tests "*NotificationArchManagerTest*" --tests "*HomeUiVisibilityTest*" --tests "*TimerManagerTest*" --tests "*StatsViewModelTest*"
-
-# R8-shrunk release APKs (arm64-v8a, armeabi-v7a, universal)
+.\gradlew.bat :androidApp:testFoxioDebugUnitTest
 .\gradlew.bat :androidApp:assembleFoxioRelease
 ```
 
-Outputs are generated in `androidApp/build/outputs/apk/foxio/release/`.
+Release APKs are output to `androidApp/build/outputs/apk/foxio/release/`.
 
 ---
 
-## License & Acknowledgments
+## License
 
-Licensed under **GNU General Public License v3.0** ([COPYING.md](COPYING.md)).  
-Built on the KMP timer state and persistence core of [Goodtime](https://github.com/adrcotfas/goodtime) (v3.3.0, GPLv3) by Adrian Cotfas; custom UI, clock faces, app blocker, Reels/Shorts shield, YouTube study classifier, monotonic token system, overlays, analytics views, and verified updater were engineered for Foxio.
+GNU General Public License v3.0 ([COPYING.md](COPYING.md)).  
+Timer engine and database persistence foundation derived from [Goodtime](https://github.com/adrcotfas/goodtime) (v3.3.0, GPLv3).
