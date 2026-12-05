@@ -20,16 +20,19 @@ package com.apps.adrcotfas.goodtime.main
 import androidx.activity.ComponentActivity
 import co.touchlab.kermit.Logger
 import com.apps.adrcotfas.goodtime.di.injectLogger
+import com.apps.adrcotfas.goodtime.platform.AppUpdaterBridge
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
 open class GoodtimeMainActivity :
     ComponentActivity(),
     KoinComponent {
     internal val viewModel: MainViewModel by viewModel<MainViewModel>()
+    private val appUpdaterBridge: AppUpdaterBridge by inject()
     val log: Logger by injectLogger("GoodtimeMainActivity")
 
     fun triggerAppUpdate() {
-        // Wired to FoxioUpdateChecker in Task 9.
+        appUpdaterBridge.checkForUpdates()
     }
 }

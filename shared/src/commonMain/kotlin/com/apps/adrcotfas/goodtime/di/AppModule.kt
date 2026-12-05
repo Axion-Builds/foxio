@@ -35,7 +35,9 @@ import com.apps.adrcotfas.goodtime.data.local.LocalDataRepositoryImpl
 import com.apps.adrcotfas.goodtime.data.local.ProductivityDatabase
 import com.apps.adrcotfas.goodtime.data.settings.SettingsRepository
 import com.apps.adrcotfas.goodtime.data.settings.SettingsRepositoryImpl
+import com.apps.adrcotfas.goodtime.platform.AppUpdaterBridge
 import com.apps.adrcotfas.goodtime.platform.BlockerBridge
+import com.apps.adrcotfas.goodtime.platform.NoOpAppUpdaterBridge
 import com.apps.adrcotfas.goodtime.platform.NoOpBlockerBridge
 import com.apps.adrcotfas.goodtime.settings.reminders.ReminderManager
 import com.apps.adrcotfas.goodtime.settings.reminders.ReminderScheduler
@@ -103,6 +105,7 @@ fun coreModule(isDebug: Boolean) = module {
         )
     }
     single<BlockerBridge> { NoOpBlockerBridge }
+    single<AppUpdaterBridge> { NoOpAppUpdaterBridge }
 
     single<FinishedSessionsHandler> {
         FinishedSessionsHandler(

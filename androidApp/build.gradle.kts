@@ -173,6 +173,10 @@ dependencies {
     add("googleImplementation", libs.google.drive)
     add("googleImplementation", libs.google.id)
     add("googleImplementation", libs.coroutines.play.services)
+
+    add("testFoxioImplementation", kotlin("test-junit"))
+    add("testFoxioImplementation", libs.coroutines.test)
+    testImplementation(libs.androidx.junit)
 }
 
 // remove unused RevenueCat modules

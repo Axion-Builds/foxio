@@ -22,8 +22,10 @@ import com.apps.adrcotfas.goodtime.backup.FoxioBackupScreen
 import com.apps.adrcotfas.goodtime.billing.FoxioProScreen
 import com.apps.adrcotfas.goodtime.billing.FoxioPurchaseManager
 import com.apps.adrcotfas.goodtime.billing.PurchaseManager
+import com.apps.adrcotfas.goodtime.platform.AppUpdaterBridge
 import com.apps.adrcotfas.goodtime.platform.BlockerBridge
 import com.foxio.focus.blocker.AndroidFoxioBlockerBridge
+import com.foxio.focus.updater.AndroidFoxioUpdaterBridge
 import org.koin.core.module.Module
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
@@ -47,6 +49,13 @@ val distributionModule: Module =
                 timerManager = get(),
                 settingsRepository = get(),
                 foxioRepository = get(),
+                ioScope = get(named(IO_SCOPE)),
+            )
+        }
+
+        single<AppUpdaterBridge> {
+            AndroidFoxioUpdaterBridge(
+                context = get(),
                 ioScope = get(named(IO_SCOPE)),
             )
         }

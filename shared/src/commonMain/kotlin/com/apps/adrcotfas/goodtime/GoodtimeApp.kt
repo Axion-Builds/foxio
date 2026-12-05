@@ -44,6 +44,7 @@ import com.apps.adrcotfas.goodtime.main.MainDest
 import com.apps.adrcotfas.goodtime.main.MainViewModel
 import com.apps.adrcotfas.goodtime.main.OnboardingDest
 import com.apps.adrcotfas.goodtime.main.route
+import com.apps.adrcotfas.goodtime.platform.AppUpdaterBridge
 import com.apps.adrcotfas.goodtime.platform.PlatformContext
 import com.apps.adrcotfas.goodtime.platform.configureSystemBars
 import com.apps.adrcotfas.goodtime.platform.isFoxio
@@ -54,6 +55,7 @@ import com.apps.adrcotfas.goodtime.ui.FoxioBackgroundCanvas
 import com.apps.adrcotfas.goodtime.ui.FoxioLaunchOverlay
 import com.apps.adrcotfas.goodtime.ui.FoxioTheme
 import com.apps.adrcotfas.goodtime.ui.FoxioThemeResolver
+import com.apps.adrcotfas.goodtime.ui.FoxioUpdateDialog
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -77,6 +79,8 @@ fun GoodtimeApp(
 ) {
     val coroutineScope = rememberCoroutineScope()
     val timerForegroundMonitor: TimerForegroundMonitor = koinInject()
+    val appUpdaterBridge: AppUpdaterBridge = koinInject()
+    val updateState by appUpdaterBridge.state.collectAsStateWithLifecycle()
 
     val uiState by mainViewModel.uiState.collectAsStateWithLifecycle()
 
@@ -212,6 +216,12 @@ fun GoodtimeApp(
                     onFinished = { showLaunchSplash = false },
                 )
             }
+            FoxioUpdateDialog(
+                state = updateState,
+                onDownload = appUpdaterBridge::downloadAndVerify,
+                onInstall = appUpdaterBridge::installVerifiedApk,
+                onDismiss = appUpdaterBridge::dismiss,
+            )
         }
     }
 }
