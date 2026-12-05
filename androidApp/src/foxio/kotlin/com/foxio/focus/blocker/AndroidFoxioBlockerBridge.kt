@@ -36,11 +36,12 @@ import com.apps.adrcotfas.goodtime.data.settings.SettingsRepository
 import com.apps.adrcotfas.goodtime.platform.BlockerBridge
 import com.apps.adrcotfas.goodtime.platform.BlockerPermissionStatus
 import com.apps.adrcotfas.goodtime.platform.InstalledAppInfo
+import com.foxio.focus.overlay.FloatingTimerPillService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -64,14 +65,18 @@ class AndroidFoxioBlockerBridge(
 
     private fun startRuntimeObserver() {
         ioScope.launch {
-            timerManager.timerData
-                .distinctUntilChanged { a, b ->
-                    a.runtime.state == b.runtime.state &&
-                        a.runtime.type == b.runtime.type &&
-                        a.runtime.startTime == b.runtime.startTime &&
-                        a.completedMinutes == b.completedMinutes
-                }.collectLatest { data ->
-                    val settings = settingsRepository.settings.first()
+            combine(
+                timerManager.timerData,
+                settingsRepository.settings,
+            ) { data, settings -> data to settings }
+                .distinctUntilChanged { (aData, aSet), (bData, bSet) ->
+                    aData.runtime.state == bData.runtime.state &&
+                        aData.runtime.type == bData.runtime.type &&
+                        aData.runtime.startTime == bData.runtime.startTime &&
+                        aData.completedMinutes == bData.completedMinutes &&
+                        aSet.foxioBlocker == bSet.foxioBlocker &&
+                        aSet.foxioAppearance.floatingPillEnabled == bSet.foxioAppearance.floatingPillEnabled
+                }.collectLatest { (data, settings) ->
                     val blockerSettings = settings.foxioBlocker
 
                     if (data.runtime.type == TimerType.FOCUS) {
@@ -104,6 +109,16 @@ class AndroidFoxioBlockerBridge(
                         }
                     } else if (!data.runtime.state.isActive || data.runtime.state == TimerState.FINISHED) {
                         context.stopService(Intent(context, BlockerMonitorService::class.java))
+                    }
+
+                    val showPill =
+                        settings.foxioAppearance.floatingPillEnabled &&
+                            Settings.canDrawOverlays(context) &&
+                            data.runtime.state.isActive
+                    if (showPill) {
+                        runCatching { context.startService(Intent(context, FloatingTimerPillService::class.java)) }
+                    } else {
+                        context.stopService(Intent(context, FloatingTimerPillService::class.java))
                     }
                 }
         }

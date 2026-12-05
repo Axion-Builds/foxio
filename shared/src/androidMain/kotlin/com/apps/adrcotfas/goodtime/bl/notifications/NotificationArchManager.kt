@@ -142,14 +142,22 @@ class NotificationArchManager(
         data: DomainTimerData,
         stateText: String,
     ) {
+        val spec =
+            LiveTimerNotificationSpec.build(
+                data = data,
+                sdkInt = Build.VERSION.SDK_INT,
+                nowSystemMs = System.currentTimeMillis(),
+                nowElapsedMs = SystemClock.elapsedRealtime(),
+            )
         setContentTitle(stateText)
         setSubText(data.labelSubText())
-        if (data.isRunning) {
+        setShowWhen(spec.showWhen)
+        if (spec.usesChronometer) {
             setUsesChronometer(true)
-            setChronometerCountDown(data.isCurrentSessionCountdown())
-            setWhen(System.currentTimeMillis() + data.runningChronometerBase - SystemClock.elapsedRealtime())
+            setChronometerCountDown(spec.countdown)
+            setWhen(spec.whenMillis)
         } else {
-            setShortCriticalText(formatMillisToTime(data.runtime.timeAtPause))
+            spec.shortCriticalText?.let { setShortCriticalText(it) }
         }
     }
 
@@ -297,5 +305,38 @@ class NotificationArchManager(
         const val FINISHED_NOTIFICATION_ID = 43
         const val REMINDER_CHANNEL_ID = "goodtime_reminder_notification"
         const val REMINDER_NOTIFICATION_ID = 99
+    }
+}
+
+data class LiveTimerNotificationSpec(
+    val requestPromotedOngoing: Boolean,
+    val usesChronometer: Boolean,
+    val showWhen: Boolean,
+    val countdown: Boolean,
+    val whenMillis: Long,
+    val shortCriticalText: String?,
+) {
+    companion object {
+        fun build(
+            data: DomainTimerData,
+            sdkInt: Int,
+            nowSystemMs: Long,
+            nowElapsedMs: Long,
+        ): LiveTimerNotificationSpec {
+            val isRunning = data.runtime.state != TimerState.PAUSED
+            val countdown = data.isCurrentSessionCountdown()
+            val chronoBase =
+                if (countdown) data.runtime.endTime else data.runtime.startTime + data.runtime.timeSpentPaused
+            val showChrono = isRunning && sdkInt >= 36
+            val shortText = if (!isRunning) formatMillisToTime(data.runtime.timeAtPause) else null
+            return LiveTimerNotificationSpec(
+                requestPromotedOngoing = true,
+                usesChronometer = showChrono,
+                showWhen = showChrono,
+                countdown = countdown,
+                whenMillis = nowSystemMs + chronoBase - nowElapsedMs,
+                shortCriticalText = shortText,
+            )
+        }
     }
 }
