@@ -85,6 +85,7 @@ data class FoxioBlockerSettings(
     val distractingPackages: Set<String> = DEFAULT_DISTRACTING_PACKAGES,
     val blockInstagramReels: Boolean = true,
     val blockYouTubeShorts: Boolean = true,
+    val alwaysBlockShortForm: Boolean = false,
     val antiTamperSettingsGuard: Boolean = true,
     val youtubeStudyFilterEnabled: Boolean = true,
     val minutesPerToken: Int = DEFAULT_MINUTES_PER_TOKEN,

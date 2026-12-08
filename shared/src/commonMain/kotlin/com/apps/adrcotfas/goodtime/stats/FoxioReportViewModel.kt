@@ -41,7 +41,9 @@ import kotlinx.coroutines.withContext
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.minus
+import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Instant
 
@@ -61,6 +63,7 @@ data class FoxioReportUiState(
     val sessions: List<Session> = emptyList(),
     val shieldEvents: List<ShieldEventEntity> = emptyList(),
     val screenTimeApps: List<AppScreenTimeInfo> = emptyList(),
+    val selectedScreenTimeDayOffset: Int? = 0,
     val hasUsageAccess: Boolean = false,
 )
 
@@ -76,6 +79,7 @@ class FoxioReportViewModel(
         get() = Instant.fromEpochMilliseconds(timeProvider.now()).toLocalDateTime(tz).date
 
     private val selectedRange = MutableStateFlow(FoxioReportRange.TODAY)
+    private val selectedScreenTimeDayOffset = MutableStateFlow<Int?>(0)
     private val usageAccessGranted = MutableStateFlow(false)
     private val screenTimeAppsFlow = MutableStateFlow<List<AppScreenTimeInfo>>(emptyList())
     private val currentDateFlow = MutableStateFlow(today)
@@ -94,6 +98,7 @@ class FoxioReportViewModel(
                     settingsRepository.settings,
                     usageAccessGranted,
                     screenTimeAppsFlow,
+                    selectedScreenTimeDayOffset,
                 ) { values ->
                     @Suppress("UNCHECKED_CAST")
                     val range = values[0] as FoxioReportRange
@@ -111,6 +116,7 @@ class FoxioReportViewModel(
 
                     @Suppress("UNCHECKED_CAST")
                     val screenTimeApps = values[6] as List<AppScreenTimeInfo>
+                    val dayOffset = values[7] as Int?
 
                     val summary =
                         FoxioReportAggregator.aggregate(
@@ -128,6 +134,7 @@ class FoxioReportViewModel(
                         sessions = sessions.take(150),
                         shieldEvents = events.take(100),
                         screenTimeApps = screenTimeApps,
+                        selectedScreenTimeDayOffset = dayOffset,
                         hasUsageAccess = hasUsage,
                     )
                 }
@@ -135,6 +142,17 @@ class FoxioReportViewModel(
 
     fun selectRange(range: FoxioReportRange) {
         selectedRange.value = range
+        selectedScreenTimeDayOffset.value = if (range == FoxioReportRange.TODAY) 0 else null
+        viewModelScope.launch {
+            loadScreenTime()
+        }
+    }
+
+    fun selectScreenTimeDay(dayOffset: Int?) {
+        selectedScreenTimeDayOffset.value = dayOffset
+        viewModelScope.launch {
+            loadScreenTime()
+        }
     }
 
     fun refreshUsageStats() {
@@ -145,8 +163,26 @@ class FoxioReportViewModel(
             val granted = withContext(Dispatchers.IO) { blockerBridge.getPermissionStatus().usageAccessGranted }
             usageAccessGranted.value = granted
             blockerBridge.syncTodayUsageStats()
-            screenTimeAppsFlow.value = blockerBridge.getTodayScreenTime()
+            loadScreenTime()
         }
+    }
+
+    private suspend fun loadScreenTime() {
+        val currentToday = today
+        val offset = selectedScreenTimeDayOffset.value
+        val range = selectedRange.value
+        val (startMs, endMs) =
+            if (offset != null) {
+                val targetDay = currentToday.minus(DatePeriod(days = offset))
+                val start = targetDay.atStartOfDayIn(tz).toEpochMilliseconds()
+                val end = targetDay.plus(DatePeriod(days = 1)).atStartOfDayIn(tz).toEpochMilliseconds()
+                start to minOf(end, timeProvider.now())
+            } else {
+                val startDay = currentToday.minus(DatePeriod(days = (range.days - 1).coerceAtLeast(0)))
+                val start = startDay.atStartOfDayIn(tz).toEpochMilliseconds()
+                start to timeProvider.now()
+            }
+        screenTimeAppsFlow.value = blockerBridge.getScreenTimeForRange(startMs, endMs)
     }
 
     fun openUsageAccessSettings() {

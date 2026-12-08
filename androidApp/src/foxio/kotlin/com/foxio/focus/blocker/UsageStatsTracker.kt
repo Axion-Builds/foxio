@@ -197,9 +197,7 @@ object UsageStatsTracker {
 
     private const val YOUTUBE_PKG = "com.google.android.youtube"
 
-    suspend fun queryTodayScreenTime(context: Context): List<AppScreenTimeInfo> = withContext(Dispatchers.IO) {
-        if (!hasUsageAccess(context)) return@withContext emptyList()
-        val usm = context.getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager ?: return@withContext emptyList()
+    suspend fun queryTodayScreenTime(context: Context): List<AppScreenTimeInfo> {
         val cal =
             Calendar.getInstance().apply {
                 set(Calendar.HOUR_OF_DAY, 0)
@@ -207,19 +205,61 @@ object UsageStatsTracker {
                 set(Calendar.SECOND, 0)
                 set(Calendar.MILLISECOND, 0)
             }
-        val startOfDay = cal.timeInMillis
-        val now = System.currentTimeMillis()
-        val stats = usm.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, startOfDay, now).orEmpty()
+        return queryScreenTimeForRange(context, cal.timeInMillis, System.currentTimeMillis())
+    }
+
+    @Suppress("DEPRECATION")
+    suspend fun queryScreenTimeForRange(
+        context: Context,
+        startMs: Long,
+        endMs: Long,
+    ): List<AppScreenTimeInfo> = withContext(Dispatchers.IO) {
+        if (!hasUsageAccess(context) || endMs <= startMs) return@withContext emptyList()
+        val usm = context.getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager ?: return@withContext emptyList()
+        val events = usm.queryEvents(startMs, endMs) ?: return@withContext emptyList()
+        val event = UsageEvents.Event()
+        val openStarts = HashMap<String, Long>()
+        val totalsMs = HashMap<String, Long>()
+        while (events.hasNextEvent()) {
+            events.getNextEvent(event)
+            val pkg = event.packageName ?: continue
+            if (pkg == context.packageName) continue
+            val isResume =
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    event.eventType == UsageEvents.Event.ACTIVITY_RESUMED
+                } else {
+                    event.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND
+                }
+            val isStop =
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    event.eventType == UsageEvents.Event.ACTIVITY_PAUSED ||
+                        event.eventType == UsageEvents.Event.ACTIVITY_STOPPED
+                } else {
+                    event.eventType == UsageEvents.Event.MOVE_TO_BACKGROUND
+                }
+            if (isResume) {
+                if (pkg !in openStarts) openStarts[pkg] = event.timeStamp
+            } else if (isStop) {
+                val started = openStarts.remove(pkg)
+                if (started != null && event.timeStamp > started) {
+                    totalsMs[pkg] = (totalsMs[pkg] ?: 0L) + (event.timeStamp - started)
+                }
+            }
+        }
+        val now = minOf(endMs, System.currentTimeMillis())
+        openStarts.forEach { (pkg, started) ->
+            if (now > started) {
+                totalsMs[pkg] = (totalsMs[pkg] ?: 0L) + (now - started)
+            }
+        }
         val pm = context.packageManager
-        stats
+        totalsMs.entries
             .asSequence()
-            .filter { it.lastTimeUsed >= startOfDay && it.packageName != context.packageName }
-            .groupBy { it.packageName }
-            .mapNotNull { (pkg, pkgStats) ->
-                if (pm.getLaunchIntentForPackage(pkg) == null) return@mapNotNull null
-                val fgMs = pkgStats.maxOfOrNull { it.totalTimeInForeground } ?: 0L
+            .mapNotNull { (pkg, fgMs) ->
                 val minutes = (fgMs / 60_000L).toInt()
                 if (minutes <= 0) return@mapNotNull null
+                val hasLauncher = pm.getLaunchIntentForPackage(pkg) != null
+                if (!hasLauncher && pkg !in SettingsRepositoryDefaults.fallbackPackages) return@mapNotNull null
                 val label =
                     runCatching {
                         val appInfo = pm.getApplicationInfo(pkg, 0)
@@ -228,5 +268,17 @@ object UsageStatsTracker {
                 AppScreenTimeInfo(packageName = pkg, appName = label, minutes = minutes)
             }.sortedByDescending { it.minutes }
             .toList()
+    }
+
+    private object SettingsRepositoryDefaults {
+        val fallbackPackages =
+            setOf(
+                "com.google.android.youtube",
+                "com.instagram.android",
+                "com.twitter.android",
+                "com.reddit.frontpage",
+                "com.whatsapp",
+                "com.android.chrome",
+            )
     }
 }

@@ -195,6 +195,11 @@ class AndroidFoxioBlockerBridge(
 
     override suspend fun getTodayScreenTime(): List<com.apps.adrcotfas.goodtime.platform.AppScreenTimeInfo> = UsageStatsTracker.queryTodayScreenTime(context)
 
+    override suspend fun getScreenTimeForRange(
+        startMs: Long,
+        endMs: Long,
+    ): List<com.apps.adrcotfas.goodtime.platform.AppScreenTimeInfo> = UsageStatsTracker.queryScreenTimeForRange(context, startMs, endMs)
+
     override fun openUsageAccessSettings() {
         launchSettings(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
     }

@@ -48,6 +48,11 @@ interface BlockerBridge {
 
     suspend fun getTodayScreenTime(): List<AppScreenTimeInfo> = emptyList()
 
+    suspend fun getScreenTimeForRange(
+        startMs: Long,
+        endMs: Long,
+    ): List<AppScreenTimeInfo> = emptyList()
+
     fun openUsageAccessSettings()
 
     fun openAccessibilitySettings()

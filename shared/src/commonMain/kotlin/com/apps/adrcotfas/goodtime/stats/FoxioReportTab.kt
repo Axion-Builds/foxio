@@ -20,6 +20,7 @@ package com.apps.adrcotfas.goodtime.stats
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,6 +32,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -211,6 +213,8 @@ fun FoxioReportTab(
     onRequestUsageAccess: () -> Unit,
     modifier: Modifier = Modifier,
     screenTimeApps: List<AppScreenTimeInfo> = emptyList(),
+    selectedScreenTimeDayOffset: Int? = 0,
+    onSelectScreenTimeDay: (Int?) -> Unit = {},
 ) {
     val palette = LocalFoxioPalette.current
     LazyColumn(
@@ -241,6 +245,9 @@ fun FoxioReportTab(
         item {
             ScreenTimeCard(
                 apps = screenTimeApps,
+                range = range,
+                selectedDayOffset = selectedScreenTimeDayOffset,
+                onSelectDayOffset = onSelectScreenTimeDay,
                 hasUsageAccess = hasUsageAccess,
                 onRequestUsageAccess = onRequestUsageAccess,
             )
@@ -269,7 +276,7 @@ fun FoxioReportTab(
                     modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 6.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Text("Studied by subject", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = palette.muted)
+                    Text("Studied by subject", fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = palette.foreground)
                     Text(
                         "${summary.subjectBreakdowns.size} subjects · ${formatMinutesCompact(summary.totalFocusedMinutes)}",
                         fontSize = 12.sp,
@@ -343,7 +350,7 @@ fun FoxioReportTab(
                     modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 6.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-                    Text("Wasted by app", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = palette.muted)
+                    Text("Wasted by app", fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = palette.foreground)
                     Text("${formatMinutesCompact(summary.totalWastedMinutes)} total", fontSize = 12.sp, color = palette.muted)
                 }
                 if (!hasUsageAccess) {
@@ -391,11 +398,11 @@ private fun FocusVsWastedHero(
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Column {
-                Text("Focused", fontSize = 12.sp, color = palette.muted, fontWeight = FontWeight.Medium)
+                Text("Focused", fontSize = 16.sp, color = palette.foreground, fontWeight = FontWeight.SemiBold)
                 Text(formatMinutesCompact(focusedMin), fontSize = 31.sp, fontWeight = FontWeight.SemiBold, color = palette.foreground)
             }
             Column(horizontalAlignment = Alignment.End) {
-                Text("Wasted", fontSize = 12.sp, color = palette.muted, fontWeight = FontWeight.Medium)
+                Text("Wasted", fontSize = 16.sp, color = palette.foreground, fontWeight = FontWeight.SemiBold)
                 Text(formatMinutesCompact(wastedMin), fontSize = 31.sp, fontWeight = FontWeight.SemiBold, color = palette.accentWasted)
             }
         }
@@ -423,6 +430,9 @@ private fun FocusVsWastedHero(
 @Composable
 private fun ScreenTimeCard(
     apps: List<AppScreenTimeInfo>,
+    range: FoxioReportRange,
+    selectedDayOffset: Int?,
+    onSelectDayOffset: (Int?) -> Unit,
     hasUsageAccess: Boolean,
     onRequestUsageAccess: () -> Unit,
 ) {
@@ -430,7 +440,19 @@ private fun ScreenTimeCard(
     var expanded by remember { mutableStateOf(false) }
     val totalMinutes = apps.sumOf { it.minutes }
     val topMinutes = max(1, apps.maxOfOrNull { it.minutes } ?: 1)
-    val visibleApps = if (expanded) apps.take(12) else apps.take(5)
+    val visibleApps = if (expanded) apps else apps.take(5)
+
+    val dayOptions: List<Pair<Int?, String>> =
+        buildList {
+            if (range != FoxioReportRange.TODAY) {
+                add(null to "All ${range.label}")
+            }
+            add(0 to "Today")
+            add(1 to "Yesterday")
+            for (d in 2..6) {
+                add(d to "${d}d ago")
+            }
+        }
 
     FoxioGroupedCard {
         Row(
@@ -438,12 +460,54 @@ private fun ScreenTimeCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("Screen Time", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = palette.muted)
-            Text(
-                text = if (hasUsageAccess) "${formatMinutesCompact(totalMinutes)} today" else "Permission needed",
-                fontSize = 12.sp,
-                color = palette.muted,
-            )
+            Column {
+                Text("Screen Time", fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = palette.foreground)
+                Text(
+                    text = if (hasUsageAccess) "${formatMinutesCompact(totalMinutes)} total" else "Permission needed",
+                    fontSize = 12.sp,
+                    color = palette.muted,
+                )
+            }
+            if (hasUsageAccess && apps.size > 5) {
+                Text(
+                    text = if (expanded) "Show less" else "Show all (${apps.size})",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = palette.foreground,
+                    modifier =
+                    Modifier
+                        .clip(CircleShape)
+                        .background(palette.surfaceElevated)
+                        .clickable { expanded = !expanded }
+                        .padding(horizontal = 10.dp, vertical = 5.dp),
+                )
+            }
+        }
+        if (hasUsageAccess) {
+            Row(
+                modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .padding(bottom = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                dayOptions.forEach { (offset, label) ->
+                    val isSelected = selectedDayOffset == offset
+                    Text(
+                        text = label,
+                        fontSize = 11.5.sp,
+                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
+                        color = if (isSelected) palette.background else palette.muted,
+                        modifier =
+                        Modifier
+                            .clip(CircleShape)
+                            .background(if (isSelected) palette.foreground else palette.surfaceElevated)
+                            .clickable { onSelectDayOffset(offset) }
+                            .padding(horizontal = 10.dp, vertical = 4.dp),
+                    )
+                }
+            }
         }
         if (!hasUsageAccess) {
             FoxioRow(
@@ -456,8 +520,8 @@ private fun ScreenTimeCard(
             )
         } else if (apps.isEmpty()) {
             FoxioRow(
-                title = "No app screen time recorded yet",
-                subtitle = "Usage across apps appears here today",
+                title = "No app screen time recorded",
+                subtitle = "Try another day or check Usage Access",
                 showDivider = false,
             )
         } else {
@@ -514,18 +578,6 @@ private fun ScreenTimeCard(
                     }
                 }
             }
-            if (apps.size > 5) {
-                Text(
-                    text = if (expanded) "Show less" else "Show ${apps.size - 5} more apps",
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = palette.muted,
-                    modifier =
-                    Modifier
-                        .clickable { expanded = !expanded }
-                        .padding(top = 4.dp, bottom = 10.dp),
-                )
-            }
         }
     }
 }
@@ -551,7 +603,7 @@ private fun FocusWastedBarChartCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(title, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = palette.muted)
+            Text(title, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = palette.foreground)
             Row(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically,

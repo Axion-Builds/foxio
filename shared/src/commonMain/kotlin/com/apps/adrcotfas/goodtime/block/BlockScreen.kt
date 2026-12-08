@@ -181,6 +181,18 @@ fun BlockScreen(
                         },
                     )
                     FoxioRow(
+                        title = "Always Block Reels & Shorts",
+                        subtitle = "Block Reels & Shorts even when Focus timer is off",
+                        trailing = {
+                            Switch(
+                                checked = state.settings.alwaysBlockShortForm,
+                                onCheckedChange = { checked ->
+                                    viewModel.updateBlockerSettings { it.copy(alwaysBlockShortForm = checked) }
+                                },
+                            )
+                        },
+                    )
+                    FoxioRow(
                         title = "YouTube Study Filter",
                         subtitle = "Allow lectures during Focus; shield distracting clips",
                         trailing = {
