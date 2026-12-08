@@ -25,6 +25,7 @@ import com.apps.adrcotfas.goodtime.data.foxio.ShieldEventEntity
 import com.apps.adrcotfas.goodtime.data.local.LocalDataRepository
 import com.apps.adrcotfas.goodtime.data.model.Session
 import com.apps.adrcotfas.goodtime.data.settings.SettingsRepository
+import com.apps.adrcotfas.goodtime.platform.AppScreenTimeInfo
 import com.apps.adrcotfas.goodtime.platform.BlockerBridge
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -59,6 +60,7 @@ data class FoxioReportUiState(
     val streakDays: Int = 0,
     val sessions: List<Session> = emptyList(),
     val shieldEvents: List<ShieldEventEntity> = emptyList(),
+    val screenTimeApps: List<AppScreenTimeInfo> = emptyList(),
     val hasUsageAccess: Boolean = false,
 )
 
@@ -75,6 +77,7 @@ class FoxioReportViewModel(
 
     private val selectedRange = MutableStateFlow(FoxioReportRange.TODAY)
     private val usageAccessGranted = MutableStateFlow(false)
+    private val screenTimeAppsFlow = MutableStateFlow<List<AppScreenTimeInfo>>(emptyList())
     private val currentDateFlow = MutableStateFlow(today)
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -90,6 +93,7 @@ class FoxioReportViewModel(
                     foxioRepository.observeShieldEventsSince(thirtyDaysAgoMs),
                     settingsRepository.settings,
                     usageAccessGranted,
+                    screenTimeAppsFlow,
                 ) { values ->
                     @Suppress("UNCHECKED_CAST")
                     val range = values[0] as FoxioReportRange
@@ -104,6 +108,9 @@ class FoxioReportViewModel(
                     val events = values[3] as List<ShieldEventEntity>
                     val appSettings = values[4] as com.apps.adrcotfas.goodtime.data.settings.AppSettings
                     val hasUsage = values[5] as Boolean
+
+                    @Suppress("UNCHECKED_CAST")
+                    val screenTimeApps = values[6] as List<AppScreenTimeInfo>
 
                     val summary =
                         FoxioReportAggregator.aggregate(
@@ -120,6 +127,7 @@ class FoxioReportViewModel(
                         streakDays = computeStreakDays(currentToday, sessions),
                         sessions = sessions.take(150),
                         shieldEvents = events.take(100),
+                        screenTimeApps = screenTimeApps,
                         hasUsageAccess = hasUsage,
                     )
                 }
@@ -137,6 +145,7 @@ class FoxioReportViewModel(
             val granted = withContext(Dispatchers.IO) { blockerBridge.getPermissionStatus().usageAccessGranted }
             usageAccessGranted.value = granted
             blockerBridge.syncTodayUsageStats()
+            screenTimeAppsFlow.value = blockerBridge.getTodayScreenTime()
         }
     }
 

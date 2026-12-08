@@ -28,6 +28,7 @@ import com.apps.adrcotfas.goodtime.blocker.UsageOverlapCalculator
 import com.apps.adrcotfas.goodtime.data.foxio.DailyAppUsageEntity
 import com.apps.adrcotfas.goodtime.data.foxio.FoxioRepository
 import com.apps.adrcotfas.goodtime.data.settings.SettingsRepository
+import com.apps.adrcotfas.goodtime.platform.AppScreenTimeInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -195,4 +196,37 @@ object UsageStatsTracker {
     }
 
     private const val YOUTUBE_PKG = "com.google.android.youtube"
+
+    suspend fun queryTodayScreenTime(context: Context): List<AppScreenTimeInfo> = withContext(Dispatchers.IO) {
+        if (!hasUsageAccess(context)) return@withContext emptyList()
+        val usm = context.getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager ?: return@withContext emptyList()
+        val cal =
+            Calendar.getInstance().apply {
+                set(Calendar.HOUR_OF_DAY, 0)
+                set(Calendar.MINUTE, 0)
+                set(Calendar.SECOND, 0)
+                set(Calendar.MILLISECOND, 0)
+            }
+        val startOfDay = cal.timeInMillis
+        val now = System.currentTimeMillis()
+        val stats = usm.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, startOfDay, now).orEmpty()
+        val pm = context.packageManager
+        stats
+            .asSequence()
+            .filter { it.lastTimeUsed >= startOfDay && it.packageName != context.packageName }
+            .groupBy { it.packageName }
+            .mapNotNull { (pkg, pkgStats) ->
+                if (pm.getLaunchIntentForPackage(pkg) == null) return@mapNotNull null
+                val fgMs = pkgStats.maxOfOrNull { it.totalTimeInForeground } ?: 0L
+                val minutes = (fgMs / 60_000L).toInt()
+                if (minutes <= 0) return@mapNotNull null
+                val label =
+                    runCatching {
+                        val appInfo = pm.getApplicationInfo(pkg, 0)
+                        pm.getApplicationLabel(appInfo).toString()
+                    }.getOrElse { pkg }
+                AppScreenTimeInfo(packageName = pkg, appName = label, minutes = minutes)
+            }.sortedByDescending { it.minutes }
+            .toList()
+    }
 }

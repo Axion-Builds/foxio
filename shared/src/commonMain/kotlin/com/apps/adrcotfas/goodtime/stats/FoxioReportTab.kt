@@ -19,6 +19,7 @@ package com.apps.adrcotfas.goodtime.stats
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,6 +35,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -47,6 +52,8 @@ import androidx.compose.ui.unit.sp
 import com.apps.adrcotfas.goodtime.data.foxio.DailyAppUsageEntity
 import com.apps.adrcotfas.goodtime.data.model.Label
 import com.apps.adrcotfas.goodtime.data.model.Session
+import com.apps.adrcotfas.goodtime.platform.AppScreenTimeInfo
+import com.apps.adrcotfas.goodtime.ui.FoxioAppIcon
 import com.apps.adrcotfas.goodtime.ui.FoxioGroupedCard
 import com.apps.adrcotfas.goodtime.ui.FoxioRow
 import com.apps.adrcotfas.goodtime.ui.FoxioSegmentedControl
@@ -203,6 +210,7 @@ fun FoxioReportTab(
     onSelectRange: (FoxioReportRange) -> Unit,
     onRequestUsageAccess: () -> Unit,
     modifier: Modifier = Modifier,
+    screenTimeApps: List<AppScreenTimeInfo> = emptyList(),
 ) {
     val palette = LocalFoxioPalette.current
     LazyColumn(
@@ -228,6 +236,14 @@ fun FoxioReportTab(
                     color = palette.muted,
                 )
             }
+        }
+
+        item {
+            ScreenTimeCard(
+                apps = screenTimeApps,
+                hasUsageAccess = hasUsageAccess,
+                onRequestUsageAccess = onRequestUsageAccess,
+            )
         }
 
         item {
@@ -405,12 +421,123 @@ private fun FocusVsWastedHero(
 }
 
 @Composable
+private fun ScreenTimeCard(
+    apps: List<AppScreenTimeInfo>,
+    hasUsageAccess: Boolean,
+    onRequestUsageAccess: () -> Unit,
+) {
+    val palette = LocalFoxioPalette.current
+    var expanded by remember { mutableStateOf(false) }
+    val totalMinutes = apps.sumOf { it.minutes }
+    val topMinutes = max(1, apps.maxOfOrNull { it.minutes } ?: 1)
+    val visibleApps = if (expanded) apps.take(12) else apps.take(5)
+
+    FoxioGroupedCard {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 6.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("Screen Time", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = palette.muted)
+            Text(
+                text = if (hasUsageAccess) "${formatMinutesCompact(totalMinutes)} today" else "Permission needed",
+                fontSize = 12.sp,
+                color = palette.muted,
+            )
+        }
+        if (!hasUsageAccess) {
+            FoxioRow(
+                title = "Enable Usage Access",
+                subtitle = "See per-app screen time with app icons",
+                valueText = "Grant ›",
+                valueColor = palette.accentBreak,
+                showDivider = false,
+                onClick = onRequestUsageAccess,
+            )
+        } else if (apps.isEmpty()) {
+            FoxioRow(
+                title = "No app screen time recorded yet",
+                subtitle = "Usage across apps appears here today",
+                showDivider = false,
+            )
+        } else {
+            visibleApps.forEach { app ->
+                val fraction = (app.minutes.toFloat() / topMinutes.toFloat()).coerceIn(0.03f, 1f)
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    FoxioAppIcon(
+                        packageName = app.packageName,
+                        contentDescription = app.appName,
+                        modifier = Modifier.size(32.dp),
+                    )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = app.appName,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = palette.foreground,
+                                maxLines = 1,
+                            )
+                            Text(
+                                text = formatMinutesCompact(app.minutes),
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = palette.foreground,
+                            )
+                        }
+                        Spacer(Modifier.height(5.dp))
+                        Box(
+                            modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .height(3.dp)
+                                .clip(CircleShape)
+                                .background(palette.surfaceElevated),
+                        ) {
+                            Box(
+                                modifier =
+                                Modifier
+                                    .fillMaxWidth(fraction)
+                                    .height(3.dp)
+                                    .clip(CircleShape)
+                                    .background(palette.foreground.copy(alpha = 0.78f)),
+                            )
+                        }
+                    }
+                }
+            }
+            if (apps.size > 5) {
+                Text(
+                    text = if (expanded) "Show less" else "Show ${apps.size - 5} more apps",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = palette.muted,
+                    modifier =
+                    Modifier
+                        .clickable { expanded = !expanded }
+                        .padding(top = 4.dp, bottom = 10.dp),
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun FocusWastedBarChartCard(
     title: String,
     bars: List<DailyFocusWasteBar>,
 ) {
     val palette = LocalFoxioPalette.current
     val maxVal = max(1, bars.maxOfOrNull { max(it.focusedMinutes, it.wastedMinutes) } ?: 1)
+    val midVal = maxVal / 2
     Column(
         modifier =
         Modifier
@@ -419,40 +546,89 @@ private fun FocusWastedBarChartCard(
             .background(palette.surface)
             .padding(16.dp),
     ) {
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Text(title, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = palette.muted)
-            Text("Focus · Wasted", fontSize = 12.sp, color = palette.muted)
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(palette.foreground))
+                    Text("Focus", fontSize = 11.sp, color = palette.muted)
+                }
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(palette.accentWasted.copy(alpha = 0.85f)))
+                    Text("Wasted", fontSize = 11.sp, color = palette.muted)
+                }
+            }
         }
-        Spacer(Modifier.height(12.dp))
-        Canvas(modifier = Modifier.fillMaxWidth().height(88.dp)) {
-            val colWidth = size.width / bars.size.coerceAtLeast(1)
-            val barWidth = (colWidth * 0.28f).coerceIn(2.dp.toPx(), 10.dp.toPx())
-            val gap = (barWidth * 0.35f).coerceIn(1.dp.toPx(), 3.dp.toPx())
-            val radius = CornerRadius(3.dp.toPx(), 3.dp.toPx())
-            bars.forEachIndexed { idx, bar ->
-                val center = colWidth * idx + colWidth / 2f
-                val focusH = (bar.focusedMinutes.toFloat() / maxVal.toFloat()) * size.height
-                val wasteH = (bar.wastedMinutes.toFloat() / maxVal.toFloat()) * size.height
-                if (focusH > 0f) {
-                    drawRoundRect(
-                        color = palette.foreground,
-                        topLeft = Offset(center - barWidth - gap / 2f, size.height - focusH),
-                        size = Size(barWidth, focusH),
-                        cornerRadius = radius,
+        Spacer(Modifier.height(14.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth().height(148.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(
+                modifier = Modifier.padding(end = 8.dp).height(148.dp),
+                verticalArrangement = Arrangement.SpaceBetween,
+                horizontalAlignment = Alignment.End,
+            ) {
+                Text(formatMinutesCompact(maxVal), fontSize = 10.sp, color = palette.muted)
+                Text(formatMinutesCompact(midVal), fontSize = 10.sp, color = palette.muted)
+                Text("0m", fontSize = 10.sp, color = palette.muted)
+            }
+            Canvas(modifier = Modifier.weight(1f).height(148.dp)) {
+                val guideColor = palette.hairline.copy(alpha = 0.55f)
+                listOf(0f, 0.5f, 1f).forEach { ratio ->
+                    val y = size.height * ratio
+                    drawLine(
+                        color = guideColor,
+                        start = Offset(0f, y),
+                        end = Offset(size.width, y),
+                        strokeWidth = 0.75.dp.toPx(),
                     )
                 }
-                if (wasteH > 0f) {
-                    drawRoundRect(
-                        color = palette.accentWasted.copy(alpha = 0.78f),
-                        topLeft = Offset(center + gap / 2f, size.height - wasteH),
-                        size = Size(barWidth, wasteH),
-                        cornerRadius = radius,
-                    )
+                val colWidth = size.width / bars.size.coerceAtLeast(1)
+                val barWidth = (colWidth * 0.30f).coerceIn(2.5.dp.toPx(), 12.dp.toPx())
+                val gap = (barWidth * 0.35f).coerceIn(1.dp.toPx(), 3.5.dp.toPx())
+                val radius = CornerRadius(4.dp.toPx(), 4.dp.toPx())
+                bars.forEachIndexed { idx, bar ->
+                    val center = colWidth * idx + colWidth / 2f
+                    val focusH = (bar.focusedMinutes.toFloat() / maxVal.toFloat()) * size.height
+                    val wasteH = (bar.wastedMinutes.toFloat() / maxVal.toFloat()) * size.height
+                    if (focusH > 0f) {
+                        drawRoundRect(
+                            color = palette.foreground,
+                            topLeft = Offset(center - barWidth - gap / 2f, size.height - focusH),
+                            size = Size(barWidth, focusH),
+                            cornerRadius = radius,
+                        )
+                    }
+                    if (wasteH > 0f) {
+                        drawRoundRect(
+                            color = palette.accentWasted.copy(alpha = 0.82f),
+                            topLeft = Offset(center + gap / 2f, size.height - wasteH),
+                            size = Size(barWidth, wasteH),
+                            cornerRadius = radius,
+                        )
+                    }
                 }
             }
         }
         Spacer(Modifier.height(8.dp))
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceAround) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(start = 34.dp),
+            horizontalArrangement = Arrangement.SpaceAround,
+        ) {
             bars.forEach { bar ->
                 Text(bar.dayLabel, fontSize = 11.sp, color = palette.muted)
             }

@@ -240,6 +240,7 @@ fun StatisticsScreen(
                                         range = foxioReportState.range,
                                         streakDays = foxioReportState.streakDays,
                                         hasUsageAccess = foxioReportState.hasUsageAccess,
+                                        screenTimeApps = foxioReportState.screenTimeApps,
                                         onSelectRange = foxioReportViewModel::selectRange,
                                         onRequestUsageAccess = foxioReportViewModel::openUsageAccessSettings,
                                         modifier = Modifier.fillMaxSize(),

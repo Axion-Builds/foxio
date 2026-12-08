@@ -25,6 +25,12 @@ data class InstalledAppInfo(
     val appName: String,
 )
 
+data class AppScreenTimeInfo(
+    val packageName: String,
+    val appName: String,
+    val minutes: Int,
+)
+
 @Immutable
 data class BlockerPermissionStatus(
     val usageAccessGranted: Boolean = false,
@@ -39,6 +45,8 @@ interface BlockerBridge {
     suspend fun getInstalledUserApps(): List<InstalledAppInfo>
 
     suspend fun syncTodayUsageStats()
+
+    suspend fun getTodayScreenTime(): List<AppScreenTimeInfo> = emptyList()
 
     fun openUsageAccessSettings()
 
