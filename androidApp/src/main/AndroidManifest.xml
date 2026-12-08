@@ -31,6 +31,7 @@
             android:windowSoftInputMode="adjustResize"
             android:showOnLockScreen="true"
             android:supportsPictureInPicture="true"
+            android:screenOrientation="sensor"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
             android:exported="true">
         </activity>

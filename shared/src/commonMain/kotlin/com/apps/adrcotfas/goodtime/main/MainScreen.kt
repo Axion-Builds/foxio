@@ -280,7 +280,7 @@ fun MainScreen(
                                     yOffset.value.roundToInt(),
                                 )
                             } else {
-                                IntOffset(yOffset.value.roundToInt(), 0)
+                                IntOffset.Zero
                             }
                         }
 
