@@ -17,9 +17,9 @@ Minimalist focus timer, surgical app &amp; Shorts blocker, and study tracker for
 ---
 
 ## Special thanks ❤️ to - Goodtime, for providing timer backend.
-## Focus Shield &amp; Blocker
+## Focus Shield &amp; Blocker - BLOCK ALL YT SHORTS AND REELS AND LOCK THE SCREEN SO U CAN FOCUS ,  ALL IN JUST 5MB
 
-> **Block distractions, not your study tools.** Foxio removes short-form feeds and distracting apps while leaving full-length lectures, DMs, and unlimited subject tags **100% free**.
+> **Block distractions, not your study tools.** Foxio removes short-form feeds and distracting apps while leaving full-length lectures, DMs, and unlimited subject tags **100% free**. - 
 
 | Capability | How It Works |
 | :--- | :--- |
